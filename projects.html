@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Prosun Mukherjee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <a href="contact.html" class="nav-cta">Hire Me</a>
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="projects-hero">
+        <div class="container">
+            <h1>My <span class="gradient-text">Projects</span></h1>
+            <p>A collection of projects I've built — from full-stack web apps to AI-powered solutions.</p>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web Apps</button>
+                <button class="filter-btn" data-filter="ai">AI/ML</button>
+                <button class="filter-btn" data-filter="extension">Extensions</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects">
+        <div class="container">
+            <div class="projects-grid">
+                <div class="project-card fade-in" data-category="web">
+                    <div class="project-image">
+                        <img src="images/projects/fitfat.png" alt="FitFat">
+                    </div>
+                    <div class="project-info">
+                        <h3>FitFat</h3>
+                        <p>AI-powered fitness tracking app with workout logging, nutrition tracking, and personalized coaching.</p>
+                        <div class="project-stats">
+                            <span>80+ Users</span>
+                            <span>2K+ Workouts</span>
+                        </div>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Next.js</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                            <span>AI</span>
+                        </div>
+                        <a href="projects/fitfat.html" class="project-link">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in" data-category="web">
+                    <div class="project-image">
+                        <img src="images/projects/studentos.png" alt="StudentOS">
+                    </div>
+                    <div class="project-info">
+                        <h3>StudentOS</h3>
+                        <p>All-in-one student productivity platform with exam prep, goal tracking, and assignment management.</p>
+                        <div class="project-stats">
+                            <span>50+ Students</span>
+                            <span>90% Completion</span>
+                        </div>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Next.js</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                            <span>TypeScript</span>
+                        </div>
+                        <a href="projects/studentos.html" class="project-link">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in" data-category="ai">
+                    <div class="project-image">
+                        <img src="images/projects/skillmatch.png" alt="SkillMatchAI">
+                    </div>
+                    <div class="project-info">
+                        <h3>SkillMatchAI</h3>
+                        <p>AI-driven recruitment platform with cognitive analysis, bias-free screening, and skill matching.</p>
+                        <div class="project-stats">
+                            <span>30+ Test Takers</span>
+                            <span>88% Accuracy</span>
+                            <span>50% Faster Hiring</span>
+                        </div>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Next.js</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                            <span>AI/ML</span>
+                        </div>
+                        <a href="projects/skillmatch.html" class="project-link">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in" data-category="extension">
+                    <div class="project-image">
+                        <img src="images/projects/ontrack.png" alt="OnTrack">
+                    </div>
+                    <div class="project-info">
+                        <h3>OnTrack Chrome Extension</h3>
+                        <p>Time tracking and productivity extension with dark/light mode, analytics dashboard, and background tracking.</p>
+                        <div class="project-tech">
+                            <span>JavaScript</span>
+                            <span>Chrome APIs</span>
+                            <span>Bootstrap</span>
+                            <span>Chart.js</span>
+                        </div>
+                        <a href="projects/ontrack.html" class="project-link">View Details →</a>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in" data-category="ai">
+                    <div class="project-image">
+                        <img src="images/projects/smart-attendance.png" alt="Smart Attendance Predictor">
+                    </div>
+                    <div class="project-info">
+                        <h3>Smart Attendance Predictor</h3>
+                        <p>ML-powered attendance prediction system analyzing student patterns and providing early warnings.</p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>TensorFlow</span>
+                            <span>Pandas</span>
+                            <span>Scikit-learn</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in" data-category="web">
+                    <div class="project-image">
+                        <img src="images/projects/ece-helper.png" alt="ECE Helper">
+                    </div>
+                    <div class="project-info">
+                        <h3>ECE Helper</h3>
+                        <p>Academic resource hub for ECE students with circuit simulators, formula references, and study materials.</p>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in" data-category="ai">
+                    <div class="project-image">
+                        <img src="images/projects/object-detection.png" alt="Object Detection">
+                    </div>
+                    <div class="project-info">
+                        <h3>Object Detection</h3>
+                        <p>Real-time object detection system using deep learning models for accurate identification and tracking.</p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>TensorFlow</span>
+                            <span>OpenCV</span>
+                            <span>YOLO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in" data-category="ai">
+                    <div class="project-image">
+                        <img src="images/projects/road-crack.png" alt="Road Crack Detection">
+                    </div>
+                    <div class="project-info">
+                        <h3>Road Crack Detection</h3>
+                        <p>AI system for automated road crack detection and classification to assist infrastructure maintenance.</p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>Deep Learning</span>
+                            <span>OpenCV</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in" data-category="web">
+                    <div class="project-image">
+                        <img src="images/projects/bidyapith.png" alt="Bidyapith">
+                    </div>
+                    <div class="project-info">
+                        <h3>Bidyapith</h3>
+                        <p>Educational platform connecting students with tutors and providing access to quality learning resources.</p>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in" data-category="ai">
+                    <div class="project-image">
+                        <img src="images/projects/mcq-generator.png" alt="MCQ Generator">
+                    </div>
+                    <div class="project-info">
+                        <h3>MCQ Generator</h3>
+                        <p>AI-powered tool that generates multiple-choice questions from text content for exam preparation.</p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>NLP</span>
+                            <span>OpenAI API</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
+                    <p>MERN Stack Developer building impactful digital solutions.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="about.html">About</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="https://github.com/Prosunsajal4" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://linkedin.com/in/prosun-mukherjee-sajal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://facebook.com/SajalProsun" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        <a href="https://instagram.com/prosun_mukherjee_sajal" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Prosun Mukherjee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
