@@ -341,6 +341,11 @@ img {
     transform: translateY(-2px);
 }
 
+.btn-sm {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+}
+
 .hero-stats {
     display: flex;
     gap: 40px;
