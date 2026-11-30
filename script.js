@@ -1160,253 +1160,240 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
     };
 
     // ----------------------------------------
-    // 9. Experiment Lab UI & Controls Deck
+    // 9. Design Studio — professional, accessible appearance controls
     // ----------------------------------------
     const ExperimentLabUI = {
         dock: null,
         panel: null,
         soundBtn: null,
+        presets: [
+            { id: 'default', name: 'Midnight', swatch: ['#7c3aed', '#ec4899', '#0b0b10'] },
+            { id: 'graphite', name: 'Graphite', swatch: ['#64748b', '#94a3b8', '#0b0b0d'] },
+            { id: 'emerald', name: 'Emerald', swatch: ['#059669', '#34d399', '#06130d'] },
+            { id: 'ocean', name: 'Ocean', swatch: ['#0284c7', '#38bdf8', '#06131f'] },
+            { id: 'ember', name: 'Ember', swatch: ['#ea580c', '#fb7185', '#150a06'] }
+        ],
 
         init() {
-            // Floating Dock Button (bottom right)
+            this.buildDock();
+            this.buildPanel();
+            this.restore();
+            this.bindGlobal();
+        },
+
+        buildDock() {
             this.dock = document.createElement('div');
-            this.dock.className = 'exp-dock';
+            this.dock.className = 'dx-dock';
             this.dock.innerHTML = `
-                <button class="exp-dock-btn exp-sound-btn" title="Toggle Sound FX">
-                    ${SoundEngine.enabled ? '🔊' : '🔇'}
-                </button>
-                <button class="exp-dock-btn exp-open-btn">
-                    <span class="exp-pulse-badge"></span>
-                    <span>🧪 Experiment Lab</span>
+                <button class="dx-launcher" type="button" aria-haspopup="dialog" aria-controls="dx-studio" aria-expanded="false">
+                    <span class="dx-launcher-dot" aria-hidden="true"></span>
+                    <span class="dx-launcher-label">Design</span>
                 </button>
             `;
             document.body.appendChild(this.dock);
+            this.launcher = this.dock.querySelector('.dx-launcher');
+            this.launcher.addEventListener('click', () => this.toggle());
+        },
 
-            this.soundBtn = this.dock.querySelector('.exp-sound-btn');
-            this.soundBtn.addEventListener('click', () => {
-                const isSoundOn = SoundEngine.toggle();
-                this.soundBtn.textContent = isSoundOn ? '🔊' : '🔇';
-                const soundSwitch = document.getElementById('exp-sound-switch');
-                if (soundSwitch) soundSwitch.checked = isSoundOn;
-            });
+        buildPanel() {
+            const palette = this.presets.map(p => `
+                <button class="dx-preset" type="button" data-theme="${p.id}" aria-pressed="false">
+                    <span class="dx-preset-swatch" aria-hidden="true">
+                        ${p.swatch.map(c => `<i style="background:${c}"></i>`).join('')}
+                    </span>
+                    <span class="dx-preset-name">${p.name}</span>
+                </button>
+            `).join('');
 
-            this.dock.querySelector('.exp-open-btn').addEventListener('click', () => {
-                this.toggle();
-            });
-
-            // Experiment Panel Drawer
             this.panel = document.createElement('div');
-            this.panel.className = 'exp-panel';
+            this.panel.id = 'dx-studio';
+            this.panel.className = 'dx-studio';
+            this.panel.setAttribute('role', 'dialog');
+            this.panel.setAttribute('aria-modal', 'false');
+            this.panel.setAttribute('aria-label', 'Design studio');
             this.panel.innerHTML = `
-                <div class="exp-panel-header">
-                    <div class="exp-panel-title">
-                        <span>🧪 Experiment Lab & Controls</span>
+                <div class="dx-studio-head">
+                    <div>
+                        <div class="dx-studio-title">Design studio</div>
+                        <div class="dx-studio-sub">Adjust how this portfolio renders.</div>
                     </div>
-                    <button class="exp-panel-close">✕</button>
+                    <button class="dx-studio-close" type="button" aria-label="Close design studio">&times;</button>
                 </div>
-                <div class="exp-panel-body">
-                    <!-- Themes -->
-                    <div class="exp-panel-section">
-                        <div class="exp-section-label">Visual Dimension / Theme</div>
-                        <div class="exp-theme-grid">
-                            <button class="exp-theme-btn active" data-theme="default">
-                                <span class="exp-theme-dot" style="background: #7c3aed;"></span>
-                                <span>Cosmic Aura</span>
-                            </button>
-                            <button class="exp-theme-btn" data-theme="matrix">
-                                <span class="exp-theme-dot" style="background: #00ff66;"></span>
-                                <span>Matrix Rain</span>
-                            </button>
-                            <button class="exp-theme-btn" data-theme="synthwave">
-                                <span class="exp-theme-dot" style="background: #ff007f;"></span>
-                                <span>Synthwave</span>
-                            </button>
-                            <button class="exp-theme-btn" data-theme="hologram">
-                                <span class="exp-theme-dot" style="background: #00e5ff;"></span>
-                                <span>Hologram UI</span>
-                            </button>
-                        </div>
-                    </div>
 
-                    <!-- Physics & Gravity -->
-                    <div class="exp-panel-section">
-                        <div class="exp-section-label">Interactive Physics</div>
-                        <div style="display: flex; flex-direction: column; gap: 8px;">
-                            <div class="exp-toggle-row">
-                                <div class="exp-toggle-info">
-                                    <h4>🚀 Zero-Gravity Physics</h4>
-                                    <p>Float, drag & throw website cards</p>
-                                </div>
-                                <label class="exp-switch">
-                                    <input type="checkbox" id="exp-zerog-switch">
-                                    <span class="exp-slider"></span>
-                                </label>
-                            </div>
-                            <div class="exp-toggle-row">
-                                <div class="exp-toggle-info">
-                                    <h4>🔊 Synthetic Audio FX</h4>
-                                    <p>Tactile Web Audio UI frequencies</p>
-                                </div>
-                                <label class="exp-switch">
-                                    <input type="checkbox" id="exp-sound-switch" ${SoundEngine.enabled ? 'checked' : ''}>
-                                    <span class="exp-slider"></span>
-                                </label>
-                            </div>
-                            <div class="exp-toggle-row">
-                                <div class="exp-toggle-info">
-                                    <h4>📐 3D Perspective Tilt</h4>
-                                    <p>Cards react in 3D to cursor angle</p>
-                                </div>
-                                <label class="exp-switch">
-                                    <input type="checkbox" id="exp-tilt-switch" checked>
-                                    <span class="exp-slider"></span>
-                                </label>
-                            </div>
-                        </div>
-                    </div>
+                <div class="dx-studio-body">
+                    <section class="dx-group">
+                        <div class="dx-group-label">Palette</div>
+                        <div class="dx-preset-grid">${palette}</div>
+                    </section>
 
-                    <!-- Autonomous & Tools -->
-                    <div class="exp-panel-section">
-                        <div class="exp-section-label">Actions & Tools</div>
-                        <div class="exp-action-grid">
-                            <button class="exp-action-btn" id="exp-replay-tour">
-                                <span>🤖 Replay Tour</span>
-                            </button>
-                            <button class="exp-action-btn" id="exp-open-terminal">
-                                <span>💻 CLI Terminal</span>
-                            </button>
-                            <button class="exp-action-btn" id="exp-spark-burst">
-                                <span>💥 Spark Wave</span>
-                            </button>
-                            <button class="exp-action-btn" id="exp-tech-pulse">
-                                <span>⚡ Tech Surge</span>
-                            </button>
+                    <section class="dx-group">
+                        <div class="dx-group-label">Layout density</div>
+                        <div class="dx-segmented" role="group" aria-label="Layout density">
+                            <button type="button" data-density="comfortable" aria-pressed="true">Comfortable</button>
+                            <button type="button" data-density="compact" aria-pressed="false">Compact</button>
                         </div>
-                    </div>
+                    </section>
+
+                    <section class="dx-group">
+                        <div class="dx-group-label">Motion</div>
+                        <div class="dx-segmented" role="group" aria-label="Motion">
+                            <button type="button" data-motion="full" aria-pressed="true">Full</button>
+                            <button type="button" data-motion="reduced" aria-pressed="false">Reduced</button>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
+                        <div class="dx-group-label">Live tokens</div>
+                        <dl class="dx-tokens">
+                            <div><dt>Accent</dt><dd><span class="dx-token-chip" data-token="accent"></span><code data-token-value="accent">--</code></dd></div>
+                            <div><dt>Radius</dt><dd><code data-token-value="radius">--</code></dd></div>
+                            <div><dt>Surface</dt><dd><code data-token-value="surface">--</code></dd></div>
+                        </dl>
+                    </section>
+                </div>
+
+                <div class="dx-studio-foot">
+                    <button class="dx-reset" type="button">Reset to defaults</button>
+                    <span class="dx-saved">Saved in this browser</span>
                 </div>
             `;
             document.body.appendChild(this.panel);
 
-            // Bindings inside panel
-            this.panel.querySelector('.exp-panel-close').addEventListener('click', () => {
-                this.close();
+            this.panel.querySelector('.dx-studio-close').addEventListener('click', () => this.close());
+
+            this.panel.querySelectorAll('.dx-preset').forEach(btn => {
+                btn.addEventListener('click', () => this.setTheme(btn.dataset.theme));
             });
 
-            // Themes
-            this.panel.querySelectorAll('.exp-theme-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const theme = btn.dataset.theme;
-                    this.setTheme(theme);
-                });
+            this.panel.querySelectorAll('[data-density]').forEach(btn => {
+                btn.addEventListener('click', () => this.setDensity(btn.dataset.density));
             });
 
-            // Zero-G Switch
-            const zeroGSwitch = document.getElementById('exp-zerog-switch');
-            zeroGSwitch.addEventListener('change', () => {
-                ZeroGravityEngine.toggle();
+            this.panel.querySelectorAll('[data-motion]').forEach(btn => {
+                btn.addEventListener('click', () => this.setMotion(btn.dataset.motion));
             });
 
-            // Sound Switch
-            const soundSwitch = document.getElementById('exp-sound-switch');
-            soundSwitch.addEventListener('change', () => {
-                const on = SoundEngine.toggle();
-                this.soundBtn.textContent = on ? '🔊' : '🔇';
-            });
+            this.panel.querySelector('.dx-reset').addEventListener('click', () => this.reset());
+        },
 
-            // 3D Tilt Switch
-            const tiltSwitch = document.getElementById('exp-tilt-switch');
-            tiltSwitch.addEventListener('change', () => {
-                TiltEngine.enabled = tiltSwitch.checked;
-            });
-
-            // Replay Tour
-            document.getElementById('exp-replay-tour').addEventListener('click', () => {
-                this.close();
-                AutopilotEngine.start();
-            });
-
-            // CLI Terminal
-            document.getElementById('exp-open-terminal').addEventListener('click', () => {
-                this.close();
-                CyberTerminalEngine.open();
-            });
-
-            // Spark Burst
-            document.getElementById('exp-spark-burst').addEventListener('click', () => {
-                SoundEngine.playChord();
-                for (let i = 0; i < 5; i++) {
-                    setTimeout(() => {
-                        const rx = Math.random() * window.innerWidth;
-                        const ry = Math.random() * window.innerHeight;
-                        spawnSparks(rx, ry, 16);
-                    }, i * 120);
-                }
-            });
-
-            // Tech Surge
-            document.getElementById('exp-tech-pulse').addEventListener('click', () => {
-                SoundEngine.playChord();
-                const techItems = document.querySelectorAll('.tech-item');
-                techItems.forEach((ti, idx) => {
-                    setTimeout(() => {
-                        ti.style.borderColor = 'var(--accent-light)';
-                        ti.style.transform = 'translateY(-6px) scale(1.1)';
-                        ti.style.boxShadow = '0 0 20px var(--accent-glow)';
-                        SoundEngine.playTick();
-                        setTimeout(() => {
-                            ti.style.borderColor = '';
-                            ti.style.transform = '';
-                            ti.style.boxShadow = '';
-                        }, 700);
-                    }, idx * 60);
-                });
-            });
-
-            // Close on escape
+        bindGlobal() {
             window.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    this.close();
-                    CyberTerminalEngine.close();
-                } else if (e.key === '`' || e.key === '~') {
-                    // Quick toggle terminal
-                    if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-                        e.preventDefault();
-                        CyberTerminalEngine.toggle();
-                    }
-                }
+                if (e.key === 'Escape' && this.panel.classList.contains('open')) this.close();
+            });
+            document.addEventListener('click', (e) => {
+                if (!this.panel.classList.contains('open')) return;
+                if (this.panel.contains(e.target) || this.dock.contains(e.target)) return;
+                this.close();
             });
         },
 
-        setTheme(theme) {
-            if (theme === 'default') {
+        applyTheme(theme) {
+            if (!theme || theme === 'default') {
                 document.documentElement.removeAttribute('data-theme');
             } else {
                 document.documentElement.setAttribute('data-theme', theme);
             }
+        },
 
-            this.panel.querySelectorAll('.exp-theme-btn').forEach(b => {
-                b.classList.toggle('active', b.dataset.theme === theme);
+        updateThemeButtons(theme) {
+            this.panel.querySelectorAll('.dx-preset').forEach(b => {
+                const on = b.dataset.theme === theme;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
             });
+        },
 
-            SoundEngine.playChime(4);
-            localStorage.setItem('pm_theme', theme);
+        updateTokens() {
+            const cs = getComputedStyle(document.documentElement);
+            const accent = cs.getPropertyValue('--accent').trim() || '--';
+            const radius = cs.getPropertyValue('--radius').trim() || '--';
+            const surface = cs.getPropertyValue('--bg-card').trim() || '--';
+            const chip = this.panel.querySelector('[data-token="accent"]');
+            const vals = this.panel.querySelectorAll('[data-token-value]');
+            if (chip) chip.style.background = accent;
+            vals.forEach(v => {
+                const k = v.dataset.tokenValue;
+                v.textContent = k === 'accent' ? accent : (k === 'radius' ? radius : surface);
+            });
+        },
+
+        setTheme(theme, silent) {
+            this.applyTheme(theme);
+            this.updateThemeButtons(theme);
+            this.updateTokens();
+            try { localStorage.setItem('pm_theme', theme); } catch (e) {}
+            if (!silent) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChime(4); } catch (e) {} }
+        },
+
+        setDensity(mode, silent) {
+            if (mode === 'compact') document.documentElement.setAttribute('data-density', 'compact');
+            else document.documentElement.removeAttribute('data-density');
+            this.panel.querySelectorAll('[data-density]').forEach(b => {
+                const on = b.dataset.density === mode;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            try { localStorage.setItem('pm_density', mode); } catch (e) {}
+            if (!silent) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setMotion(mode, silent) {
+            if (mode === 'reduced') document.documentElement.setAttribute('data-motion', 'reduced');
+            else document.documentElement.removeAttribute('data-motion');
+            this.panel.querySelectorAll('[data-motion]').forEach(b => {
+                const on = b.dataset.motion === mode;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            try { localStorage.setItem('pm_motion', mode); } catch (e) {}
+            if (!silent) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        reset() {
+            this.setTheme('default');
+            this.setDensity('comfortable');
+            this.setMotion('full');
+            try {
+                localStorage.removeItem('pm_theme');
+                localStorage.removeItem('pm_density');
+                localStorage.removeItem('pm_motion');
+            } catch (e) {}
+        },
+
+        restore() {
+            let theme = 'default', density = 'comfortable', motion = 'full';
+            try {
+                theme = localStorage.getItem('pm_theme') || 'default';
+                density = localStorage.getItem('pm_density') || 'comfortable';
+                motion = localStorage.getItem('pm_motion') || 'full';
+            } catch (e) {}
+            this.setTheme(theme, true);
+            this.setDensity(density, true);
+            this.setMotion(motion, true);
+        },
+
+        syncSoundState() {
+            if (this.soundBtn) {
+                const on = (typeof SoundEngine !== 'undefined' && SoundEngine && SoundEngine.enabled);
+                this.soundBtn.textContent = on ? 'On' : 'Off';
+            }
         },
 
         toggle() {
-            if (this.panel.classList.contains('open')) {
-                this.close();
-            } else {
-                this.open();
-            }
+            if (this.panel.classList.contains('open')) this.close();
+            else this.open();
         },
 
         open() {
             this.panel.classList.add('open');
-            SoundEngine.playClick();
+            this.launcher.setAttribute('aria-expanded', 'true');
+            this.updateTokens();
+            try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playClick(); } catch (e) {}
         },
 
         close() {
             this.panel.classList.remove('open');
+            if (this.launcher) this.launcher.setAttribute('aria-expanded', 'false');
         }
     };
 
@@ -1606,7 +1593,8 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     break;
 
                 case 'skills':
-                    document.getElementById('exp-tech-pulse').click();
+                    const techPulseEl = document.getElementById('exp-tech-pulse');
+                    if (techPulseEl) techPulseEl.click();
                     this.print(`[SYSTEM]: Tech surge dispatched across DOM.`, '#55ff99');
                     break;
 
@@ -1621,7 +1609,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                         const status = SoundEngine.toggle();
                         this.print(`[AUDIO]: Audio toggled to ${status ? 'ON' : 'OFF'}.`, '#38bdf8');
                     }
-                    ExperimentLabUI.soundBtn.textContent = SoundEngine.enabled ? '🔊' : '🔇';
+                    ExperimentLabUI.syncSoundState();
                     break;
 
                 case 'contact':
