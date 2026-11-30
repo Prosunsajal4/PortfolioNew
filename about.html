@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Prosun Mukherjee</title>
+    <title>About | Prosun Mukherjee - Full-Stack Engineer & ECE Researcher</title>
+    <meta name="description" content="Engineering dossier of Prosun Mukherjee: Final-year Electronics & Communication Engineering student at Khulna University, Full-Stack Software Engineer, and Satellite Power Systems Researcher.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -24,8 +25,14 @@
                 <a href="index.html">Home</a>
                 <a href="about.html" class="active">About</a>
                 <a href="projects.html">Projects</a>
+                <a href="index.html#research">Research</a>
                 <a href="contact.html">Contact</a>
             </div>
+            <button class="nav-search-btn" title="Open Command Palette (Ctrl+K)">
+                <span>🔍</span>
+                <span>Search</span>
+                <span class="nav-kbd">⌘K</span>
+            </button>
             <a href="contact.html" class="nav-cta">Hire Me</a>
             <button class="hamburger" aria-label="Toggle menu">
                 <span></span>
@@ -35,119 +42,284 @@
         </div>
     </nav>
 
+    <!-- Engineering Dossier Hero -->
     <section class="about-hero">
         <div class="about-image">
             <div class="about-profile-wrapper">
-                <img src="images/profile.png" alt="Prosun Mukherjee" class="profile-img">
+                <img src="images/profile.svg" alt="Prosun Mukherjee - Full-Stack Engineer" class="profile-img">
                 <div class="profile-ring"></div>
             </div>
         </div>
         <div class="about-content">
-            <h1>About <span class="gradient-text">Prosun Mukherjee</span></h1>
-            <p>I'm a passionate MERN Stack Developer and Electronics & Communication Engineering student at Khulna University. I love building full-stack web applications that solve real-world problems and make a positive impact.</p>
-            <p>From building fitness trackers to AI-powered recruitment platforms, I'm always exploring new technologies and pushing the boundaries of what's possible. Based in Khulna, Bangladesh, I'm driven by curiosity and a desire to create meaningful digital solutions.</p>
+            <div class="live-status-pill">
+                <span class="live-dot"></span>
+                <span>Khulna, Bangladesh • <span class="clock-time">Loading time...</span></span>
+            </div>
+            <h1>Engineering <span class="gradient-text">Dossier</span></h1>
+            <p style="font-size: 1.15rem; color: #f1f5f9; font-weight: 500; margin-bottom: 14px;">
+                Electronics & Communication Engineering undergraduate at Khulna University & Full-Stack Systems Engineer.
+            </p>
+            <p>
+                I operate at the intersection of high-performance web software, applied artificial intelligence, and aerospace systems. Whether architecting distributed full-stack systems serving active users or modeling the Electrical Power System (EPS) of a 1U CubeSat in Low Earth Orbit, my engineering philosophy prioritizes deterministic execution, resilient architecture, and refined user experience.
+            </p>
             <div class="about-stats">
                 <div class="about-stat">
-                    <span class="about-stat-number">50+</span>
-                    <span class="about-stat-label">Projects</span>
+                    <span class="about-stat-number">55+</span>
+                    <span class="about-stat-label">GitHub Repos</span>
                 </div>
                 <div class="about-stat">
-                    <span class="about-stat-number">100+</span>
-                    <span class="about-stat-label">Users</span>
+                    <span class="about-stat-number">120+</span>
+                    <span class="about-stat-label">Active Users</span>
                 </div>
                 <div class="about-stat">
-                    <span class="about-stat-number">2+</span>
-                    <span class="about-stat-label">Years</span>
+                    <span class="about-stat-number">4+</span>
+                    <span class="about-stat-label">Production Apps</span>
+                </div>
+                <div class="about-stat">
+                    <span class="about-stat-number">2026</span>
+                    <span class="about-stat-label">ECE Graduation</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="skills-section">
+    <!-- Interactive 1U CubeSat LEO Simulator Section -->
+    <section class="research-section" id="research" style="padding-top: 30px; padding-bottom: 40px;">
         <div class="container">
-            <h2 class="section-title">Skills & Expertise</h2>
-            <div class="skills-grid">
-                <div class="skill-category fade-in">
-                    <h3>🎨 Frontend</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">React</span>
-                        <span class="skill-tag">Next.js</span>
-                        <span class="skill-tag">HTML5</span>
-                        <span class="skill-tag">CSS3</span>
-                        <span class="skill-tag">Tailwind CSS</span>
-                        <span class="skill-tag">Bootstrap</span>
-                        <span class="skill-tag">JavaScript</span>
+            <div class="cubesat-sim-container">
+                <div class="cubesat-sim-header">
+                    <div class="cubesat-sim-title">
+                        <span style="font-size: 2rem;">🛰️</span>
+                        <div>
+                            <h3>1U CubeSat LEO Power Budget Simulator</h3>
+                            <p style="font-size: 0.85rem; color: #94a3b8;">Interactive orbital telemetry derived from undergraduate thesis at Khulna University</p>
+                        </div>
                     </div>
+                    <span class="cubesat-badge">Active Physics Engine</span>
                 </div>
-                <div class="skill-category fade-in">
-                    <h3>⚙️ Backend</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">Express.js</span>
-                        <span class="skill-tag">REST APIs</span>
-                        <span class="skill-tag">MongoDB</span>
-                        <span class="skill-tag">MySQL</span>
+
+                <div class="sim-body-layout">
+                    <!-- Left: Orbit Visualizer Canvas -->
+                    <div>
+                        <div class="orbit-canvas-wrapper">
+                            <canvas id="orbit-canvas"></canvas>
+                            <div class="orbit-hud-overlay">
+                                <span>ALTITUDE: 550 KM LEO</span>
+                                <span id="telemetry-status" style="font-weight: bold; color: #38bdf8;">☀️ SUNLIGHT (MAX EPS)</span>
+                                <span>PERIOD: 92.4 MIN</span>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="skill-category fade-in">
-                    <h3>💻 Programming</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">TypeScript</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">C</span>
-                        <span class="skill-tag">Java</span>
-                    </div>
-                </div>
-                <div class="skill-category fade-in">
-                    <h3>🛠️ Tools</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">GitHub</span>
-                        <span class="skill-tag">VS Code</span>
-                        <span class="skill-tag">Postman</span>
-                        <span class="skill-tag">Chrome DevTools</span>
-                    </div>
-                </div>
-                <div class="skill-category fade-in">
-                    <h3>🤖 AI</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Machine Learning</span>
-                        <span class="skill-tag">TensorFlow</span>
-                        <span class="skill-tag">OpenAI API</span>
-                        <span class="skill-tag">NLP</span>
-                    </div>
-                </div>
-                <div class="skill-category fade-in">
-                    <h3>✨ Design</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Figma</span>
-                        <span class="skill-tag">Responsive Design</span>
-                        <span class="skill-tag">UI/UX</span>
+
+                    <!-- Right: Live Telemetry Grid -->
+                    <div>
+                        <div class="telemetry-grid">
+                            <div class="telemetry-node">
+                                <div class="telemetry-label">Solar Generation</div>
+                                <div class="telemetry-value">
+                                    <span id="telemetry-solar">2.42</span>
+                                    <span class="telemetry-unit">W</span>
+                                </div>
+                                <div class="telemetry-bar-wrap">
+                                    <div class="telemetry-bar" id="solar-bar" style="width: 85%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="telemetry-node">
+                                <div class="telemetry-label">Subsystem Load</div>
+                                <div class="telemetry-value">
+                                    <span id="telemetry-load">1.65</span>
+                                    <span class="telemetry-unit">W</span>
+                                </div>
+                                <div class="telemetry-bar-wrap">
+                                    <div class="telemetry-bar" style="width: 60%; background: #a78bfa;"></div>
+                                </div>
+                            </div>
+
+                            <div class="telemetry-node">
+                                <div class="telemetry-label">Net Power Balance</div>
+                                <div class="telemetry-value">
+                                    <span id="telemetry-net">+0.77</span>
+                                    <span class="telemetry-unit">W</span>
+                                </div>
+                                <div class="telemetry-bar-wrap">
+                                    <div class="telemetry-bar" style="width: 100%; background: #00ff66;"></div>
+                                </div>
+                            </div>
+
+                            <div class="telemetry-node">
+                                <div class="telemetry-label">Battery State (SoC)</div>
+                                <div class="telemetry-value">
+                                    <span id="telemetry-battery">88%</span>
+                                    <span class="telemetry-unit">Nominal</span>
+                                </div>
+                                <div class="telemetry-bar-wrap">
+                                    <div class="telemetry-bar" id="battery-bar" style="width: 88%; background: linear-gradient(90deg, #38bdf8, #00ff66);"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Orbit Controls -->
+                        <div class="sim-controls-row">
+                            <button class="sim-btn" id="orbit-play-btn">❚❚ Pause</button>
+                            <div class="sim-slider-wrap">
+                                <span>Orbit Angle:</span>
+                                <input type="range" id="orbit-angle-slider" min="0" max="360" value="25">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Bento Grid Section: Capabilities & Engineering Principles -->
+    <section class="container">
+        <h2 class="section-title">Architectural Bento Grid</h2>
+        <div class="bento-grid">
+            <!-- Bento Card 1: Core Engineering Principles (span 7) -->
+            <div class="bento-card bento-col-7">
+                <div class="bento-overline">
+                    <span>⚡ 01 // CORE ENGINEERING PILLARS</span>
+                </div>
+                <h3 class="bento-title">Systems Thinking Across Layers</h3>
+                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 20px;">
+                    Modern software engineering thrives when paired with a firm grasp of underlying systems. My academic foundation in Electronics & Communication Engineering equips me to evaluate software performance through the lens of hardware efficiency, concurrency bottlenecks, and resource constraints.
+                </p>
+                <div class="philosophy-grid" style="margin: 0;">
+                    <div class="philosophy-card">
+                        <div class="philosophy-num">01.01</div>
+                        <h4>Hardware-Aware Software</h4>
+                        <p>Understanding cache locality, memory overhead, and network telemetry prevents premature bottlenecks.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <div class="philosophy-num">01.02</div>
+                        <h4>Deterministic Microservices</h4>
+                        <p>Designing stateless, observable backend APIs that scale predictably under peak user concurrency.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento Card 2: Specialized Field Experience (span 5) -->
+            <div class="bento-card bento-col-5">
+                <div class="bento-overline">
+                    <span>📡 02 // FIELD EXPOSURE</span>
+                </div>
+                <h3 class="bento-title">Aerospace & Satellite Exposure</h3>
+                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 24px;">
+                    Hands-on academic exposure to national communications and aerospace facilities:
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px;">
+                        <h4 style="font-size: 0.95rem; color: #38bdf8; margin-bottom: 4px;">🛰️ Bangladesh Satellite Company Limited (BSCL)</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Satellite communication operations, uplink/downlink telemetry, and transponder management.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px;">
+                        <h4 style="font-size: 0.95rem; color: #a78bfa; margin-bottom: 4px;">✈️ Bangladesh Air Force (BAF)</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Radar systems, avionics signal analysis, and mission-critical communications infrastructure.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento Card 3: Technical Skills Radar (span 12) -->
+            <div class="bento-card bento-col-12">
+                <div class="bento-overline">
+                    <span>🛠️ 03 // TECHNICAL ARSENAL</span>
+                </div>
+                <h3 class="bento-title">Full Technical Spectrum</h3>
+                <div class="skills-grid" style="margin-top: 20px;">
+                    <div class="skill-category fade-in">
+                        <h3>🎨 Frontend Architecture</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">Next.js 14</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">Tailwind CSS</span>
+                            <span class="skill-tag">HTML5 / Modern CSS</span>
+                            <span class="skill-tag">State Management</span>
+                            <span class="skill-tag">Web Audio API</span>
+                            <span class="skill-tag">HTML5 Canvas 2D</span>
+                        </div>
+                    </div>
+                    <div class="skill-category fade-in">
+                        <h3>⚙️ Backend & Cloud</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Express.js</span>
+                            <span class="skill-tag">MongoDB & Atlas</span>
+                            <span class="skill-tag">RESTful APIs</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">JWT & OAuth</span>
+                            <span class="skill-tag">Vercel Deployment</span>
+                            <span class="skill-tag">Docker Containerization</span>
+                        </div>
+                    </div>
+                    <div class="skill-category fade-in">
+                        <h3>🤖 AI & Intelligent Systems</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">LLM & OpenAI APIs</span>
+                            <span class="skill-tag">Computer Vision</span>
+                            <span class="skill-tag">Cognitive Scoring</span>
+                            <span class="skill-tag">TensorFlow</span>
+                        </div>
+                    </div>
+                    <div class="skill-category fade-in">
+                        <h3>🛰️ Satellite & Systems</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">1U CubeSat EPS</span>
+                            <span class="skill-tag">LEO Orbital Simulation</span>
+                            <span class="skill-tag">MATLAB / Simulink</span>
+                            <span class="skill-tag">Embedded C</span>
+                            <span class="skill-tag">Telemetry Processing</span>
+                            <span class="skill-tag">Signal Analysis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Endorsement / Recommendation -->
+    <section class="endorsement-section">
+        <div class="container">
+            <div class="endorsement-card">
+                <div class="endorsement-quote-mark">“</div>
+                <p class="endorsement-quote">
+                    Mr. Prosun Mukherjee has demonstrated a sincere interest in satellite power systems, technical analysis, simulation, and problem-solving. His eager technical curiosity and innovative questions during classroom sessions and field visits to Bangladesh Satellite Company Limited (BSCL) and the Bangladesh Air Force (BAF) reflect his genuine commitment to engineering excellence. I recommend him for academic, research, and professional opportunities.
+                </p>
+                <div class="endorsement-author">
+                    <div class="endorsement-avatar">🎓</div>
+                    <div class="endorsement-info">
+                        <h4>Prof. Sehrish Khan</h4>
+                        <p>Professor, Electronics and Communication Engineering (ECE) Discipline</p>
+                        <div class="endorsement-dept">Khulna University, Bangladesh</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Education Timeline -->
     <section class="education-section">
         <div class="container">
-            <h2 class="section-title">Education</h2>
+            <h2 class="section-title">Academic Journey</h2>
             <div class="timeline">
                 <div class="timeline-item fade-in">
                     <h3>B.Sc. in Electronics & Communication Engineering</h3>
-                    <div class="timeline-date">2022 – Present</div>
-                    <p>Khulna University, Bangladesh. Currently pursuing my bachelor's degree with a focus on embedded systems, signal processing, and web technologies.</p>
+                    <div class="timeline-date">2022 – 2026 (Graduating Nov 2026)</div>
+                    <p>Khulna University, Bangladesh. Specializing in satellite communication, embedded systems, signals and systems, and high-performance web software engineering.</p>
                 </div>
                 <div class="timeline-item fade-in">
                     <h3>Higher Secondary Certificate (HSC)</h3>
                     <div class="timeline-date">2021</div>
-                    <p>GPA: 5.00 / 5.00 — Science Group. Completed higher secondary education with excellent academic results.</p>
+                    <p>GPA: 5.00 / 5.00 — Science Group. Completed higher secondary education with perfect distinction.</p>
                 </div>
                 <div class="timeline-item fade-in">
                     <h3>Secondary School Certificate (SSC)</h3>
                     <div class="timeline-date">2019</div>
-                    <p>GPA: 5.00 / 5.00 — Science Group. Completed secondary education with a perfect GPA.</p>
+                    <p>GPA: 5.00 / 5.00 — Science Group. Completed secondary school education with highest honors.</p>
                 </div>
             </div>
         </div>
@@ -158,12 +330,13 @@
             <div class="footer-content">
                 <div class="footer-brand">
                     <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
-                    <p>MERN Stack Developer building impactful digital solutions.</p>
+                    <p>Full-Stack Engineer & ECE Researcher at Khulna University building impactful digital & embedded solutions.</p>
                 </div>
                 <div class="footer-links">
                     <h4>Quick Links</h4>
                     <a href="about.html">About</a>
                     <a href="projects.html">Projects</a>
+                    <a href="index.html#research">Research</a>
                     <a href="contact.html">Contact</a>
                 </div>
                 <div class="footer-social">
@@ -177,7 +350,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Prosun Mukherjee. All rights reserved.</p>
+                <p>&copy; 2026 Prosun Mukherjee. All rights reserved. • Electronics & Communication Engineering, Khulna University.</p>
             </div>
         </div>
     </footer>
@@ -185,8 +358,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-
- 
- < ! - -   U p d a t e d   A u g   2 1   - - > 
- 
- 
