@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study | Prosun Mukherjee</title>
+    <meta name="description" content="Project case study by Prosun Mukherjee.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <style>
+        .case-wrap { max-width: 900px; margin: 0 auto; padding: 130px 24px 100px; }
+        .case-back { display: inline-block; margin-bottom: 20px; color: var(--accent); font-size: 0.9rem; }
+        .case-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 12px; }
+        .case-hero .lede { color: var(--text-secondary); font-size: 1.05rem; max-width: 720px; line-height: 1.7; }
+        .case-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 30px; }
+        .case-meta span { border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: 0.76rem; color: var(--text-secondary); }
+        .case-section { margin-bottom: 30px; }
+        .case-section h2 { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+        .case-section p, .case-section li { color: var(--text-secondary); font-size: 0.96rem; line-height: 1.75; }
+        .case-section ul { padding-left: 18px; }
+        .case-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+        .case-cover { width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--border); margin: 8px 0 28px; background: var(--bg-secondary); }
+    </style>
+    <meta name="theme-color" content="#7c3aed">
+    <script>
+    if (location.hostname.endsWith('vercel.app')) {
+        const s = document.createElement('script');
+        s.defer = true;
+        s.src = '/_vercel/insights/script.js';
+        document.head.appendChild(s);
+    }
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="blog.html">Notes</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <a href="contact.html" class="nav-cta">Hire Me</a>
+        </div>
+    </nav>
+
+    <main class="case-wrap">
+        <a class="case-back" href="projects.html">← All projects</a>
+        <div id="case-root"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Prosun Mukherjee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    const PROJECTS = {
+        studentos: {
+            title: 'StudentOS',
+            lede: 'A production student productivity platform that brings tasks, deadlines, and study planning into one calm workspace.',
+            tags: ['MERN', 'Auth', 'Real-time', 'Product'],
+            problem: 'Students juggle scattered notes, calendar reminders, and messaging apps. The goal was a single low-friction place to see what matters next and act on it.',
+            approach: [
+                'Mapped the core daily loop: capture → prioritize → complete → reflect.',
+                'Built a MERN backbone with authenticated workspaces and real-time updates.',
+                'Designed a mobile-first interface with fast keyboard and touch flows.',
+                'Instrumented the app to measure activation and repeat use.'
+            ],
+            result: 'Shipped as a live product with active users, a stable release cadence, and a clear roadmap for collaborative study spaces.',
+            link: 'https://studentos-liart.vercel.app/'
+        },
+        skillmatch: {
+            title: 'SkillMatch AI',
+            lede: 'An AI-assisted matching tool that helps learners find the right next skill with transparent reasoning.',
+            tags: ['AI', 'Matching', 'UX', 'Node.js'],
+            problem: 'Generic course recommendations ignore context. Learners need suggestions tied to their current level, goals, and time budget.',
+            approach: [
+                'Structured skill and goal inputs into a compact profile.',
+                'Used embeddings plus rule-based filters for explainable matches.',
+                'Showed why each match appears instead of a black-box list.',
+                'Added a human fallback for ambiguous profiles.'
+            ],
+            result: 'A clearer recommendation experience with visible confidence and a path from suggestion to action.',
+            link: 'projects.html'
+        },
+        fitfat: {
+            title: 'FitFat',
+            lede: 'A fitness companion focused on sustainable habits rather than crash plans.',
+            tags: ['React', 'Analytics', 'Mobile-first'],
+            problem: 'Most fitness apps optimize for intensity and drop-off. The goal was consistency: small wins, visible progress, and forgiving recovery.',
+            approach: [
+                'Designed habit-sized workouts and simple streak mechanics.',
+                'Built progress analytics that highlight trends, not daily noise.',
+                'Made logging possible in under ten seconds.',
+                'Added rest and recovery guidance to reduce burnout.'
+            ],
+            result: 'A calmer fitness experience with clear progress signals and low friction for daily use.',
+            link: 'projects.html'
+        },
+        ontrack: {
+            title: 'OnTrack',
+            lede: 'A task and habit tracker built around clarity, not feature bloat.',
+            tags: ['JavaScript', 'Productivity', 'UX'],
+            problem: 'Task managers often become another source of stress. OnTrack was designed around one question: what is the next right action?',
+            approach: [
+                'Prioritized a single daily focus view.',
+                'Kept capture to one input and one shortcut.',
+                'Used gentle reminders and weekly reviews instead of noisy alerts.',
+                'Trimmed every feature that did not support the daily loop.'
+            ],
+            result: 'A lightweight tracker that stays usable on busy days and makes progress visible without pressure.',
+            link: 'projects.html'
+        },
+        objectdetect: {
+            title: 'Object Detection',
+            lede: 'A computer-vision pipeline for detecting and classifying objects in real-world images.',
+            tags: ['Python', 'Computer Vision', 'ML'],
+            problem: 'Manual inspection of images is slow and inconsistent. The project explored reliable detection under varied lighting and clutter.',
+            approach: [
+                'Prepared and augmented a labeled dataset.',
+                'Trained and compared detection models on accuracy and speed.',
+                'Added confidence thresholds and post-processing.',
+                'Evaluated failure cases instead of reporting only aggregate scores.'
+            ],
+            result: 'A working detection pipeline with documented trade-offs between accuracy, latency, and hardware cost.',
+            link: 'projects.html'
+        },
+        crackdetect: {
+            title: 'Road Crack Detection',
+            lede: 'An image-based system for flagging road surface defects to support faster maintenance triage.',
+            tags: ['Python', 'Vision', 'Civic Tech'],
+            problem: 'Road inspections are manual and expensive. A lightweight visual check could help prioritize where crews go first.',
+            approach: [
+                'Collected and cleaned road-surface images.',
+                'Trained a classifier for crack versus normal surfaces.',
+                'Added a review step for low-confidence predictions.',
+                'Measured false negatives carefully because missed defects are costly.'
+            ],
+            result: 'A practical triage prototype that shows how vision models can support maintenance planning.',
+            link: 'projects.html'
+        },
+        bidyapith: {
+            title: 'Bidyapith',
+            lede: 'An education platform concept focused on accessible learning for underserved students.',
+            tags: ['EdTech', 'Full-stack', 'Accessibility'],
+            problem: 'Students in low-connectivity areas need lightweight access to structured lessons and progress tracking.',
+            approach: [
+                'Designed for low bandwidth and small screens first.',
+                'Built a simple lesson and progress model.',
+                'Added offline-friendly reading and cached assets.',
+                'Kept the interface usable without training.'
+            ],
+            result: 'A working EdTech prototype with a clear path to pilot programs.',
+            link: 'projects.html'
+        }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = (params.get('slug') || 'studentos').toLowerCase();
+    const p = PROJECTS[slug] || PROJECTS.studentos;
+    document.title = p.title + ' Case Study | Prosun Mukherjee';
+
+    const root = document.getElementById('case-root');
+    root.innerHTML = `
+        <div class="case-hero">
+            <h1>${p.title}</h1>
+            <p class="lede">${p.lede}</p>
+            <div class="case-meta">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        </div>
+        <div class="case-section">
+            <h2>Problem</h2>
+            <p>${p.problem}</p>
+        </div>
+        <div class="case-section">
+            <h2>Approach</h2>
+            <ul>${p.approach.map(a => `<li>${a}</li>`).join('')}</ul>
+        </div>
+        <div class="case-section">
+            <h2>Outcome</h2>
+            <p>${p.result}</p>
+        </div>
+        <div class="case-actions">
+            <a class="btn btn-primary" href="${p.link}" ${p.link.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>View project</a>
+            <a class="btn btn-secondary" href="contact.html">Talk about this</a>
+        </div>
+    `;
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

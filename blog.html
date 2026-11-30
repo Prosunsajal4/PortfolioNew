@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes &amp; Writing | Prosun Mukherjee</title>
+    <meta name="description" content="Technical notes and essays by Prosun Mukherjee on full-stack engineering, AI, and aerospace systems.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Notes &amp; Writing | Prosun Mukherjee">
+    <meta property="og:description" content="Short, practical notes on building reliable software and researching aerospace power systems.">
+    <meta property="og:url" content="https://prosunmukherjee.vercel.app/blog.html">
+    <meta property="og:image" content="https://prosunmukherjee.vercel.app/images/profile.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <style>
+        .blog-hero { padding: 140px 0 40px; text-align: center; }
+        .blog-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 16px; }
+        .blog-hero p { max-width: 680px; margin: 0 auto; color: var(--text-secondary); font-size: 1.05rem; }
+        .blog-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); padding: 40px 0 100px; }
+        .blog-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px; transition: transform 0.3s ease, border-color 0.3s ease; }
+        .blog-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+        .blog-card .tag { display: inline-block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+        .blog-card h2 { font-size: 1.25rem; margin-bottom: 10px; }
+        .blog-card p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; }
+        .blog-card a { color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+    </style>
+    <meta name="theme-color" content="#7c3aed">
+    <script>
+    if (location.hostname.endsWith('vercel.app')) {
+        const s = document.createElement('script');
+        s.defer = true;
+        s.src = '/_vercel/insights/script.js';
+        document.head.appendChild(s);
+    }
+    </script>
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="blog.html" class="active">Notes</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <a href="contact.html" class="nav-cta">Hire Me</a>
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="blog-hero">
+        <div class="container">
+            <h1>Notes &amp; <span class="gradient-text">Writing</span></h1>
+            <p>Short, practical notes on full-stack engineering, applied AI, and aerospace power systems. No fluff — just what I learn while building.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <span class="tag">Full-Stack</span>
+                    <h2>Designing APIs that survive real traffic</h2>
+                    <p>Why idempotency, pagination, and clear error contracts matter more than trendy frameworks — with a checklist I use before shipping.</p>
+                    <a href="contact.html">Discuss this →</a>
+                </article>
+                <article class="blog-card">
+                    <span class="tag">AI</span>
+                    <h2>Practical AI features users actually keep</h2>
+                    <p>A small framework for shipping AI that helps instead of distracts: narrow scope, visible confidence, and a human fallback.</p>
+                    <a href="contact.html">Discuss this →</a>
+                </article>
+                <article class="blog-card">
+                    <span class="tag">Aerospace</span>
+                    <h2>CubeSat power budgets without the spreadsheet chaos</h2>
+                    <p>How I model orbital eclipse cycles, solar input, and battery margins for a 1U CubeSat — and what surprised me.</p>
+                    <a href="contact.html">Discuss this →</a>
+                </article>
+                <article class="blog-card">
+                    <span class="tag">Performance</span>
+                    <h2>Making a heavy portfolio feel instant</h2>
+                    <p>The specific steps I use: critical CSS, lazy media, request budgeting, and measuring on a mid-range phone.</p>
+                    <a href="contact.html">Discuss this →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Prosun Mukherjee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

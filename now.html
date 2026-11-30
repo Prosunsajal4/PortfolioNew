@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Now | Prosun Mukherjee</title>
+    <meta name="description" content="What Prosun Mukherjee is focused on right now: projects, research, and learning goals.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Now | Prosun Mukherjee">
+    <meta property="og:description" content="Current focus: projects, research, and learning goals.">
+    <meta property="og:url" content="https://prosunmukherjee.vercel.app/now.html">
+    <meta property="og:image" content="https://prosunmukherjee.vercel.app/images/profile.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <style>
+        .now-hero { padding: 140px 0 30px; text-align: center; }
+        .now-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 14px; }
+        .now-hero p { max-width: 640px; margin: 0 auto; color: var(--text-secondary); }
+        .now-list { padding: 30px 0 100px; max-width: 820px; margin: 0 auto; }
+        .now-item { border-left: 2px solid var(--accent); padding: 6px 0 24px 24px; position: relative; }
+        .now-item::before { content: ''; position: absolute; left: -7px; top: 12px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+        .now-item h2 { font-size: 1.15rem; margin-bottom: 6px; }
+        .now-item p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+        .now-updated { font-size: 0.8rem; color: var(--text-tertiary, #94a3b8); margin-top: 10px; }
+    </style>
+    <meta name="theme-color" content="#7c3aed">
+    <script>
+    if (location.hostname.endsWith('vercel.app')) {
+        const s = document.createElement('script');
+        s.defer = true;
+        s.src = '/_vercel/insights/script.js';
+        document.head.appendChild(s);
+    }
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="blog.html">Notes</a>
+                <a href="now.html" class="active">Now</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="now-hero">
+        <div class="container">
+            <h1>What I'm doing <span class="gradient-text">now</span></h1>
+            <p>A snapshot of my current focus. Updated whenever things change.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="now-list">
+                <div class="now-item">
+                    <h2>Building StudentOS</h2>
+                    <p>Turning a student productivity idea into a production-ready platform: authentication, real-time data, and a clean mobile-first UI.</p>
+                </div>
+                <div class="now-item">
+                    <h2>Final-year ECE thesis</h2>
+                    <p>Modeling the electrical power system of a 1U CubeSat in low Earth orbit, including eclipse cycles, solar generation, and battery margins.</p>
+                </div>
+                <div class="now-item">
+                    <h2>Learning in public</h2>
+                    <p>Writing short notes on full-stack architecture, practical AI, and performance. Sharing what worked and what did not.</p>
+                </div>
+                <div class="now-item">
+                    <h2>Open to opportunities</h2>
+                    <p>Looking for full-stack engineering roles and research collaborations where I can ship reliable software with a strong team.</p>
+                </div>
+                <p class="now-updated">Last updated: December 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Prosun Mukherjee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -15,6 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
     <style>
     /* ===== CONTACT PAGE ULTRA PREMIUM ===== */
@@ -387,6 +388,15 @@
     .contact-cta-row h2 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
     .contact-cta-row p { color: var(--text-muted); margin-bottom: 28px; font-size: 1rem; }
     </style>
+    <meta name="theme-color" content="#7c3aed">
+    <script>
+    if (location.hostname.endsWith('vercel.app')) {
+        const s = document.createElement('script');
+        s.defer = true;
+        s.src = '/_vercel/insights/script.js';
+        document.head.appendChild(s);
+    }
+    </script>
 </head>
 <body>
     <div class="bg-orbs">
@@ -422,7 +432,7 @@
         <div class="container">
             <div class="hero-label">📡 Open for Opportunities</div>
             <h1>Let's Build the<br><span class="gradient-text">Future Together</span></h1>
-            <p class="hero-sub">Whether it's a startup idea, research collaboration, freelance project, or just a great conversation — I'm always open to connect.</p>
+            <p class="hero-sub" data-copy="contactLead">Whether it's a startup idea, research collaboration, freelance project, or just a great conversation — I'm always open to connect.</p>
             <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
                 <div class="contact-avail-badge">
                     <div class="avail-pulse"></div>
@@ -599,6 +609,9 @@
                     <a href="projects.html">Projects</a>
                     <a href="index.html#research">Research</a>
                     <a href="contact.html">Contact</a>
+                    <a href="blog.html">Notes</a>
+                    <a href="now.html">Now</a>
+                    <a href="resume.html">Resume</a>
                 </div>
                 <div class="footer-social">
                     <h4>Connect</h4>
@@ -660,25 +673,35 @@
         this.dataset.userEdited = '1';
     });
 
-    // Form submit
+    // Form submit — opens a prefilled email so messages actually reach the inbox.
     document.getElementById('contact-form-v2').addEventListener('submit', function(e) {
         e.preventDefault();
+        const name = document.getElementById('cf-name').value.trim();
+        const email = document.getElementById('cf-email').value.trim();
+        const subject = document.getElementById('cf-subject').value.trim() || 'Portfolio inquiry';
+        const message = document.getElementById('cf-message').value.trim();
+        const topic = document.getElementById('inquiry-topic').value || 'Hiring';
+        if (!name || !email || !message) {
+            alert('Please fill in your name, email, and message.');
+            return;
+        }
         const btn = document.getElementById('send-btn');
         const btnText = document.getElementById('send-btn-text');
         const btnIcon = document.getElementById('send-btn-icon');
         btn.classList.add('sending');
-        btnText.textContent = 'Launching...';
+        btnText.textContent = 'Opening mail...';
         btnIcon.textContent = '⏳';
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`);
+        const mailto = `mailto:prosunsajal123@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+        window.location.href = mailto;
         setTimeout(() => {
             btn.classList.remove('sending');
             btn.classList.add('sent');
-            btnText.textContent = 'Message Sent!';
+            btnText.textContent = 'Message Ready!';
             btnIcon.textContent = '✅';
-            setTimeout(() => {
-                document.getElementById('form-content').style.display = 'none';
-                document.getElementById('form-success').classList.add('show');
-            }, 800);
-        }, 1800);
+            document.getElementById('form-content').style.display = 'none';
+            document.getElementById('form-success').classList.add('show');
+        }, 700);
     });
     </script>
 </body>

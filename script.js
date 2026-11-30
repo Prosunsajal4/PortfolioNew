@@ -1530,7 +1530,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             paper: { label: 'Paper', icon: '📄' },
             luxury: { label: 'Luxury', icon: '💎' },
             retro: { label: 'Retro', icon: '📼' },
-            monochrome: { label: 'Mono', icon: '⬛' }
+            monochrome: { label: 'Mono', icon: '⬛' },
+            cyberpunk: { label: 'Cyberpunk', icon: '🌆' },
+            swiss: { label: 'Swiss', icon: '🇨🇭' },
+            nature: { label: 'Nature', icon: '🌿' },
+            cosmic: { label: 'Cosmic', icon: '🪐' }
         },
         modeConfig: {
             original: { theme: 'default', bg: 'orbs', flow: 'smooth', interaction: 'classic', glow: 100, tilt: false, styles: studioStyles() },
@@ -1546,7 +1550,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             paper: { theme: 'amber', bg: 'none', flow: 'smooth', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ font: 'serif', scale: 'normal', align: 'left', width: 'narrow', radius: 'sharp', heading: 'normal', card: 'outline', button: 'outline', nav: 'minimal', shadow: 'none', border: 'strong', hover: 'lift', speed: 'slow', cursor: 'default' }) },
             luxury: { theme: 'amber', bg: 'orbs', flow: 'glide', interaction: 'magnetic', glow: 60, tilt: false, styles: studioStyles({ font: 'serif', scale: 'large', align: 'center', width: 'narrow', radius: 'round', heading: 'normal', card: 'elevated', button: 'gradient', nav: 'floating', shadow: 'deep', border: 'subtle', hover: 'lift', speed: 'slow', cursor: 'glow' }) },
             retro: { theme: 'ember', bg: 'grid', flow: 'snappy', interaction: 'ripple', glow: 40, tilt: true, styles: studioStyles({ font: 'mono', scale: 'normal', align: 'center', width: 'wide', radius: 'sharp', heading: 'uppercase', card: 'outline', button: 'square', nav: 'solid', shadow: 'soft', border: 'strong', hover: 'tilt', speed: 'fast', cursor: 'default' }) },
-            monochrome: { theme: 'graphite', bg: 'dots', flow: 'smooth', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ font: 'sans', scale: 'normal', align: 'left', width: 'normal', radius: 'sharp', heading: 'tight', card: 'outline', button: 'outline', nav: 'solid', shadow: 'none', border: 'subtle', hover: 'none', speed: 'normal', cursor: 'default' }) }
+            monochrome: { theme: 'graphite', bg: 'dots', flow: 'smooth', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ font: 'sans', scale: 'normal', align: 'left', width: 'normal', radius: 'sharp', heading: 'tight', card: 'outline', button: 'outline', nav: 'solid', shadow: 'none', border: 'subtle', hover: 'none', speed: 'normal', cursor: 'default' }) },
+            cyberpunk: { theme: 'sapphire', bg: 'tunnel', flow: 'snappy', interaction: 'spotlight', glow: 100, tilt: true, styles: studioStyles({ font: 'display', scale: 'large', align: 'left', width: 'wide', radius: 'sharp', heading: 'uppercase', card: 'glass', button: 'gradient', nav: 'floating', shadow: 'glow', border: 'strong', hover: 'glow', speed: 'fast', cursor: 'glow' }) },
+            swiss: { theme: 'graphite', bg: 'none', flow: 'smooth', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ font: 'sans', scale: 'normal', align: 'left', width: 'narrow', radius: 'sharp', heading: 'tight', card: 'default', button: 'square', nav: 'minimal', shadow: 'none', border: 'subtle', hover: 'lift', speed: 'slow', cursor: 'default' }) },
+            nature: { theme: 'emerald', bg: 'waves', flow: 'glide', interaction: 'magnetic', glow: 40, tilt: false, styles: studioStyles({ font: 'serif', scale: 'normal', align: 'left', width: 'normal', radius: 'round', heading: 'normal', card: 'elevated', button: 'outline', nav: 'floating', shadow: 'soft', border: 'subtle', hover: 'lift', speed: 'normal', cursor: 'default' }) },
+            cosmic: { theme: 'default', bg: 'galaxy', flow: 'cinematic', interaction: 'spotlight', glow: 85, tilt: true, styles: studioStyles({ font: 'rounded', scale: 'large', align: 'center', width: 'wide', radius: 'round', heading: 'uppercase', card: 'glass', button: 'gradient', nav: 'floating', shadow: 'deep', border: 'none', hover: 'glow', speed: 'slow', cursor: 'glow' }) }
         },
 
         init() {
@@ -1558,6 +1566,27 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.bindGlobal();
             this.bindInteractions();
             this.bindReactivity();
+            this.initReveal();
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('sw.js').catch(() => {});
+                });
+            }
+        },
+
+        initReveal() {
+            if (!('IntersectionObserver' in window)) return;
+            const targets = document.querySelectorAll('section > .container > *, .feature-card, .project-card, .bento-card, .philo-card');
+            targets.forEach(el => el.classList.add('dx-reveal'));
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('dx-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+            targets.forEach(el => io.observe(el));
         },
 
         buildEffects() {
@@ -1593,6 +1622,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     <span aria-hidden="true">⌨️</span>
                     <span>Terminal</span>
                 </button>
+                <button class="dx-lang-btn" type="button" aria-label="Toggle Bengali and English">বাংলা</button>
             `;
             document.body.appendChild(this.dock);
             this.launcher = this.dock.querySelector('.dx-launcher');
@@ -1605,6 +1635,30 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 const term = document.getElementById('cyber-terminal');
                 if (term) term.classList.toggle('open');
             });
+
+            const langBtn = this.dock.querySelector('.dx-lang-btn');
+            if (langBtn) langBtn.addEventListener('click', () => this.toggleLanguage(langBtn));
+        },
+
+        toggleLanguage(btn) {
+            const bn = {
+                heroTitle: 'ফুল-স্ট্যাক ইঞ্জিনিয়ার ও ইসিই গবেষক',
+                heroSubtitle: 'আমি স্কেলযোগ্য ফুল-স্ট্যাক পণ্য, ব্যবহারিক এআই ফিচার এবং অ্যারোস্পেস পাওয়ার সিমুলেশন তৈরি করি।',
+                heroCta: 'প্রজেক্ট দেখুন',
+                contactLead: 'কোনো প্রজেক্ট বা গবেষণা আইডিয়া আছে? কথা বলি।'
+            };
+            const isBn = document.body.classList.toggle('dx-lang-bn');
+            document.querySelectorAll('[data-copy]').forEach(el => {
+                const key = el.getAttribute('data-copy');
+                if (isBn) {
+                    if (!el.dataset.originalText) el.dataset.originalText = el.textContent;
+                    if (bn[key]) el.textContent = bn[key];
+                } else if (el.dataset.originalText) {
+                    el.textContent = el.dataset.originalText;
+                }
+            });
+            if (btn) btn.textContent = isBn ? 'English' : 'বাংলা';
+            this.toast(isBn ? 'ভাষা: বাংলা' : 'Language: English');
         },
 
         buildPanel() {
@@ -2538,6 +2592,37 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             });
         },
 
+        shuffleContent() {
+            const variants = {
+                heroTitle: [
+                    'Full-Stack Engineer & ECE Researcher',
+                    'MERN Stack Developer & Researcher',
+                    'Web Architect & Satellite Researcher',
+                    'Software Engineer & Problem Solver'
+                ],
+                heroSubtitle: [
+                    'Full-stack engineer, AI builder, and ECE researcher focused on resilient architecture and polished UX.',
+                    'I design systems that work — from CubeSat power models to production web platforms.',
+                    'Final-year ECE student turning complex problems into clear, usable software.',
+                    'Modern web architecture, practical AI, and aerospace simulation in one toolkit.'
+                ],
+                heroCta: ['View projects', 'Explore work', 'See what I build', 'Browse portfolio'],
+                tagline: ['Build. Measure. Improve.', 'Code with purpose.', 'Systems that scale.', 'Engineering clarity.'],
+                contactLead: ['Have a project or research idea? Let’s talk.', 'Open to collaborations and full-stack roles.', 'I reply within 24 hours — reach out.', 'Let’s build something reliable together.']
+            };
+            Object.keys(variants).forEach(key => {
+                document.querySelectorAll('[data-copy="' + key + '"]').forEach(el => {
+                    const arr = variants[key];
+                    el.textContent = arr[Math.floor(Math.random() * arr.length)];
+                });
+            });
+        },
+
+        toggleFocus() {
+            const on = document.body.classList.toggle('dx-focus-mode');
+            this.toast(on ? 'Focus mode on' : 'Focus mode off');
+        },
+
         shuffle() {
             const pick = arr => arr[Math.floor(Math.random() * arr.length)];
             document.body.classList.add('dx-shuffling');
@@ -2590,6 +2675,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.updateModeChips('original');
             try { localStorage.setItem('pm_mode', 'original'); } catch (e) {}
             this.updateTokens();
+            this.shuffleContent();
             this.toast('Shuffled a fresh look');
             try { if (this.sfx && typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChord(); } catch (e) {}
         },
@@ -3356,8 +3442,79 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     break;
                 }
 
+                case 'focus': {
+                    ExperimentLabUI.toggleFocus();
+                    this.print(`[CONTROL]: Focus mode toggled.`, '#a78bfa');
+                    break;
+                }
+
+                case 'theme': {
+                    const themeName = (args[1] || '').toLowerCase();
+                    if (themeName === 'dark' || themeName === 'light') {
+                        ExperimentLabUI.setTheme(themeName);
+                        this.print(`[CONTROL]: Theme set to ${themeName}.`, '#38bdf8');
+                    } else {
+                        this.print(`[CONTROL]: Usage: theme dark|light`, '#f87171');
+                    }
+                    break;
+                }
+
+                case 'export': {
+                    ExperimentLabUI.copyStyle();
+                    this.print(`[CONTROL]: Style JSON copied to clipboard.`, '#34d399');
+                    break;
+                }
+
+                case 'import': {
+                    const raw = window.prompt('Paste style JSON:');
+                    if (!raw) { this.print(`[CONTROL]: Import cancelled.`, '#f87171'); break; }
+                    try {
+                        const data = JSON.parse(raw);
+                        Object.keys(data).forEach(k => {
+                            if (k === 'mode') ExperimentLabUI.setMode(data[k]);
+                            else if (k === 'bg') ExperimentLabUI.setBackground(data[k]);
+                            else if (k === 'density') ExperimentLabUI.setDensity(data[k]);
+                            else if (k === 'motion') ExperimentLabUI.setMotion(data[k]);
+                            else if (k === 'font') ExperimentLabUI.setStyle('font', data[k]);
+                            else if (k === 'accent') ExperimentLabUI.applyCustomAccent(data[k]);
+                        });
+                        this.print(`[CONTROL]: Style imported.`, '#34d399');
+                    } catch (e) {
+                        this.print(`[CONTROL]: Invalid JSON.`, '#f87171');
+                    }
+                    break;
+                }
+
+                case 'random': {
+                    ExperimentLabUI.shuffle();
+                    this.print(`[CONTROL]: Random look applied.`, '#ec4899');
+                    break;
+                }
+
+                case 'font-size': {
+                    const size = args[1] || '';
+                    if (['small','normal','large','xlarge'].includes(size)) {
+                        ExperimentLabUI.setStyle('scale', size);
+                        this.print(`[CONTROL]: Font size set to ${size}.`, '#38bdf8');
+                    } else {
+                        this.print(`[CONTROL]: Usage: font-size small|normal|large|xlarge`, '#f87171');
+                    }
+                    break;
+                }
+
+                case 'reset': {
+                    ExperimentLabUI.reset();
+                    this.print(`[CONTROL]: Everything reset to original.`, '#a78bfa');
+                    break;
+                }
+
+                case 'help': {
+                    this.print(`[HELP]: Try background, bg, flow, density, motion, font, shadow, border, hover, speed, cursor, reactivity, perf, a11y, glow, accent, randombg, focus, theme, export, import, random, font-size, reset, modes, mode <name>, style-shuffle, mode-roll, surprise-accent, save-look, look, copy-style, reset-design`, '#38bdf8');
+                    break;
+                }
+
                 case 'control': {
-                    this.print(`[CONTROL]: Full control commands: bg, flow, density, motion, font, shadow, border, hover, speed, cursor, reactivity, perf, a11y, glow, accent, randombg, modes, mode <name>, style-shuffle, mode-roll, surprise-accent, save-look, look, copy-style, reset-design`, '#a78bfa');
+                    this.print(`[CONTROL]: Full control commands: bg, flow, density, motion, font, shadow, border, hover, speed, cursor, reactivity, perf, a11y, glow, accent, randombg, focus, theme, export, import, random, font-size, reset, help, modes, mode <name>, style-shuffle, mode-roll, surprise-accent, save-look, look, copy-style, reset-design`, '#a78bfa');
                     break;
                 }
 
