@@ -1162,6 +1162,19 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
     // ----------------------------------------
     // 9. Design Studio — professional, accessible appearance controls
     // ----------------------------------------
+    const studioStyles = (overrides) => Object.assign({
+        font: 'sans',
+        scale: 'normal',
+        align: 'left',
+        width: 'normal',
+        radius: 'soft',
+        layout: 'grid',
+        heading: 'normal',
+        card: 'default',
+        button: 'default',
+        nav: 'default'
+    }, overrides || {});
+
     const ExperimentLabUI = {
         dock: null,
         panel: null,
@@ -1181,19 +1194,39 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         entrance: true,
         glow: 100,
         customHex: '7c3aed',
+        customAccent: null,
+        theme: 'default',
+        density: 'comfortable',
+        motion: 'full',
         bg: 'orbs',
         interaction: 'classic',
         flow: 'smooth',
         parallax: false,
         tilt: false,
         mode: 'original',
-        styles: { font: 'sans', scale: 'normal', align: 'left', width: 'normal', radius: 'soft', layout: 'grid', heading: 'normal' },
+        peekState: null,
+        styles: studioStyles(),
+        modeMeta: {
+            original: { label: 'Original', icon: '✨' },
+            editorial: { label: 'Editorial', icon: '📖' },
+            brutalist: { label: 'Brutalist', icon: '🧱' },
+            minimal: { label: 'Minimal', icon: '◯' },
+            playful: { label: 'Playful', icon: '🎉' },
+            glass: { label: 'Glass', icon: '🫧' },
+            terminal: { label: 'Terminal', icon: '⌨️' },
+            aurora: { label: 'Aurora', icon: '🌌' },
+            highcontrast: { label: 'Contrast', icon: '◐' }
+        },
         modeConfig: {
-            original: { theme: 'default', bg: 'orbs', flow: 'smooth', interaction: 'classic', glow: 100, tilt: false, styles: { font: 'sans', scale: 'normal', align: 'left', width: 'normal', radius: 'soft', layout: 'grid', heading: 'normal' } },
-            editorial: { theme: 'graphite', bg: 'none', flow: 'smooth', interaction: 'classic', glow: 20, tilt: false, styles: { font: 'serif', scale: 'large', align: 'left', width: 'narrow', radius: 'sharp', layout: 'grid', heading: 'normal' } },
-            brutalist: { theme: 'graphite', bg: 'grid', flow: 'snappy', interaction: 'magnetic', glow: 0, tilt: false, styles: { font: 'mono', scale: 'normal', align: 'left', width: 'wide', radius: 'sharp', layout: 'grid', heading: 'uppercase' } },
-            minimal: { theme: 'graphite', bg: 'none', flow: 'smooth', interaction: 'classic', glow: 0, tilt: false, styles: { font: 'sans', scale: 'normal', align: 'center', width: 'narrow', radius: 'sharp', layout: 'grid', heading: 'normal' } },
-            playful: { theme: 'ember', bg: 'stars', flow: 'cinematic', interaction: 'ripple', glow: 100, tilt: true, styles: { font: 'rounded', scale: 'large', align: 'center', width: 'normal', radius: 'round', layout: 'grid', heading: 'normal' } }
+            original: { theme: 'default', bg: 'orbs', flow: 'smooth', interaction: 'classic', glow: 100, tilt: false, styles: studioStyles() },
+            editorial: { theme: 'graphite', bg: 'none', flow: 'smooth', interaction: 'classic', glow: 20, tilt: false, styles: studioStyles({ font: 'serif', scale: 'large', align: 'left', width: 'narrow', radius: 'sharp', heading: 'normal', card: 'outline', button: 'outline', nav: 'minimal' }) },
+            brutalist: { theme: 'graphite', bg: 'grid', flow: 'snappy', interaction: 'magnetic', glow: 0, tilt: false, styles: studioStyles({ font: 'mono', align: 'left', width: 'wide', radius: 'sharp', heading: 'uppercase', card: 'outline', button: 'square', nav: 'solid' }) },
+            minimal: { theme: 'graphite', bg: 'none', flow: 'smooth', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ align: 'center', width: 'narrow', radius: 'sharp', card: 'default', button: 'outline', nav: 'minimal' }) },
+            playful: { theme: 'ember', bg: 'stars', flow: 'cinematic', interaction: 'ripple', glow: 100, tilt: true, styles: studioStyles({ font: 'rounded', scale: 'large', align: 'center', radius: 'round', card: 'elevated', button: 'gradient', nav: 'floating' }) },
+            glass: { theme: 'sapphire', bg: 'aurora', flow: 'glide', interaction: 'spotlight', glow: 75, tilt: false, styles: studioStyles({ font: 'rounded', align: 'center', radius: 'round', card: 'glass', button: 'outline', nav: 'floating' }) },
+            terminal: { theme: 'emerald', bg: 'grid', flow: 'snappy', interaction: 'magnetic', glow: 0, tilt: false, styles: studioStyles({ font: 'mono', scale: 'small', width: 'narrow', radius: 'sharp', layout: 'list', heading: 'tight', card: 'outline', button: 'square', nav: 'minimal' }) },
+            aurora: { theme: 'emerald', bg: 'aurora', flow: 'cinematic', interaction: 'spotlight', glow: 95, tilt: true, styles: studioStyles({ font: 'rounded', scale: 'large', align: 'center', width: 'wide', radius: 'round', card: 'elevated', button: 'gradient', nav: 'floating' }) },
+            highcontrast: { theme: 'graphite', bg: 'none', flow: 'snappy', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ scale: 'large', align: 'left', radius: 'sharp', heading: 'uppercase', card: 'outline', button: 'square', nav: 'solid' }) }
         },
 
         init() {
@@ -1201,6 +1234,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.buildEffects();
             this.buildPanel();
             this.restore();
+            this.updateLookSlots();
             this.bindGlobal();
             this.bindInteractions();
         },
@@ -1241,6 +1275,13 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 </button>
             `).join('');
 
+            const modeChips = Object.keys(this.modeMeta).map(key => {
+                const meta = this.modeMeta[key];
+                const active = key === 'original' ? ' active' : '';
+                const pressed = key === 'original' ? 'true' : 'false';
+                return `<button class="dx-mode-chip${active}" type="button" data-mode="${key}" aria-pressed="${pressed}">${meta.icon} ${meta.label}</button>`;
+            }).join('');
+
             const customHex = (this.customHex || '7c3aed').toLowerCase();
             const customAccentRow = `
                 <div class="dx-custom-row">
@@ -1262,7 +1303,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 <div class="dx-studio-head">
                     <div>
                         <div class="dx-studio-title">Design studio</div>
-                        <div class="dx-studio-sub">Play with palettes, backgrounds &amp; motion.</div>
+                        <div class="dx-studio-sub">9 styles · 10 groups · Ctrl/⌘+Shift+D &amp; M</div>
                     </div>
                     <button class="dx-studio-close" type="button" aria-label="Close design studio">&times;</button>
                 </div>
@@ -1270,13 +1311,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 <div class="dx-studio-body">
                     <section class="dx-group">
                         <div class="dx-group-label">One-click styles</div>
-                        <div class="dx-mode-row">
-                            <button class="dx-mode-chip active" type="button" data-mode="original" aria-pressed="true">Original</button>
-                            <button class="dx-mode-chip" type="button" data-mode="editorial" aria-pressed="false">Editorial</button>
-                            <button class="dx-mode-chip" type="button" data-mode="brutalist" aria-pressed="false">Brutalist</button>
-                            <button class="dx-mode-chip" type="button" data-mode="minimal" aria-pressed="false">Minimal</button>
-                            <button class="dx-mode-chip" type="button" data-mode="playful" aria-pressed="false">Playful</button>
-                        </div>
+                        <div class="dx-mode-row">${modeChips}</div>
                     </section>
 
                     <section class="dx-group">
@@ -1323,15 +1358,41 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     </section>
 
                     <section class="dx-group">
+                        <div class="dx-group-label">Components</div>
+                        <div class="dx-segmented" role="group" aria-label="Card style">
+                            <button type="button" data-card="default">Cards</button>
+                            <button type="button" data-card="elevated">Elevated</button>
+                            <button type="button" data-card="outline">Outline</button>
+                            <button type="button" data-card="glass">Glass</button>
+                        </div>
+                        <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Button style">
+                            <button type="button" data-button="default">Buttons</button>
+                            <button type="button" data-button="square">Square</button>
+                            <button type="button" data-button="outline">Outline</button>
+                            <button type="button" data-button="gradient">Gradient</button>
+                        </div>
+                        <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Navigation style">
+                            <button type="button" data-nav="default">Nav default</button>
+                            <button type="button" data-nav="floating">Floating</button>
+                            <button type="button" data-nav="solid">Solid</button>
+                            <button type="button" data-nav="minimal">Minimal</button>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
                         <div class="dx-group-label">Palette</div>
                         <div class="dx-preset-grid">${palette}${customAccentRow}</div>
+                        <div class="exp-action-grid" style="margin-top:8px">
+                            <button class="exp-action-btn dx-surprise-accent" type="button">🎨 Surprise accent</button>
+                        </div>
                     </section>
 
                     <section class="dx-group">
                         <div class="dx-group-label">Layout density</div>
                         <div class="dx-segmented" role="group" aria-label="Layout density">
+                            <button type="button" data-density="compact">Compact</button>
                             <button type="button" data-density="comfortable" aria-pressed="true">Comfortable</button>
-                            <button type="button" data-density="compact" aria-pressed="false">Compact</button>
+                            <button type="button" data-density="spacious">Spacious</button>
                         </div>
                     </section>
 
@@ -1373,6 +1434,9 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-bg="orbs">Orbs</button>
                             <button type="button" data-bg="grid">Grid</button>
                             <button type="button" data-bg="stars">Stars</button>
+                            <button type="button" data-bg="aurora">Aurora</button>
+                            <button type="button" data-bg="waves">Waves</button>
+                            <button type="button" data-bg="dots">Dots</button>
                             <button type="button" data-bg="none">None</button>
                         </div>
                     </section>
@@ -1393,6 +1457,8 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-flow="cinematic">Cinematic</button>
                             <button type="button" data-flow="smooth">Smooth</button>
                             <button type="button" data-flow="snappy">Snappy</button>
+                            <button type="button" data-flow="bounce">Bounce</button>
+                            <button type="button" data-flow="glide">Glide</button>
                         </div>
                     </section>
 
@@ -1420,7 +1486,38 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                         </div>
                         <div class="exp-action-grid" style="margin-top:8px">
                             <button class="exp-action-btn dx-shuffle" type="button">&#x1F3B2; Shuffle</button>
+                            <button class="exp-action-btn dx-mode-roll" type="button">&#x1F3AF; Mode roulette</button>
                             <button class="exp-action-btn dx-pulse-btn" type="button">&#x2726; Pulse</button>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
+                        <div class="dx-group-label">Saved looks</div>
+                        <div class="dx-look-list">
+                            <div class="dx-look-slot" data-slot="1">
+                                <span class="dx-look-label">Slot 1</span>
+                                <div class="dx-look-actions">
+                                    <button type="button" data-look-save="1">Save</button>
+                                    <button type="button" data-look-apply="1" disabled>Apply</button>
+                                    <button type="button" data-look-clear="1" aria-label="Clear slot 1" disabled>&times;</button>
+                                </div>
+                            </div>
+                            <div class="dx-look-slot" data-slot="2">
+                                <span class="dx-look-label">Slot 2</span>
+                                <div class="dx-look-actions">
+                                    <button type="button" data-look-save="2">Save</button>
+                                    <button type="button" data-look-apply="2" disabled>Apply</button>
+                                    <button type="button" data-look-clear="2" aria-label="Clear slot 2" disabled>&times;</button>
+                                </div>
+                            </div>
+                            <div class="dx-look-slot" data-slot="3">
+                                <span class="dx-look-label">Slot 3</span>
+                                <div class="dx-look-actions">
+                                    <button type="button" data-look-save="3">Save</button>
+                                    <button type="button" data-look-apply="3" disabled>Apply</button>
+                                    <button type="button" data-look-clear="3" aria-label="Clear slot 3" disabled>&times;</button>
+                                </div>
+                            </div>
                         </div>
                     </section>
 
@@ -1444,7 +1541,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 </div>
 
                 <div class="dx-studio-foot">
-                    <button class="dx-reset" type="button">Reset to defaults</button>
+                    <div class="dx-foot-actions">
+                        <button class="dx-reset" type="button">Reset</button>
+                        <button class="dx-peek" type="button" aria-label="Hold to preview the original design">Peek original</button>
+                        <button class="dx-copy-style" type="button">Copy style</button>
+                    </div>
                     <span class="dx-saved">Saved in this browser</span>
                 </div>
             `;
@@ -1456,7 +1557,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 btn.addEventListener('click', () => this.setMode(btn.dataset.mode));
             });
 
-            ['font', 'scale', 'heading', 'align', 'width', 'layout', 'radius'].forEach(key => {
+            ['font', 'scale', 'heading', 'align', 'width', 'layout', 'radius', 'card', 'button', 'nav'].forEach(key => {
                 this.panel.querySelectorAll('[data-' + key + ']').forEach(btn => {
                     btn.addEventListener('click', () => this.setStyle(key, btn.dataset[key]));
                 });
@@ -1528,11 +1629,52 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 this.pulse();
                 try { if (this.sfx && typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChord(); } catch (e) {}
             });
+
+            const modeRollBtn = this.panel.querySelector('.dx-mode-roll');
+            if (modeRollBtn) modeRollBtn.addEventListener('click', () => this.shuffleMode());
+
+            const surpriseBtn = this.panel.querySelector('.dx-surprise-accent');
+            if (surpriseBtn) surpriseBtn.addEventListener('click', () => this.surpriseAccent());
+
+            this.panel.querySelectorAll('[data-look-save]').forEach(btn => {
+                btn.addEventListener('click', () => this.saveLook(btn.dataset.lookSave));
+            });
+            this.panel.querySelectorAll('[data-look-apply]').forEach(btn => {
+                btn.addEventListener('click', () => this.applyLook(btn.dataset.lookApply));
+            });
+            this.panel.querySelectorAll('[data-look-clear]').forEach(btn => {
+                btn.addEventListener('click', () => this.clearLook(btn.dataset.lookClear));
+            });
+
+            const peekBtn = this.panel.querySelector('.dx-peek');
+            if (peekBtn) {
+                peekBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); this.peekOriginal(); });
+                ['pointerup', 'pointerleave', 'pointercancel'].forEach(type => peekBtn.addEventListener(type, () => this.endPeek()));
+                peekBtn.addEventListener('keydown', (e) => {
+                    if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); this.peekOriginal(); }
+                });
+                peekBtn.addEventListener('keyup', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.endPeek(); }
+                });
+                peekBtn.addEventListener('blur', () => this.endPeek());
+            }
+
+            const copyBtn = this.panel.querySelector('.dx-copy-style');
+            if (copyBtn) copyBtn.addEventListener('click', () => this.copyStyle());
         },
 
         bindGlobal() {
             window.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && this.panel.classList.contains('open')) this.close();
+                const typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable);
+                if (typing) return;
+                if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'd' || e.key === 'D')) {
+                    e.preventDefault();
+                    this.toggle();
+                } else if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'm' || e.key === 'M')) {
+                    e.preventDefault();
+                    this.cycleMode();
+                }
             });
             document.addEventListener('click', (e) => {
                 if (!this.panel.classList.contains('open')) return;
@@ -1573,6 +1715,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         },
 
         setTheme(theme, silent) {
+            this.theme = theme || 'default';
             this.applyTheme(theme);
             if (!silent) this.markCustom();
             this.updateThemeButtons(theme);
@@ -1583,7 +1726,8 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         },
 
         setDensity(mode, silent) {
-            if (mode === 'compact') document.documentElement.setAttribute('data-density', 'compact');
+            this.density = mode || 'comfortable';
+            if (this.density !== 'comfortable') document.documentElement.setAttribute('data-density', this.density);
             else document.documentElement.removeAttribute('data-density');
             if (!silent) this.markCustom();
             this.panel.querySelectorAll('[data-density]').forEach(b => {
@@ -1596,7 +1740,8 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         },
 
         setMotion(mode, silent) {
-            if (mode === 'reduced') document.documentElement.setAttribute('data-motion', 'reduced');
+            this.motion = mode || 'full';
+            if (this.motion === 'reduced') document.documentElement.setAttribute('data-motion', 'reduced');
             else document.documentElement.removeAttribute('data-motion');
             this.panel.querySelectorAll('[data-motion]').forEach(b => {
                 const on = b.dataset.motion === mode;
@@ -1614,12 +1759,16 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 const soundOn = (typeof SoundEngine !== 'undefined' && SoundEngine) ? SoundEngine.enabled : on;
                 this.soundBtn.textContent = soundOn ? 'On' : 'Off';
             }
+            const sw = this.panel ? this.panel.querySelector('.dx-sfx-switch') : null;
+            if (sw) sw.checked = this.sfx;
             if (!silent) { try { if (this.sfx && typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
         },
 
         setEntrance(on, silent) {
             this.entrance = !!on;
             document.documentElement.setAttribute('data-anim', on ? 'on' : 'off');
+            const sw = this.panel ? this.panel.querySelector('.dx-entrance-switch') : null;
+            if (sw) sw.checked = this.entrance;
             try { localStorage.setItem('pm_entrance', on ? '1' : '0'); } catch (e) {}
             if (!silent) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
         },
@@ -1642,6 +1791,10 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 root.style.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, ${a})`);
                 root.style.setProperty('--shadow-accent', `0 4px 30px rgba(${r}, ${g}, ${b}, ${a})`);
             }
+            const input = this.panel ? this.panel.querySelector('#dx-glow') : null;
+            const valueEl = this.panel ? this.panel.querySelector('.dx-glow-value') : null;
+            if (input) input.value = this.glow;
+            if (valueEl) valueEl.textContent = this.glow;
             try { localStorage.setItem('pm_glow', String(this.glow)); } catch (e) {}
             if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
         },
@@ -1650,6 +1803,12 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             const clean = (hex || '').trim().replace(/^#/, '');
             if (!/^([0-9a-f]{6})$/i.test(clean)) return false;
             if (!silent) this.markCustom();
+            this.customHex = clean;
+            this.customAccent = clean;
+            const input = this.panel ? this.panel.querySelector('#dx-color-input') : null;
+            const hexEl = this.panel ? this.panel.querySelector('.dx-hex') : null;
+            if (input) input.value = '#' + clean;
+            if (hexEl) hexEl.textContent = '#' + clean;
             const r = parseInt(clean.slice(0, 2), 16), g = parseInt(clean.slice(2, 4), 16), b = parseInt(clean.slice(4, 6), 16);
             const root = document.documentElement;
             const accentLight = `rgba(${r}, ${g}, ${b}, 0.78)`;
@@ -1665,6 +1824,21 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             try { localStorage.setItem('pm_accent', clean); } catch (e) {}
             if (!silent) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChime(4); } catch (e) {} }
             return true;
+        },
+
+        clearCustomAccent(silent) {
+            const root = document.documentElement;
+            ['--accent', '--accent-light', '--accent-glow', '--accent-bg', '--gradient-1', '--gradient-2', '--shadow-accent'].forEach(prop => root.style.removeProperty(prop));
+            this.customHex = '7c3aed';
+            this.customAccent = null;
+            const input = this.panel ? this.panel.querySelector('#dx-color-input') : null;
+            const hexEl = this.panel ? this.panel.querySelector('.dx-hex') : null;
+            if (input) input.value = '#' + this.customHex;
+            if (hexEl) hexEl.textContent = '#' + this.customHex;
+            this.setGlow(this.glow, true);
+            if (this.panel) this.updateTokens();
+            try { localStorage.removeItem('pm_accent'); } catch (e) {}
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
         },
 
         updateSegmented(attr, value) {
@@ -1768,10 +1942,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
 
         shuffle() {
             const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+            this.clearCustomAccent(true);
             this.setTheme(pick(this.presets.map(p => p.id)), true);
-            this.setBackground(pick(['orbs', 'grid', 'stars', 'none']), true);
+            this.setBackground(pick(['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'none']), true);
             this.setInteraction(pick(['classic', 'magnetic', 'spotlight', 'ripple']), true);
-            this.setFlow(pick(['cinematic', 'smooth', 'snappy']), true);
+            this.setFlow(pick(['cinematic', 'smooth', 'snappy', 'bounce', 'glide']), true);
             this.setParallax(Math.random() > 0.5, true);
             this.setTilt(Math.random() > 0.5, true);
             const axisOptions = {
@@ -1781,7 +1956,10 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 width: ['narrow', 'normal', 'wide'],
                 radius: ['sharp', 'soft', 'round'],
                 layout: ['grid', 'list'],
-                heading: ['normal', 'uppercase', 'tight']
+                heading: ['normal', 'uppercase', 'tight'],
+                card: ['default', 'elevated', 'outline', 'glass'],
+                button: ['default', 'square', 'outline', 'gradient'],
+                nav: ['default', 'floating', 'solid', 'minimal']
             };
             Object.keys(axisOptions).forEach(k => this.setStyle(k, pick(axisOptions[k]), true));
             this.mode = 'original';
@@ -1790,6 +1968,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             try { localStorage.setItem('pm_mode', 'original'); } catch (e) {}
             this.pulse();
             this.updateTokens();
+            this.toast('Shuffled a fresh look');
             try { if (this.sfx && typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChord(); } catch (e) {}
         },
 
@@ -1830,10 +2009,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         setMode(mode, silent) {
             const config = this.modeConfig[mode];
             if (!config) return;
+            if (mode !== 'original') this.clearCustomAccent(true);
             this.mode = mode;
             document.documentElement.setAttribute('data-mode', mode);
             if (mode === 'original') {
-                this.reset();
+                this.reset(true);
                 document.documentElement.setAttribute('data-mode', 'original');
             } else {
                 this.setTheme(config.theme, true);
@@ -1851,46 +2031,203 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChord(); } catch (e) {} }
         },
 
-        reset() {
-            this.setTheme('default');
-            this.setDensity('comfortable');
-            this.setMotion('full');
-            this.setSfx(true, true);
-            this.setEntrance(true, true);
-            this.setGlow(100, true);
-            this.setBackground('orbs', true);
-            this.setInteraction('classic', true);
-            this.setFlow('smooth', true);
-            this.setParallax(false, true);
-            this.setTilt(false, true);
-            Object.keys(this.styles).forEach(k => this.setStyle(k, this.modeConfig.original.styles[k], true));
-            this.mode = 'original';
-            document.documentElement.setAttribute('data-mode', 'original');
-            this.updateModeChips('original');
-            const root = document.documentElement;
-            root.style.removeProperty('--accent');
-            root.style.removeProperty('--accent-light');
-            root.style.removeProperty('--accent-glow');
-            root.style.removeProperty('--accent-bg');
-            root.style.removeProperty('--gradient-1');
-            root.style.removeProperty('--gradient-2');
-            root.style.removeProperty('--shadow-accent');
-            try {
-                localStorage.removeItem('pm_theme');
-                localStorage.removeItem('pm_density');
-                localStorage.removeItem('pm_motion');
-                localStorage.removeItem('pm_sfx');
-                localStorage.removeItem('pm_entrance');
-                localStorage.removeItem('pm_glow');
-                localStorage.removeItem('pm_accent');
-                localStorage.removeItem('pm_bg');
-                localStorage.removeItem('pm_interaction');
-                localStorage.removeItem('pm_flow');
-                localStorage.removeItem('pm_parallax');
-                localStorage.removeItem('pm_tilt');
-                localStorage.removeItem('pm_mode');
-                Object.keys(this.styles).forEach(k => localStorage.removeItem('pm_' + k));
-            } catch (e) {}
+        captureState() {
+            const styles = {};
+            Object.keys(this.styles).forEach(k => { styles[k] = this.styles[k]; });
+            return {
+                mode: this.mode,
+                theme: this.theme,
+                density: this.density,
+                motion: this.motion,
+                sfx: this.sfx,
+                entrance: this.entrance,
+                glow: this.glow,
+                accent: this.customAccent,
+                bg: this.bg,
+                interaction: this.interaction,
+                flow: this.flow,
+                parallax: this.parallax,
+                tilt: this.tilt,
+                styles: styles
+            };
+        },
+
+        applyState(state, silent) {
+            if (!state) return;
+            const styles = Object.assign(studioStyles(), state.styles || {});
+            if (state.accent) this.applyCustomAccent(state.accent, true);
+            else this.clearCustomAccent(true);
+            this.setTheme(state.theme || 'default', true);
+            this.setDensity(state.density || 'comfortable', true);
+            this.setMotion(state.motion || 'full', true);
+            this.setSfx(state.sfx !== false, true);
+            this.setEntrance(state.entrance !== false, true);
+            this.setGlow(state.glow == null ? 100 : state.glow, true);
+            this.setBackground(state.bg || 'orbs', true);
+            this.setInteraction(state.interaction || 'classic', true);
+            this.setFlow(state.flow || 'smooth', true);
+            this.setParallax(!!state.parallax, true);
+            this.setTilt(!!state.tilt, true);
+            Object.keys(this.styles).forEach(k => this.setStyle(k, styles[k], true));
+            this.mode = state.mode || 'custom';
+            document.documentElement.setAttribute('data-mode', this.mode);
+            this.updateModeChips(this.mode);
+            try { localStorage.setItem('pm_mode', this.mode); } catch (e) {}
+            if (this.panel) this.updateTokens();
+        },
+
+        clearSavedState() {
+            const keys = ['pm_theme', 'pm_density', 'pm_motion', 'pm_sfx', 'pm_entrance', 'pm_glow', 'pm_accent', 'pm_bg', 'pm_interaction', 'pm_flow', 'pm_parallax', 'pm_tilt', 'pm_mode'];
+            keys.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+            Object.keys(this.styles).forEach(k => { try { localStorage.removeItem('pm_' + k); } catch (e) {} });
+        },
+
+        surpriseAccent() {
+            const accents = ['7c3aed', 'ec4899', '0ea5e9', '059669', 'f59e0b', 'ef4444', '14b8a6', '8b5cf6'];
+            const current = this.customAccent || '';
+            const options = accents.filter(c => c !== current);
+            const next = options[Math.floor(Math.random() * options.length)];
+            this.applyCustomAccent(next);
+            this.toast('Accent surprise: #' + next);
+        },
+
+        shuffleMode() {
+            const keys = Object.keys(this.modeConfig);
+            const options = keys.filter(k => k !== this.mode && k !== 'custom');
+            const next = options[Math.floor(Math.random() * options.length)];
+            this.setMode(next);
+            this.pulse();
+            this.toast('Mode roulette: ' + (this.modeMeta[next] ? this.modeMeta[next].label : next));
+        },
+
+        cycleMode() {
+            const keys = Object.keys(this.modeConfig);
+            const current = keys.indexOf(this.mode);
+            const next = keys[(current + 1 + keys.length) % keys.length];
+            this.setMode(next);
+            this.toast('Style: ' + (this.modeMeta[next] ? this.modeMeta[next].label : next));
+        },
+
+        saveLook(slot) {
+            if (!['1', '2', '3'].includes(String(slot))) return;
+            try { localStorage.setItem('pm_look_' + slot, JSON.stringify(this.captureState())); } catch (e) {}
+            this.updateLookSlots();
+            this.toast('Saved to look slot ' + slot);
+        },
+
+        applyLook(slot) {
+            if (!['1', '2', '3'].includes(String(slot))) return;
+            let state = null;
+            try { state = JSON.parse(localStorage.getItem('pm_look_' + slot) || 'null'); } catch (e) {}
+            if (!state) { this.toast('That look slot is empty'); return; }
+            this.applyState(state, true);
+            this.updateLookSlots();
+            this.toast('Applied look slot ' + slot);
+        },
+
+        clearLook(slot) {
+            if (!['1', '2', '3'].includes(String(slot))) return;
+            try { localStorage.removeItem('pm_look_' + slot); } catch (e) {}
+            this.updateLookSlots();
+            this.toast('Cleared look slot ' + slot);
+        },
+
+        updateLookSlots() {
+            if (!this.panel) return;
+            [1, 2, 3].forEach(slot => {
+                const row = this.panel.querySelector('.dx-look-slot[data-slot="' + slot + '"]');
+                if (!row) return;
+                let saved = null;
+                try { saved = JSON.parse(localStorage.getItem('pm_look_' + slot) || 'null'); } catch (e) {}
+                const label = row.querySelector('.dx-look-label');
+                const meta = saved && this.modeMeta[saved.mode];
+                if (label) label.textContent = saved ? ('Slot ' + slot + ' · ' + (meta ? meta.label : 'Custom')) : ('Slot ' + slot + ' · empty');
+                const apply = row.querySelector('[data-look-apply]');
+                const clear = row.querySelector('[data-look-clear]');
+                if (apply) apply.disabled = !saved;
+                if (clear) clear.disabled = !saved;
+            });
+        },
+
+        copyStyle() {
+            const text = JSON.stringify(this.captureState(), null, 2);
+            const done = () => this.toast('Style JSON copied to clipboard');
+            const fallback = () => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); done(); } catch (e) { this.toast('Copy failed — try again'); }
+                ta.remove();
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback);
+            else fallback();
+        },
+
+        toast(message) {
+            const el = document.createElement('div');
+            el.className = 'dx-toast';
+            el.textContent = message;
+            document.body.appendChild(el);
+            window.setTimeout(() => {
+                el.classList.add('out');
+                window.setTimeout(() => el.remove(), 320);
+            }, 1900);
+        },
+
+        peekOriginal() {
+            if (this.peekState) return;
+            this.peekState = this.captureState();
+            this.applyState({
+                mode: 'original',
+                theme: 'default',
+                density: 'comfortable',
+                motion: this.peekState.motion,
+                sfx: this.peekState.sfx,
+                entrance: this.peekState.entrance,
+                glow: 100,
+                accent: null,
+                bg: 'orbs',
+                interaction: 'classic',
+                flow: 'smooth',
+                parallax: false,
+                tilt: false,
+                styles: studioStyles()
+            }, true);
+            document.documentElement.setAttribute('data-peek', 'on');
+        },
+
+        endPeek() {
+            if (!this.peekState) return;
+            const state = this.peekState;
+            this.peekState = null;
+            document.documentElement.removeAttribute('data-peek');
+            this.applyState(state, true);
+        },
+
+        reset(silent) {
+            this.applyState({
+                mode: 'original',
+                theme: 'default',
+                density: 'comfortable',
+                motion: 'full',
+                sfx: true,
+                entrance: true,
+                glow: 100,
+                accent: null,
+                bg: 'orbs',
+                interaction: 'classic',
+                flow: 'smooth',
+                parallax: false,
+                tilt: false,
+                styles: studioStyles()
+            }, true);
+            this.clearSavedState();
+            this.updateLookSlots();
+            this.updateTokens();
+            if (!silent) this.toast('Design reset to original');
         },
 
         restore() {
@@ -1911,30 +2248,33 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 parallax = (localStorage.getItem('pm_parallax') || '0') === '1';
                 tilt = (localStorage.getItem('pm_tilt') || '0') === '1';
             } catch (e) {}
-            if (accent) this.applyCustomAccent(accent, true);
-            this.setTheme(theme, true);
-            this.setDensity(density, true);
-            this.setMotion(motion, true);
-            this.setSfx(sfx, true);
-            this.setEntrance(entrance, true);
-            this.setGlow(glow, true);
-            this.setBackground(bg, true);
-            this.setInteraction(interaction, true);
-            this.setFlow(flow, true);
-            this.setParallax(parallax, true);
-            this.setTilt(tilt, true);
 
             let mode = 'original';
             try { mode = localStorage.getItem('pm_mode') || 'original'; } catch (e) {}
-            const axisDefaults = (this.modeConfig[mode] && this.modeConfig[mode].styles) || this.modeConfig.original.styles;
-            Object.keys(this.styles).forEach(k => {
-                let v = null;
-                try { v = localStorage.getItem('pm_' + k); } catch (e) {}
-                this.setStyle(k, v || axisDefaults[k], true);
+            if (!this.modeMeta[mode] && mode !== 'custom') mode = 'original';
+
+            const axisDefaults = studioStyles((this.modeConfig[mode] && this.modeConfig[mode].styles) || this.modeConfig.original.styles);
+            const styles = studioStyles(axisDefaults);
+            Object.keys(styles).forEach(k => {
+                try { styles[k] = localStorage.getItem('pm_' + k) || styles[k]; } catch (e) {}
             });
-            this.mode = mode;
-            document.documentElement.setAttribute('data-mode', mode);
-            this.updateModeChips(mode);
+
+            this.applyState({
+                mode: mode,
+                theme: theme,
+                density: density,
+                motion: motion,
+                sfx: sfx,
+                entrance: entrance,
+                glow: glow,
+                accent: accent,
+                bg: bg,
+                interaction: interaction,
+                flow: flow,
+                parallax: parallax,
+                tilt: tilt,
+                styles: styles
+            }, true);
         },
 
         syncSoundState() {
@@ -2097,6 +2437,14 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     this.print(`- <b>stats</b>: Display real-time DOM & portfolio metrics`);
                     this.print(`- <b>skills</b>: Trigger tech stack lightning ripple`);
                     this.print(`- <b>sound on/off</b>: Toggle Web Audio synthesizer`);
+                    this.print(`- <b>studio</b> / <b>design</b>: Open the Design Studio`);
+                    this.print(`- <b>modes</b>: List every one-click whole-site style`);
+                    this.print(`- <b>mode &lt;name&gt;</b>: Apply a style (original, editorial, brutalist, minimal, playful, glass, terminal, aurora, contrast)`);
+                    this.print(`- <b>style-shuffle</b> / <b>mode-roll</b>: Randomize settings or pick a random mode`);
+                    this.print(`- <b>surprise-accent</b>: Pick a random accent color`);
+                    this.print(`- <b>save-look 1|2|3</b> / <b>look 1|2|3</b>: Save or apply a stored look`);
+                    this.print(`- <b>copy-style</b>: Copy the current style as JSON`);
+                    this.print(`- <b>reset-design</b>: Restore the original design`);
                     this.print(`- <b>contact</b>: Jump to contact portal`);
                     this.print(`- <b>clear</b>: Clear terminal display`);
                     this.print(`- <b>exit</b>: Close terminal window`);
@@ -2176,6 +2524,77 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     }
                     ExperimentLabUI.syncSoundState();
                     break;
+
+                case 'studio':
+                case 'design': {
+                    ExperimentLabUI.open();
+                    this.print(`[STUDIO]: Design Studio opened.`, '#a78bfa');
+                    break;
+                }
+
+                case 'modes': {
+                    const modeList = Object.keys(ExperimentLabUI.modeMeta)
+                        .map(k => k + '=' + ExperimentLabUI.modeMeta[k].label).join(' | ');
+                    this.print(`[STYLES]: ${modeList}`, '#38bdf8');
+                    break;
+                }
+
+                case 'mode': {
+                    const requested = args[1] || '';
+                    const aliases = { contrast: 'highcontrast', 'high-contrast': 'highcontrast' };
+                    const modeKey = aliases[requested] || requested;
+                    if (ExperimentLabUI.modeConfig[modeKey]) {
+                        ExperimentLabUI.setMode(modeKey);
+                        this.print(`[STYLE]: Applied ${ExperimentLabUI.modeMeta[modeKey].label}.`, '#a78bfa');
+                    } else {
+                        this.print(`[STYLE]: Unknown style '${requested}'. Type 'modes' to list styles.`, '#f87171');
+                    }
+                    break;
+                }
+
+                case 'style-shuffle': {
+                    ExperimentLabUI.shuffle();
+                    this.print(`[STYLE]: Every design axis randomized.`, '#ec4899');
+                    break;
+                }
+
+                case 'mode-roll': {
+                    ExperimentLabUI.shuffleMode();
+                    this.print(`[STYLE]: Mode roulette complete.`, '#f59e0b');
+                    break;
+                }
+
+                case 'surprise-accent': {
+                    ExperimentLabUI.surpriseAccent();
+                    this.print(`[STYLE]: New accent generated.`, '#34d399');
+                    break;
+                }
+
+                case 'save-look': {
+                    const saveSlot = args[1] || '1';
+                    ExperimentLabUI.saveLook(saveSlot);
+                    this.print(`[STYLE]: Look saved to slot ${saveSlot}.`, '#34d399');
+                    break;
+                }
+
+                case 'look': {
+                    const loadSlot = args[1] || '1';
+                    ExperimentLabUI.applyLook(loadSlot);
+                    this.print(`[STYLE]: Look slot ${loadSlot} applied.`, '#34d399');
+                    break;
+                }
+
+                case 'copy-style': {
+                    ExperimentLabUI.copyStyle();
+                    this.print(`[STYLE]: Style JSON sent to clipboard.`, '#38bdf8');
+                    break;
+                }
+
+                case 'reset-design': {
+                    ExperimentLabUI.reset();
+                    this.print(`[STYLE]: Original design restored.`, '#a78bfa');
+                    break;
+                }
 
                 case 'contact':
                     const contactSection = document.querySelector('.cta, #contact-form');
@@ -2580,7 +2999,19 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 { id: 'cosmic', label: 'Switch Theme: Cosmic Deep Space (Default)', group: 'Themes', icon: '🌌', action: () => ExperimentLabUI.setTheme('default') },
                 { id: 'sound', label: 'Toggle Synthetic Web Audio FX', group: 'Actions', icon: '🔊', action: () => SoundEngine.toggle() },
                 { id: 'terminal', label: 'Open Cyber CLI Terminal (~)', group: 'Tools', icon: '💻', action: () => CyberTerminalEngine.open() },
-                { id: 'lab', label: 'Open Experiment Controls Lab', group: 'Tools', icon: '🧪', action: () => ExperimentLabUI.open() },
+                { id: 'lab', label: 'Open Design Studio', group: 'Tools', icon: '🧪', action: () => ExperimentLabUI.open() },
+                ...Object.keys(ExperimentLabUI.modeMeta).map(key => {
+                    const meta = ExperimentLabUI.modeMeta[key];
+                    return { id: 'mode-' + key, label: 'Style: ' + meta.label, group: 'Design Studio', icon: meta.icon, action: () => ExperimentLabUI.setMode(key) };
+                }),
+                { id: 'style-shuffle', label: 'Shuffle Every Design Setting', group: 'Design Studio', icon: '🎲', action: () => ExperimentLabUI.shuffle() },
+                { id: 'mode-roll', label: 'Mode Roulette (Random Style)', group: 'Design Studio', icon: '🎯', action: () => ExperimentLabUI.shuffleMode() },
+                { id: 'cycle-mode', label: 'Cycle to Next Style', group: 'Design Studio', icon: '⏭️', action: () => ExperimentLabUI.cycleMode() },
+                { id: 'surprise-accent', label: 'Surprise Me With an Accent', group: 'Design Studio', icon: '🎨', action: () => ExperimentLabUI.surpriseAccent() },
+                { id: 'save-look', label: 'Save Current Look to Slot 1', group: 'Design Studio', icon: '💾', action: () => ExperimentLabUI.saveLook('1') },
+                { id: 'apply-look', label: 'Apply Saved Look Slot 1', group: 'Design Studio', icon: '📥', action: () => ExperimentLabUI.applyLook('1') },
+                { id: 'copy-style', label: 'Copy Current Style as JSON', group: 'Design Studio', icon: '📋', action: () => ExperimentLabUI.copyStyle() },
+                { id: 'reset-design', label: 'Reset Design to Original', group: 'Design Studio', icon: '♻️', action: () => ExperimentLabUI.reset() },
                 { id: 'copy-email', label: 'Copy Email to Clipboard', group: 'Contact', icon: '📧', action: () => {
                     navigator.clipboard.writeText('prosunsajal123@gmail.com');
                     alert('Email copied to clipboard: prosunsajal123@gmail.com');
