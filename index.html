@@ -530,12 +530,12 @@
                     <div style="color:var(--text-secondary);font-size:0.85rem;">Public repositories</div>
                 </div>
                 <div class="feature-card" style="text-align:center;padding:24px;">
-                    <div style="font-size:2rem;font-weight:800;color:var(--accent);">20+</div>
+                    <div id="gh-followers" style="font-size:2rem;font-weight:800;color:var(--accent);">20+</div>
                     <div style="color:var(--text-secondary);font-size:0.85rem;">Followers</div>
                 </div>
                 <div class="feature-card" style="text-align:center;padding:24px;">
-                    <div style="font-size:2rem;font-weight:800;color:var(--accent);">10+</div>
-                    <div style="color:var(--text-secondary);font-size:0.85rem;">Stars on this repo</div>
+                    <div id="gh-stars" style="font-size:2rem;font-weight:800;color:var(--accent);">10+</div>
+                    <div style="color:var(--text-secondary);font-size:0.85rem;">Stars across public repos</div>
                 </div>
                 <div class="feature-card" style="text-align:center;padding:24px;">
                     <a href="https://github.com/Prosunsajal4" target="_blank" rel="noopener" style="font-weight:700;color:var(--accent);">View profile →</a>
@@ -620,6 +620,24 @@
     }, { threshold: 0.5 });
     heroStats.forEach(el => statsObserver.observe(el));
 
+    // Server-side GitHub snapshot (same-origin, cached, no CORS or rate-limit noise).
+    (async function loadGitHubSnapshot() {
+        if (!location.hostname.endsWith('vercel.app')) return;
+        try {
+            const res = await fetch('/api/github');
+            if (!res.ok) return;
+            const data = await res.json();
+            const set = (id, value) => {
+                const el = document.getElementById(id);
+                if (el && value != null) el.textContent = value + '+';
+            };
+            set('gh-repos', data.repos);
+            set('gh-followers', data.followers);
+            set('gh-stars', data.stars);
+        } catch (e) {
+            // Static fallback values remain visible.
+        }
+    })();
     </script>
 </body>
 </html>
