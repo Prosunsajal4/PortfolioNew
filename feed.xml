@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Prosun Mukherjee — Notes</title>
+    <link>https://prosunmukherjee.vercel.app/blog.html</link>
+    <description>Short, practical notes on full-stack engineering, applied AI, aerospace power systems, and performance.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 12 Nov 2026 09:00:00 +0600</lastBuildDate>
+    <atom:link href="https://prosunmukherjee.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Designing APIs that survive real traffic</title>
+      <link>https://prosunmukherjee.vercel.app/post.html?slug=api-traffic</link>
+      <guid isPermaLink="true">https://prosunmukherjee.vercel.app/post.html?slug=api-traffic</guid>
+      <pubDate>Thu, 12 Nov 2026 09:00:00 +0600</pubDate>
+      <category>Full-Stack</category>
+      <description><![CDATA[Why idempotency, pagination, and clear error contracts matter more than trendy frameworks — with a checklist I use before shipping.]]></description>
+    </item>
+
+    <item>
+      <title>Practical AI features users actually keep</title>
+      <link>https://prosunmukherjee.vercel.app/post.html?slug=practical-ai</link>
+      <guid isPermaLink="true">https://prosunmukherjee.vercel.app/post.html?slug=practical-ai</guid>
+      <pubDate>Wed, 28 Oct 2026 09:00:00 +0600</pubDate>
+      <category>AI</category>
+      <description><![CDATA[A small framework for shipping AI that helps instead of distracts: narrow scope, visible confidence, and a human fallback.]]></description>
+    </item>
+
+    <item>
+      <title>CubeSat power budgets without the spreadsheet chaos</title>
+      <link>https://prosunmukherjee.vercel.app/post.html?slug=cubesat-power</link>
+      <guid isPermaLink="true">https://prosunmukherjee.vercel.app/post.html?slug=cubesat-power</guid>
+      <pubDate>Fri, 09 Oct 2026 09:00:00 +0600</pubDate>
+      <category>Aerospace</category>
+      <description><![CDATA[How I model orbital eclipse cycles, solar input, and battery margins for a 1U CubeSat — and what surprised me.]]></description>
+    </item>
+
+    <item>
+      <title>Making a heavy portfolio feel instant</title>
+      <link>https://prosunmukherjee.vercel.app/post.html?slug=portfolio-fast</link>
+      <guid isPermaLink="true">https://prosunmukherjee.vercel.app/post.html?slug=portfolio-fast</guid>
+      <pubDate>Thu, 24 Sep 2026 09:00:00 +0600</pubDate>
+      <category>Performance</category>
+      <description><![CDATA[The specific steps I use: critical CSS, lazy media, request budgeting, and measuring on a mid-range phone.]]></description>
+    </item>
+  </channel>
+</rss>

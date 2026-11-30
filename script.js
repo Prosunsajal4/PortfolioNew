@@ -1567,11 +1567,59 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.bindInteractions();
             this.bindReactivity();
             this.initReveal();
+            this.initA11y();
+            this.bindKonami();
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('sw.js').catch(() => {});
+                    navigator.serviceWorker.register('sw.js').then((reg) => {
+                        reg.addEventListener('updatefound', () => {
+                            const next = reg.installing;
+                            if (!next) return;
+                            next.addEventListener('statechange', () => {
+                                if (next.state === 'installed' && navigator.serviceWorker.controller) {
+                                    this.toast('New version available — refresh to update');
+                                }
+                            });
+                        });
+                    }).catch(() => {});
                 });
             }
+        },
+
+        initA11y() {
+            if (document.querySelector('.dx-skip-link')) return;
+            const target = document.querySelector('main') || document.querySelector('#main-content') || document.querySelector('section');
+            if (!target) return;
+            if (!target.id) target.id = 'main-content';
+            const link = document.createElement('a');
+            link.className = 'dx-skip-link';
+            link.href = '#' + target.id;
+            link.textContent = 'Skip to content';
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+                target.focus();
+                target.scrollIntoView();
+            });
+            document.body.insertBefore(link, document.body.firstElementChild);
+        },
+
+        bindKonami() {
+            const seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+            let idx = 0;
+            window.addEventListener('keydown', (e) => {
+                const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+                if (key === seq[idx]) {
+                    idx += 1;
+                    if (idx === seq.length) {
+                        idx = 0;
+                        this.shuffle();
+                        this.toast('🎮 Konami unlocked — chaos mode!');
+                    }
+                } else {
+                    idx = key === seq[0] ? 1 : 0;
+                }
+            });
         },
 
         initReveal() {
@@ -3896,6 +3944,13 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     else window.location.href = root + 'index.html#research';
                 }},
                 { id: 'contact', label: 'Get in Touch / Contact Gateway', group: 'Navigation', icon: '📬', action: () => window.location.href = root + 'contact.html' },
+                { id: 'notes', label: 'Read Notes & Writing', group: 'Navigation', icon: '📝', action: () => window.location.href = root + 'blog.html' },
+                { id: 'now', label: 'See What I am Doing Now', group: 'Navigation', icon: '📍', action: () => window.location.href = root + 'now.html' },
+                { id: 'resume', label: 'View / Print Resume', group: 'Navigation', icon: '📄', action: () => window.location.href = root + 'resume.html' },
+                { id: 'post-api', label: 'Note: APIs that survive real traffic', group: 'Notes', icon: '🔌', action: () => window.location.href = root + 'post.html?slug=api-traffic' },
+                { id: 'post-ai', label: 'Note: Practical AI features users keep', group: 'Notes', icon: '🤖', action: () => window.location.href = root + 'post.html?slug=practical-ai' },
+                { id: 'post-cubesat', label: 'Note: CubeSat power budgets', group: 'Notes', icon: '🛰️', action: () => window.location.href = root + 'post.html?slug=cubesat-power' },
+                { id: 'post-fast', label: 'Note: Making a portfolio feel instant', group: 'Notes', icon: '⚡', action: () => window.location.href = root + 'post.html?slug=portfolio-fast' },
                 { id: 'zerog', label: 'Toggle Zero-Gravity Physics (Toss Cards)', group: 'Actions', icon: '🚀', action: () => ZeroGravityEngine.toggle() },
                 { id: 'matrix', label: 'Switch Theme: Matrix Digital Rain', group: 'Themes', icon: '⚡', action: () => ExperimentLabUI.setTheme('matrix') },
                 { id: 'synthwave', label: 'Switch Theme: 80s Cyber Synthwave', group: 'Themes', icon: '🔥', action: () => ExperimentLabUI.setTheme('synthwave') },
@@ -3915,6 +3970,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 { id: 'save-look', label: 'Save Current Look to Slot 1', group: 'Design Studio', icon: '💾', action: () => ExperimentLabUI.saveLook('1') },
                 { id: 'apply-look', label: 'Apply Saved Look Slot 1', group: 'Design Studio', icon: '📥', action: () => ExperimentLabUI.applyLook('1') },
                 { id: 'copy-style', label: 'Copy Current Style as JSON', group: 'Design Studio', icon: '📋', action: () => ExperimentLabUI.copyStyle() },
+                { id: 'share-style', label: 'Copy Shareable Style Link', group: 'Design Studio', icon: '🔗', action: () => ExperimentLabUI.shareLink() },
                 { id: 'reset-design', label: 'Reset Design to Original', group: 'Design Studio', icon: '♻️', action: () => ExperimentLabUI.reset() },
                 { id: 'copy-email', label: 'Copy Email to Clipboard', group: 'Contact', icon: '📧', action: () => {
                     navigator.clipboard.writeText('prosunsajal123@gmail.com');

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note | Prosun Mukherjee</title>
+    <meta name="description" content="A technical note by Prosun Mukherjee.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Note | Prosun Mukherjee">
+    <meta property="og:description" content="A technical note by Prosun Mukherjee.">
+    <meta property="og:url" content="https://prosunmukherjee.vercel.app/post.html">
+    <meta property="og:image" content="https://prosunmukherjee.vercel.app/images/profile.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <style>
+        .post-wrap { max-width: 760px; margin: 0 auto; padding: 130px 24px 90px; }
+        .post-back { display: inline-block; margin-bottom: 22px; color: var(--accent); font-size: 0.9rem; }
+        .post-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .post-tag { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; }
+        .post-dot { color: var(--text-secondary); font-size: 0.82rem; }
+        .post-wrap h1 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); line-height: 1.15; margin-bottom: 16px; }
+        .post-lede { color: var(--text-secondary); font-size: 1.1rem; line-height: 1.7; margin-bottom: 30px; }
+        .post-body h2 { font-size: 1.3rem; margin: 32px 0 10px; }
+        .post-body p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px; }
+        .post-body ul { color: var(--text-secondary); line-height: 1.8; margin: 0 0 18px 20px; }
+        .post-body li { margin-bottom: 8px; }
+        .post-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; background: rgba(124,58,237,0.12); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
+        .post-footer { margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+        .post-footer a { color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+        .post-notfound { text-align: center; padding: 40px 0; }
+    </style>
+    <meta name="theme-color" content="#7c3aed">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="blog.html" class="active">Notes</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <a href="contact.html" class="nav-cta">Hire Me</a>
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="post-wrap" id="post-root"></main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Prosun Mukherjee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    const POSTS = {
+        'api-traffic': {
+            title: 'Designing APIs that survive real traffic',
+            tag: 'Full-Stack',
+            date: '2026-11-12',
+            dateLabel: 'Nov 12, 2026',
+            minutes: 6,
+            lede: 'Why idempotency, pagination, and clear error contracts matter more than trendy frameworks — with a checklist I use before shipping.',
+            body: `
+                <p>Most APIs are written for the happy path: one client, one request, one success. Real traffic looks nothing like that. Retries, duplicate taps, slow networks, and partial failures are the normal case, not the exception.</p>
+                <h2>Start with idempotency</h2>
+                <p>Any endpoint that creates or charges something should tolerate being called twice. A client that times out cannot know whether the request landed, so it retries. If the server is not idempotent, that retry becomes a duplicate order.</p>
+                <ul>
+                    <li>Accept an idempotency key on writes and store it with the result.</li>
+                    <li>Return the original response for a repeated key instead of doing the work again.</li>
+                    <li>Expire keys on a schedule that matches your retry window.</li>
+                </ul>
+                <h2>Paginate everything that can grow</h2>
+                <p>An endpoint that returns a list is an endpoint that will eventually return too much. Cursor pagination is more stable than offsets because it does not drift when rows are inserted or deleted.</p>
+                <h2>Make errors a contract</h2>
+                <p>Clients should be able to branch on failure without parsing prose. Use a stable error code, a human message, and, when useful, a field-level detail. Keep the shape identical across every endpoint.</p>
+                <h2>My pre-ship checklist</h2>
+                <ul>
+                    <li>Every write is idempotent or explicitly documented as not.</li>
+                    <li>Every list is paginated with a documented limit.</li>
+                    <li>Error responses share one schema.</li>
+                    <li>Slow endpoints have a timeout and a clear failure mode.</li>
+                    <li>I have tested a retry and a partial failure by hand.</li>
+                </ul>
+                <p>None of this is exciting, which is exactly why it holds up when the traffic arrives.</p>
+            `
+        },
+        'practical-ai': {
+            title: 'Practical AI features users actually keep',
+            tag: 'AI',
+            date: '2026-10-28',
+            dateLabel: 'Oct 28, 2026',
+            minutes: 5,
+            lede: 'A small framework for shipping AI that helps instead of distracts: narrow scope, visible confidence, and a human fallback.',
+            body: `
+                <p>AI features fail in a predictable way: they are impressive in a demo and abandoned in a week. The reason is rarely model quality. It is that the feature does not fit the user's actual loop.</p>
+                <h2>Narrow the scope</h2>
+                <p>The best AI features do one small thing well. Summarize this thread. Draft this reply. Find the closest match. The moment you ask a model to be a general assistant inside a focused product, trust drops.</p>
+                <h2>Show confidence</h2>
+                <p>Users forgive an uncertain answer if they can see it is uncertain. Surface a confidence signal, cite the source, or highlight the part of the input the suggestion came from. A black box that is sometimes wrong is worse than a transparent tool that is usually right.</p>
+                <h2>Always keep a human path</h2>
+                <ul>
+                    <li>Every AI suggestion is editable before it is used.</li>
+                    <li>There is a clear way to dismiss or undo it.</li>
+                    <li>When the model is unsure, the product asks instead of guessing.</li>
+                </ul>
+                <h2>Measure whether it is used</h2>
+                <p>Track acceptance rate, edit rate, and repeat use. A feature that is invoked once and never again is a demo. A feature that is edited slightly and reused is a tool.</p>
+            `
+        },
+        'cubesat-power': {
+            title: 'CubeSat power budgets without the spreadsheet chaos',
+            tag: 'Aerospace',
+            date: '2026-10-09',
+            dateLabel: 'Oct 9, 2026',
+            minutes: 7,
+            lede: 'How I model orbital eclipse cycles, solar input, and battery margins for a 1U CubeSat — and what surprised me.',
+            body: `
+                <p>A power budget is the part of a CubeSat mission that decides whether everything else is allowed to work. For a 1U satellite the margins are tight, so the model has to be honest about the worst case, not the average.</p>
+                <h2>Model the orbit honestly</h2>
+                <p>The eclipse fraction depends on altitude and beta angle. Instead of one average number, I run the budget across the range of beta angles the mission will actually see. The worst eclipse is what sizes the battery.</p>
+                <h2>Separate generation from consumption</h2>
+                <ul>
+                    <li>Generation: solar cell area, pointing losses, temperature, and degradation.</li>
+                    <li>Consumption: each subsystem by mode, with duty cycles rather than averages.</li>
+                    <li>Storage: usable capacity after depth-of-discharge limits, not nominal capacity.</li>
+                </ul>
+                <h2>Track margins explicitly</h2>
+                <p>A single energy-in / energy-out number hides risk. I keep a margin line for generation, consumption, and storage so it is obvious which one is close to failing.</p>
+                <h2>What surprised me</h2>
+                <p>The radio dominates the energy profile far more than expected, especially during transmission windows. Duty-cycling the radio changed the battery size more than any other decision.</p>
+                <p>The result is not a prettier spreadsheet. It is a model where every assumption can be defended during review.</p>
+            `
+        },
+        'portfolio-fast': {
+            title: 'Making a heavy portfolio feel instant',
+            tag: 'Performance',
+            date: '2026-09-24',
+            dateLabel: 'Sep 24, 2026',
+            minutes: 5,
+            lede: 'The specific steps I use: critical CSS, lazy media, request budgeting, and measuring on a mid-range phone.',
+            body: `
+                <p>A portfolio is a first impression, so it has to feel fast before anyone reads a word. The goal is not a perfect Lighthouse score. It is that the page becomes usable almost immediately on a normal phone.</p>
+                <h2>Budget the requests</h2>
+                <p>Every font, script, and image is a request that can block or delay. I set a hard budget and cut anything that does not earn its place. Fewer moving parts means fewer ways to be slow.</p>
+                <h2>Load media lazily</h2>
+                <ul>
+                    <li>Images below the fold use <code>loading="lazy"</code>.</li>
+                    <li>Decorative background effects start only when supported and visible.</li>
+                    <li>Heavy animation respect reduced-motion preferences.</li>
+                </ul>
+                <h2>Measure on real hardware</h2>
+                <p>A fast laptop hides problems that a mid-range phone exposes. I throttle the network and CPU, then watch the first interaction, not just the load event.</p>
+                <h2>The rule I keep</h2>
+                <p>If an effect does not help someone understand the work, it is optional. Optional things load last or not at all. That single rule keeps the site feeling light even as features are added.</p>
+            `
+        }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = (params.get('slug') || '').toLowerCase();
+    const post = POSTS[slug];
+    const root = document.getElementById('post-root');
+
+    if (!post) {
+        document.title = 'Note not found | Prosun Mukherjee';
+        root.innerHTML = `
+            <div class="post-notfound">
+                <h1>That note does not exist</h1>
+                <p class="post-lede">It may have moved or the link may be wrong.</p>
+                <a class="btn btn-primary" href="blog.html">Back to Notes</a>
+            </div>
+        `;
+    } else {
+        document.title = post.title + ' | Prosun Mukherjee';
+        const desc = document.querySelector('meta[name="description"]');
+        if (desc) desc.setAttribute('content', post.lede);
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute('content', post.title + ' | Prosun Mukherjee');
+        const ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc) ogDesc.setAttribute('content', post.lede);
+        const ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl) ogUrl.setAttribute('content', 'https://prosunmukherjee.vercel.app/post.html?slug=' + slug);
+
+        const ld = document.createElement('script');
+        ld.type = 'application/ld+json';
+        ld.textContent = JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: post.title,
+            description: post.lede,
+            datePublished: post.date,
+            author: { '@type': 'Person', name: 'Prosun Mukherjee' },
+            mainEntityOfPage: 'https://prosunmukherjee.vercel.app/post.html?slug=' + slug
+        });
+        document.head.appendChild(ld);
+
+        root.innerHTML = `
+            <a class="post-back" href="blog.html">← All notes</a>
+            <div class="post-meta">
+                <span class="post-tag">${post.tag}</span>
+                <span class="post-dot">${post.dateLabel}</span>
+                <span class="post-dot">·</span>
+                <span class="post-dot">${post.minutes} min read</span>
+            </div>
+            <h1>${post.title}</h1>
+            <p class="post-lede">${post.lede}</p>
+            <div class="post-body">${post.body}</div>
+            <div class="post-footer">
+                <a href="blog.html">← More notes</a>
+                <a href="contact.html">Discuss this →</a>
+            </div>
+        `;
+    }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -5002,3 +5002,35 @@ body.dx-focus-mode main {
     opacity: 1;
     transform: none;
 }
+
+/* Accessibility: skip link */
+.dx-skip-link {
+    position: fixed;
+    top: -70px;
+    left: 12px;
+    z-index: 10000;
+    padding: 10px 18px;
+    border-radius: 0 0 10px 10px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.dx-skip-link:focus {
+    top: 0;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}

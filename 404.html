@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | Prosun Mukherjee</title>
+    <meta name="description" content="The page you were looking for could not be found.">
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <style>
+        .nf-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 120px 24px 80px; text-align: center; }
+        .nf-code { font-size: clamp(5rem, 18vw, 11rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em; margin-bottom: 8px; }
+        .nf-wrap h1 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 12px; }
+        .nf-wrap p { color: var(--text-secondary); max-width: 480px; margin: 0 auto 26px; line-height: 1.7; }
+        .nf-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .nf-hint { margin-top: 30px; font-size: 0.8rem; color: var(--text-secondary); }
+        .nf-hint kbd { font-family: ui-monospace, monospace; font-size: 0.75rem; border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; }
+    </style>
+    <meta name="theme-color" content="#7c3aed">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="blog.html">Notes</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <a href="contact.html" class="nav-cta">Hire Me</a>
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="nf-wrap">
+        <div class="container">
+            <div class="nf-code gradient-text">404</div>
+            <h1>This page drifted out of orbit</h1>
+            <p>The link may be broken or the page may have moved. Let's get you back to something real.</p>
+            <div class="nf-actions">
+                <a href="index.html" class="btn btn-primary">Back home →</a>
+                <a href="projects.html" class="btn btn-secondary">View projects</a>
+                <a href="blog.html" class="btn btn-secondary">Read notes</a>
+            </div>
+            <p class="nf-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere to search.</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
