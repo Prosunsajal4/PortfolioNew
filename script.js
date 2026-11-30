@@ -1172,7 +1172,12 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         heading: 'normal',
         card: 'default',
         button: 'default',
-        nav: 'default'
+        nav: 'default',
+        shadow: 'soft',
+        border: 'subtle',
+        hover: 'lift',
+        speed: 'normal',
+        cursor: 'default'
     }, overrides || {});
 
     const ExperimentLabUI = {
@@ -1205,6 +1210,14 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         tilt: false,
         mode: 'original',
         peekState: null,
+        reactivity: 'full',
+        perf: 'full',
+        a11y: 'default',
+        autoTheme: false,
+        bgIntensity: 70,
+        cursor: 'default',
+        history: [],
+        historyIndex: -1,
         styles: studioStyles(),
         modeMeta: {
             original: { label: 'Original', icon: '✨' },
@@ -1215,7 +1228,12 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             glass: { label: 'Glass', icon: '🫧' },
             terminal: { label: 'Terminal', icon: '⌨️' },
             aurora: { label: 'Aurora', icon: '🌌' },
-            highcontrast: { label: 'Contrast', icon: '◐' }
+            highcontrast: { label: 'Contrast', icon: '◐' },
+            neon: { label: 'Neon', icon: '⚡' },
+            paper: { label: 'Paper', icon: '📄' },
+            luxury: { label: 'Luxury', icon: '💎' },
+            retro: { label: 'Retro', icon: '📼' },
+            monochrome: { label: 'Mono', icon: '⬛' }
         },
         modeConfig: {
             original: { theme: 'default', bg: 'orbs', flow: 'smooth', interaction: 'classic', glow: 100, tilt: false, styles: studioStyles() },
@@ -1226,7 +1244,12 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             glass: { theme: 'sapphire', bg: 'aurora', flow: 'glide', interaction: 'spotlight', glow: 75, tilt: false, styles: studioStyles({ font: 'rounded', align: 'center', radius: 'round', card: 'glass', button: 'outline', nav: 'floating' }) },
             terminal: { theme: 'emerald', bg: 'grid', flow: 'snappy', interaction: 'magnetic', glow: 0, tilt: false, styles: studioStyles({ font: 'mono', scale: 'small', width: 'narrow', radius: 'sharp', layout: 'list', heading: 'tight', card: 'outline', button: 'square', nav: 'minimal' }) },
             aurora: { theme: 'emerald', bg: 'aurora', flow: 'cinematic', interaction: 'spotlight', glow: 95, tilt: true, styles: studioStyles({ font: 'rounded', scale: 'large', align: 'center', width: 'wide', radius: 'round', card: 'elevated', button: 'gradient', nav: 'floating' }) },
-            highcontrast: { theme: 'graphite', bg: 'none', flow: 'snappy', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ scale: 'large', align: 'left', radius: 'sharp', heading: 'uppercase', card: 'outline', button: 'square', nav: 'solid' }) }
+            highcontrast: { theme: 'graphite', bg: 'none', flow: 'snappy', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ scale: 'large', align: 'left', radius: 'sharp', heading: 'uppercase', card: 'outline', button: 'square', nav: 'solid', shadow: 'none', border: 'strong', hover: 'none', speed: 'fast', cursor: 'default' }) },
+            neon: { theme: 'sapphire', bg: 'aurora', flow: 'cinematic', interaction: 'spotlight', glow: 100, tilt: true, styles: studioStyles({ font: 'rounded', scale: 'large', align: 'center', width: 'wide', radius: 'round', heading: 'tight', card: 'glass', button: 'gradient', nav: 'floating', shadow: 'deep', border: 'subtle', hover: 'glow', speed: 'fast', cursor: 'glow' }) },
+            paper: { theme: 'amber', bg: 'none', flow: 'smooth', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ font: 'serif', scale: 'normal', align: 'left', width: 'narrow', radius: 'sharp', heading: 'normal', card: 'outline', button: 'outline', nav: 'minimal', shadow: 'none', border: 'strong', hover: 'lift', speed: 'slow', cursor: 'default' }) },
+            luxury: { theme: 'amber', bg: 'orbs', flow: 'glide', interaction: 'magnetic', glow: 60, tilt: false, styles: studioStyles({ font: 'serif', scale: 'large', align: 'center', width: 'narrow', radius: 'round', heading: 'normal', card: 'elevated', button: 'gradient', nav: 'floating', shadow: 'deep', border: 'subtle', hover: 'lift', speed: 'slow', cursor: 'glow' }) },
+            retro: { theme: 'ember', bg: 'grid', flow: 'snappy', interaction: 'ripple', glow: 40, tilt: true, styles: studioStyles({ font: 'mono', scale: 'normal', align: 'center', width: 'wide', radius: 'sharp', heading: 'uppercase', card: 'outline', button: 'square', nav: 'solid', shadow: 'soft', border: 'strong', hover: 'tilt', speed: 'fast', cursor: 'default' }) },
+            monochrome: { theme: 'graphite', bg: 'dots', flow: 'smooth', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ font: 'sans', scale: 'normal', align: 'left', width: 'normal', radius: 'sharp', heading: 'tight', card: 'outline', button: 'outline', nav: 'solid', shadow: 'none', border: 'subtle', hover: 'none', speed: 'normal', cursor: 'default' }) }
         },
 
         init() {
@@ -1237,6 +1260,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.updateLookSlots();
             this.bindGlobal();
             this.bindInteractions();
+            this.bindReactivity();
         },
 
         buildEffects() {
@@ -1303,7 +1327,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 <div class="dx-studio-head">
                     <div>
                         <div class="dx-studio-title">Design studio</div>
-                        <div class="dx-studio-sub">9 styles · 10 groups · Ctrl/⌘+Shift+D &amp; M</div>
+                        <div class="dx-studio-sub">14 styles · 16 groups · Ctrl/⌘+Shift+D &amp; M</div>
                     </div>
                     <button class="dx-studio-close" type="button" aria-label="Close design studio">&times;</button>
                 </div>
@@ -1437,6 +1461,9 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-bg="aurora">Aurora</button>
                             <button type="button" data-bg="waves">Waves</button>
                             <button type="button" data-bg="dots">Dots</button>
+                            <button type="button" data-bg="mesh">Mesh</button>
+                            <button type="button" data-bg="particles">Particles</button>
+                            <button type="button" data-bg="noise">Noise</button>
                             <button type="button" data-bg="none">None</button>
                         </div>
                     </section>
@@ -1488,6 +1515,76 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button class="exp-action-btn dx-shuffle" type="button">&#x1F3B2; Shuffle</button>
                             <button class="exp-action-btn dx-mode-roll" type="button">&#x1F3AF; Mode roulette</button>
                             <button class="exp-action-btn dx-pulse-btn" type="button">&#x2726; Pulse</button>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
+                        <div class="dx-group-label">Pro customization</div>
+                        <div class="dx-segmented" role="group" aria-label="Shadow depth">
+                            <button type="button" data-shadow="none">Flat</button>
+                            <button type="button" data-shadow="soft">Soft</button>
+                            <button type="button" data-shadow="deep">Deep</button>
+                        </div>
+                        <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Border strength">
+                            <button type="button" data-border="none">No border</button>
+                            <button type="button" data-border="subtle">Subtle</button>
+                            <button type="button" data-border="strong">Strong</button>
+                        </div>
+                        <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Hover effect">
+                            <button type="button" data-hover="none">Still</button>
+                            <button type="button" data-hover="lift">Lift</button>
+                            <button type="button" data-hover="glow">Glow</button>
+                            <button type="button" data-hover="tilt">Tilt</button>
+                        </div>
+                        <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Motion speed">
+                            <button type="button" data-speed="slow">Slow</button>
+                            <button type="button" data-speed="normal">Normal</button>
+                            <button type="button" data-speed="fast">Fast</button>
+                        </div>
+                        <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Cursor style">
+                            <button type="button" data-cursor="default">Default</button>
+                            <button type="button" data-cursor="glow">Glow</button>
+                        </div>
+                        <div class="dx-glow-row" style="margin-top:8px">
+                            <span style="font-size:0.72rem;color:#a1a1aa;white-space:nowrap">Background intensity</span>
+                            <input type="range" id="dx-bg-intensity" class="dx-glow" min="0" max="100" value="${this.bgIntensity}" aria-label="Background intensity">
+                            <code class="dx-bg-intensity-value">${this.bgIntensity}</code>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
+                        <div class="dx-group-label">Auto-react &amp; performance</div>
+                        <div class="dx-segmented" role="group" aria-label="Reactivity">
+                            <button type="button" data-reactivity="off">Off</button>
+                            <button type="button" data-reactivity="subtle">Subtle</button>
+                            <button type="button" data-reactivity="full">Full</button>
+                        </div>
+                        <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Performance mode">
+                            <button type="button" data-perf="full">Full FX</button>
+                            <button type="button" data-perf="lite">Lite</button>
+                        </div>
+                        <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Accessibility">
+                            <button type="button" data-a11y="default">Default</button>
+                            <button type="button" data-a11y="larger">Larger</button>
+                            <button type="button" data-a11y="highcontrast">High contrast</button>
+                        </div>
+                        <div class="dx-toggle-row" style="margin-top:8px">
+                            <div class="exp-toggle-info">
+                                <h4>Auto theme (day / night)</h4>
+                                <p>Switches theme with the time of day</p>
+                            </div>
+                            <label class="exp-switch">
+                                <input type="checkbox" class="dx-autotheme-switch" ${this.autoTheme ? 'checked' : ''}>
+                                <span class="exp-slider"></span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
+                        <div class="dx-group-label">Share &amp; export</div>
+                        <div class="exp-action-grid" style="margin-top:8px">
+                            <button class="exp-action-btn dx-share-link" type="button">🔗 Copy share link</button>
+                            <button class="exp-action-btn dx-export-css" type="button">🧾 Export CSS</button>
                         </div>
                     </section>
 
@@ -1557,7 +1654,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 btn.addEventListener('click', () => this.setMode(btn.dataset.mode));
             });
 
-            ['font', 'scale', 'heading', 'align', 'width', 'layout', 'radius', 'card', 'button', 'nav'].forEach(key => {
+            ['font', 'scale', 'heading', 'align', 'width', 'layout', 'radius', 'card', 'button', 'nav', 'shadow', 'border', 'hover', 'speed', 'cursor'].forEach(key => {
                 this.panel.querySelectorAll('[data-' + key + ']').forEach(btn => {
                     btn.addEventListener('click', () => this.setStyle(key, btn.dataset[key]));
                 });
@@ -1621,6 +1718,33 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             const tiltSwitch = this.panel.querySelector('.dx-tilt-switch');
             if (tiltSwitch) tiltSwitch.addEventListener('change', () => this.setTilt(tiltSwitch.checked));
 
+            this.panel.querySelectorAll('[data-reactivity]').forEach(btn => {
+                btn.addEventListener('click', () => this.setReactivity(btn.dataset.reactivity));
+            });
+            this.panel.querySelectorAll('[data-perf]').forEach(btn => {
+                btn.addEventListener('click', () => this.setPerf(btn.dataset.perf));
+            });
+            this.panel.querySelectorAll('[data-a11y]').forEach(btn => {
+                btn.addEventListener('click', () => this.setA11y(btn.dataset.a11y));
+            });
+
+            const autoThemeSwitch = this.panel.querySelector('.dx-autotheme-switch');
+            if (autoThemeSwitch) autoThemeSwitch.addEventListener('change', () => this.setAutoTheme(autoThemeSwitch.checked));
+
+            const bgIntensityInput = this.panel.querySelector('#dx-bg-intensity');
+            const bgIntensityVal = this.panel.querySelector('.dx-bg-intensity-value');
+            if (bgIntensityInput) {
+                bgIntensityInput.addEventListener('input', () => {
+                    this.setBgIntensity(bgIntensityInput.value);
+                    if (bgIntensityVal) bgIntensityVal.textContent = bgIntensityInput.value;
+                });
+            }
+
+            const shareBtn = this.panel.querySelector('.dx-share-link');
+            if (shareBtn) shareBtn.addEventListener('click', () => this.shareLink());
+            const exportBtn = this.panel.querySelector('.dx-export-css');
+            if (exportBtn) exportBtn.addEventListener('click', () => this.exportCss());
+
             const shuffleBtn = this.panel.querySelector('.dx-shuffle');
             if (shuffleBtn) shuffleBtn.addEventListener('click', () => this.shuffle());
 
@@ -1661,6 +1785,33 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
 
             const copyBtn = this.panel.querySelector('.dx-copy-style');
             if (copyBtn) copyBtn.addEventListener('click', () => this.copyStyle());
+        },
+
+        bindReactivity() {
+            let raf = 0;
+            const onMove = (e) => {
+                if (this.reactivity === 'off' || this.perf === 'lite') return;
+                if (raf) return;
+                raf = requestAnimationFrame(() => {
+                    raf = 0;
+                    const x = (e.clientX / Math.max(1, window.innerWidth)) * 100;
+                    const y = (e.clientY / Math.max(1, window.innerHeight)) * 100;
+                    document.documentElement.style.setProperty('--mx', x.toFixed(2) + '%');
+                    document.documentElement.style.setProperty('--my', y.toFixed(2) + '%');
+                });
+            };
+            const onScroll = () => {
+                if (this.reactivity === 'off' || this.perf === 'lite') return;
+                const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                const p = Math.min(1, Math.max(0, window.scrollY / max));
+                document.documentElement.style.setProperty('--scroll', p.toFixed(4));
+            };
+            window.addEventListener('mousemove', onMove, { passive: true });
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+            this.applyReactivity();
+            this.applyAutoTheme();
+            if (this.autoTheme) setInterval(() => this.applyAutoTheme(), 60000);
         },
 
         bindGlobal() {
@@ -1897,6 +2048,103 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
         },
 
+        setReactivity(mode, silent) {
+            this.reactivity = mode || 'full';
+            document.documentElement.setAttribute('data-reactivity', this.reactivity);
+            this.updateSegmented('data-reactivity', this.reactivity);
+            if (!silent) this.markCustom();
+            try { localStorage.setItem('pm_reactivity', this.reactivity); } catch (e) {}
+            this.applyReactivity();
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setPerf(mode, silent) {
+            this.perf = mode || 'full';
+            document.documentElement.setAttribute('data-perf', this.perf);
+            this.updateSegmented('data-perf', this.perf);
+            if (!silent) this.markCustom();
+            try { localStorage.setItem('pm_perf', this.perf); } catch (e) {}
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setA11y(mode, silent) {
+            this.a11y = mode || 'default';
+            document.documentElement.setAttribute('data-a11y', this.a11y);
+            this.updateSegmented('data-a11y', this.a11y);
+            if (this.a11y === 'highcontrast') this.setMode('highcontrast', true);
+            if (!silent) this.markCustom();
+            try { localStorage.setItem('pm_a11y', this.a11y); } catch (e) {}
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setAutoTheme(on, silent) {
+            this.autoTheme = !!on;
+            document.documentElement.setAttribute('data-autotheme', this.autoTheme ? 'on' : 'off');
+            if (!silent) this.markCustom();
+            try { localStorage.setItem('pm_autotheme', this.autoTheme ? '1' : '0'); } catch (e) {}
+            this.applyAutoTheme();
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setBgIntensity(level, silent) {
+            this.bgIntensity = Math.max(0, Math.min(100, parseInt(level, 10) || 0));
+            document.documentElement.style.setProperty('--bg-intensity', (this.bgIntensity / 100).toFixed(2));
+            if (!silent) this.markCustom();
+            try { localStorage.setItem('pm_bg_intensity', String(this.bgIntensity)); } catch (e) {}
+        },
+
+        applyReactivity() {
+            const root = document.documentElement;
+            if (this.reactivity === 'off' || this.perf === 'lite') {
+                root.classList.remove('dx-reactive');
+                root.style.removeProperty('--mx');
+                root.style.removeProperty('--my');
+                root.style.removeProperty('--scroll');
+            } else {
+                root.classList.add('dx-reactive');
+            }
+        },
+
+        applyAutoTheme() {
+            if (!this.autoTheme) return;
+            const hour = new Date().getHours();
+            const theme = (hour >= 7 && hour < 19) ? 'default' : 'graphite';
+            this.setTheme(theme, true);
+        },
+
+        shareLink() {
+            try {
+                const payload = btoa(unescape(encodeURIComponent(JSON.stringify(this.captureState()))));
+                const url = location.origin + location.pathname + '#style=' + payload;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(() => this.toast('Share link copied')).catch(() => this.toast('Share link ready in address bar'));
+                } else {
+                    this.toast('Share link ready in address bar');
+                }
+                history.replaceState(null, '', '#style=' + payload);
+                this.toast('Share link ready');
+            } catch (e) {
+                this.toast('Could not create share link');
+            }
+        },
+
+        exportCss() {
+            const state = this.captureState();
+            const lines = [
+                ':root {',
+                '  --pm-mode: ' + state.mode + ';',
+                '  --pm-theme: ' + state.theme + ';',
+                '  --pm-density: ' + state.density + ';',
+                '  --pm-motion: ' + state.motion + ';',
+                '  --pm-bg: ' + state.bg + ';',
+                '  --pm-flow: ' + state.flow + ';',
+                '}'
+            ];
+            const text = lines.join('\\n');
+            this.toast('Style CSS ready');
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
+        },
+
         bindInteractions() {
             const root = document.documentElement;
             window.addEventListener('pointermove', (e) => {
@@ -1944,11 +2192,16 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             const pick = arr => arr[Math.floor(Math.random() * arr.length)];
             this.clearCustomAccent(true);
             this.setTheme(pick(this.presets.map(p => p.id)), true);
-            this.setBackground(pick(['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'none']), true);
+            this.setBackground(pick(['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'mesh', 'particles', 'noise', 'none']), true);
             this.setInteraction(pick(['classic', 'magnetic', 'spotlight', 'ripple']), true);
             this.setFlow(pick(['cinematic', 'smooth', 'snappy', 'bounce', 'glide']), true);
             this.setParallax(Math.random() > 0.5, true);
             this.setTilt(Math.random() > 0.5, true);
+            this.setReactivity(pick(['off', 'subtle', 'full']), true);
+            this.setPerf(Math.random() > 0.7 ? 'lite' : 'full', true);
+            this.setA11y(pick(['default', 'default', 'larger']), true);
+            this.setBgIntensity(Math.floor(Math.random() * 61) + 20, true);
+            this.setAutoTheme(Math.random() > 0.6, true);
             const axisOptions = {
                 font: ['sans', 'serif', 'mono', 'rounded'],
                 scale: ['small', 'normal', 'large'],
@@ -1959,7 +2212,12 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 heading: ['normal', 'uppercase', 'tight'],
                 card: ['default', 'elevated', 'outline', 'glass'],
                 button: ['default', 'square', 'outline', 'gradient'],
-                nav: ['default', 'floating', 'solid', 'minimal']
+                nav: ['default', 'floating', 'solid', 'minimal'],
+                shadow: ['none', 'soft', 'deep'],
+                border: ['none', 'subtle', 'strong'],
+                hover: ['none', 'lift', 'glow', 'tilt'],
+                speed: ['slow', 'normal', 'fast'],
+                cursor: ['default', 'glow']
             };
             Object.keys(axisOptions).forEach(k => this.setStyle(k, pick(axisOptions[k]), true));
             this.mode = 'original';
@@ -2048,6 +2306,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 flow: this.flow,
                 parallax: this.parallax,
                 tilt: this.tilt,
+                reactivity: this.reactivity,
+                perf: this.perf,
+                a11y: this.a11y,
+                autoTheme: this.autoTheme,
+                bgIntensity: this.bgIntensity,
                 styles: styles
             };
         },
@@ -2068,6 +2331,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.setFlow(state.flow || 'smooth', true);
             this.setParallax(!!state.parallax, true);
             this.setTilt(!!state.tilt, true);
+            if (state.reactivity) this.setReactivity(state.reactivity, true);
+            if (state.perf) this.setPerf(state.perf, true);
+            if (state.a11y) this.setA11y(state.a11y, true);
+            if (typeof state.autoTheme === 'boolean') this.setAutoTheme(state.autoTheme, true);
+            if (state.bgIntensity != null) this.setBgIntensity(state.bgIntensity, true);
             Object.keys(this.styles).forEach(k => this.setStyle(k, styles[k], true));
             this.mode = state.mode || 'custom';
             document.documentElement.setAttribute('data-mode', this.mode);
@@ -2077,7 +2345,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         },
 
         clearSavedState() {
-            const keys = ['pm_theme', 'pm_density', 'pm_motion', 'pm_sfx', 'pm_entrance', 'pm_glow', 'pm_accent', 'pm_bg', 'pm_interaction', 'pm_flow', 'pm_parallax', 'pm_tilt', 'pm_mode'];
+            const keys = ['pm_theme', 'pm_density', 'pm_motion', 'pm_sfx', 'pm_entrance', 'pm_glow', 'pm_accent', 'pm_bg', 'pm_interaction', 'pm_flow', 'pm_parallax', 'pm_tilt', 'pm_mode', 'pm_reactivity', 'pm_perf', 'pm_a11y', 'pm_autotheme', 'pm_bg_intensity'];
             keys.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
             Object.keys(this.styles).forEach(k => { try { localStorage.removeItem('pm_' + k); } catch (e) {} });
         },
@@ -2222,6 +2490,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 flow: 'smooth',
                 parallax: false,
                 tilt: false,
+                reactivity: 'full',
+                perf: 'full',
+                a11y: 'default',
+                autoTheme: false,
+                bgIntensity: 70,
                 styles: studioStyles()
             }, true);
             this.clearSavedState();
@@ -2234,6 +2507,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             let theme = 'default', density = 'comfortable', motion = 'full';
             let accent = null, sfx = true, entrance = true, glow = 100;
             let bg = 'orbs', interaction = 'classic', flow = 'smooth', parallax = false, tilt = false;
+            let reactivity = 'full', perf = 'full', a11y = 'default', autoTheme = false, bgIntensity = 70;
             try {
                 theme = localStorage.getItem('pm_theme') || 'default';
                 density = localStorage.getItem('pm_density') || 'comfortable';
@@ -2247,6 +2521,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 flow = localStorage.getItem('pm_flow') || 'smooth';
                 parallax = (localStorage.getItem('pm_parallax') || '0') === '1';
                 tilt = (localStorage.getItem('pm_tilt') || '0') === '1';
+                reactivity = localStorage.getItem('pm_reactivity') || 'full';
+                perf = localStorage.getItem('pm_perf') || 'full';
+                a11y = localStorage.getItem('pm_a11y') || 'default';
+                autoTheme = (localStorage.getItem('pm_autotheme') || '0') === '1';
+                bgIntensity = parseInt(localStorage.getItem('pm_bg_intensity') || '70', 10) || 70;
             } catch (e) {}
 
             let mode = 'original';
@@ -2273,6 +2552,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 flow: flow,
                 parallax: parallax,
                 tilt: tilt,
+                reactivity: reactivity,
+                perf: perf,
+                a11y: a11y,
+                autoTheme: autoTheme,
+                bgIntensity: bgIntensity,
                 styles: styles
             }, true);
         },
@@ -2653,6 +2937,15 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         MagneticEngine.init();
         StatsCounterEngine.init();
         ExperimentLabUI.init();
+        try {
+            const hash = location.hash || '';
+            const match = hash.match(/^#style=(.+)$/);
+            if (match) {
+                const state = JSON.parse(decodeURIComponent(escape(atob(match[1]))));
+                ExperimentLabUI.applyState(state, true);
+                ExperimentLabUI.toast('Shared style applied');
+            }
+        } catch (e) {}
         CyberTerminalEngine.init();
         AutopilotEngine.init();
         CubeSatSimulator.init();
