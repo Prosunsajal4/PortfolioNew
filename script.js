@@ -1622,7 +1622,6 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     <span aria-hidden="true">⌨️</span>
                     <span>Terminal</span>
                 </button>
-                <button class="dx-lang-btn" type="button" aria-label="Toggle Bengali and English">বাংলা</button>
             `;
             document.body.appendChild(this.dock);
             this.launcher = this.dock.querySelector('.dx-launcher');
@@ -1635,30 +1634,6 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 const term = document.getElementById('cyber-terminal');
                 if (term) term.classList.toggle('open');
             });
-
-            const langBtn = this.dock.querySelector('.dx-lang-btn');
-            if (langBtn) langBtn.addEventListener('click', () => this.toggleLanguage(langBtn));
-        },
-
-        toggleLanguage(btn) {
-            const bn = {
-                heroTitle: 'ফুল-স্ট্যাক ইঞ্জিনিয়ার ও ইসিই গবেষক',
-                heroSubtitle: 'আমি স্কেলযোগ্য ফুল-স্ট্যাক পণ্য, ব্যবহারিক এআই ফিচার এবং অ্যারোস্পেস পাওয়ার সিমুলেশন তৈরি করি।',
-                heroCta: 'প্রজেক্ট দেখুন',
-                contactLead: 'কোনো প্রজেক্ট বা গবেষণা আইডিয়া আছে? কথা বলি।'
-            };
-            const isBn = document.body.classList.toggle('dx-lang-bn');
-            document.querySelectorAll('[data-copy]').forEach(el => {
-                const key = el.getAttribute('data-copy');
-                if (isBn) {
-                    if (!el.dataset.originalText) el.dataset.originalText = el.textContent;
-                    if (bn[key]) el.textContent = bn[key];
-                } else if (el.dataset.originalText) {
-                    el.textContent = el.dataset.originalText;
-                }
-            });
-            if (btn) btn.textContent = isBn ? 'English' : 'বাংলা';
-            this.toast(isBn ? 'ভাষা: বাংলা' : 'Language: English');
         },
 
         buildPanel() {
