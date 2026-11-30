@@ -9,89 +9,469 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090b' stroke='%232563eb' stroke-width='4'/><path d='M45 45 Q50 40 55 45 Q50 50 45 45 Z' fill='none' stroke='%232563eb' stroke-width='6' stroke-linecap='round'/><circle cx='50' cy='55' r='4' fill='%232563eb'/></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <style>
+    /* ===== CONTACT PAGE ULTRA PREMIUM ===== */
+    .contact-hero-v2 {
+        min-height: 44vh;
+        display: flex;
+        align-items: center;
+        padding: 120px 0 60px;
+        position: relative;
+        overflow: hidden;
+    }
+    .contact-hero-v2::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 70% 60% at 60% 40%, rgba(139,92,246,0.14) 0%, transparent 70%),
+                    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(6,182,212,0.08) 0%, transparent 60%);
+        pointer-events: none;
+    }
+    .contact-hero-v2 .hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(139,92,246,0.12);
+        border: 1px solid rgba(139,92,246,0.3);
+        border-radius: 100px;
+        padding: 6px 16px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 20px;
+    }
+    .contact-hero-v2 h1 {
+        font-size: clamp(2.8rem, 7vw, 5.5rem);
+        font-weight: 900;
+        line-height: 1.0;
+        letter-spacing: -0.03em;
+        margin-bottom: 20px;
+    }
+    .contact-hero-v2 .hero-sub {
+        font-size: 1.15rem;
+        color: var(--text-muted);
+        max-width: 540px;
+        line-height: 1.65;
+    }
+    .contact-avail-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(16,185,129,0.1);
+        border: 1px solid rgba(16,185,129,0.25);
+        border-radius: 100px;
+        padding: 8px 18px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #10b981;
+        margin-top: 24px;
+    }
+    .contact-avail-badge .avail-pulse {
+        width: 8px; height: 8px;
+        background: #10b981;
+        border-radius: 50%;
+        animation: pulse-green 2s ease-in-out infinite;
+    }
+    @keyframes pulse-green {
+        0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.4); }
+        50% { box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+    }
+    .contact-response-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(99,102,241,0.1);
+        border: 1px solid rgba(99,102,241,0.2);
+        border-radius: 100px;
+        padding: 6px 14px;
+        font-size: 0.75rem;
+        color: #a5b4fc;
+        margin-left: 10px;
+        margin-top: 24px;
+    }
+
+    /* ===== CONTACT GRID LAYOUT ===== */
+    .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 36px;
+        padding: 0 0 80px;
+        align-items: start;
+    }
+    @media (max-width: 900px) {
+        .contact-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ===== LEFT SIDE: INFO CARDS ===== */
+    .contact-sidebar {}
+    .contact-profile-block {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px;
+        padding: 22px 24px;
+        margin-bottom: 20px;
+        transition: border-color 0.3s;
+    }
+    .contact-profile-block:hover { border-color: rgba(139,92,246,0.4); }
+    .contact-profile-block img {
+        width: 60px; height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(139,92,246,0.4);
+    }
+    .contact-profile-block .cpb-name {
+        font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px;
+    }
+    .contact-profile-block .cpb-title {
+        font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px;
+    }
+    .cpb-clock-line {
+        font-size: 0.72rem; color: var(--accent); font-weight: 600;
+        display: flex; align-items: center; gap: 5px;
+    }
+
+    .contact-info-cards { display: flex; flex-direction: column; gap: 12px; }
+    .cinfo-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: 16px;
+        padding: 18px 20px;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    .cinfo-card:hover {
+        background: rgba(139,92,246,0.08);
+        border-color: rgba(139,92,246,0.35);
+        transform: translateX(4px);
+    }
+    .cinfo-icon {
+        width: 44px; height: 44px;
+        background: rgba(139,92,246,0.15);
+        border: 1px solid rgba(139,92,246,0.3);
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+    .cinfo-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+    .cinfo-value { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+
+    .connect-section-label {
+        font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;
+        margin: 24px 0 12px;
+    }
+    .social-row {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .social-pill {
+        display: flex; align-items: center; gap: 10px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 14px;
+        padding: 12px 16px;
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-size: 0.82rem;
+        font-weight: 600;
+        transition: all 0.25s ease;
+    }
+    .social-pill:hover {
+        background: rgba(139,92,246,0.1);
+        border-color: rgba(139,92,246,0.4);
+        color: var(--accent);
+        transform: translateY(-2px);
+    }
+    .social-pill .sp-icon { font-size: 1rem; }
+
+    /* ===== PHILOSOPHY / QUICK FACTS STRIP ===== */
+    .contact-facts-strip {
+        display: grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+        margin-top: 20px;
+    }
+    .cfact {
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 14px;
+        padding: 16px 14px;
+        text-align: center;
+    }
+    .cfact .cf-num { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+    .cfact .cf-lbl { font-size: 0.65rem; color: var(--text-muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* ===== CONTACT FORM - ULTRA PREMIUM ===== */
+    .contact-form-panel {
+        background: rgba(255,255,255,0.025);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 24px;
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+    }
+    .contact-form-panel::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent), var(--accent-secondary), transparent);
+        border-radius: 24px 24px 0 0;
+    }
+    @media (max-width: 600px) {
+        .contact-form-panel { padding: 24px 18px; }
+    }
+    .cfp-title {
+        font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;
+    }
+    .cfp-sub {
+        font-size: 0.85rem; color: var(--text-muted); margin-bottom: 32px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .form-field {
+        display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px;
+        position: relative;
+    }
+    .form-field label {
+        font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
+        text-transform: uppercase; letter-spacing: 0.07em;
+    }
+    .form-field input, .form-field textarea, .form-field select {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 12px;
+        padding: 13px 16px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.9rem;
+        color: var(--text-primary);
+        outline: none;
+        transition: all 0.3s ease;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .form-field textarea { min-height: 130px; resize: vertical; }
+    .form-field input:focus, .form-field textarea:focus {
+        border-color: var(--accent);
+        background: rgba(139,92,246,0.06);
+        box-shadow: 0 0 0 3px rgba(139,92,246,0.15), 0 0 20px rgba(139,92,246,0.1);
+    }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-field .field-valid-icon {
+        position: absolute;
+        right: 14px; top: 38px;
+        font-size: 0.85rem;
+        display: none;
+    }
+    .form-field.valid input, .form-field.valid textarea { border-color: rgba(16,185,129,0.5); }
+    .form-field.valid .field-valid-icon { display: block; }
+    .form-field.error input, .form-field.error textarea { border-color: rgba(239,68,68,0.5); }
+
+    .inquiry-chips {
+        display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+    }
+    .ichip {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 100px;
+        padding: 6px 14px;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.25s;
+        user-select: none;
+    }
+    .ichip:hover, .ichip.selected {
+        background: rgba(139,92,246,0.15);
+        border-color: rgba(139,92,246,0.4);
+        color: var(--accent);
+    }
+    .ichip-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-bottom: 8px; }
+
+    .btn-send {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+        color: #fff;
+        border: none;
+        border-radius: 14px;
+        padding: 16px 28px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        letter-spacing: 0.01em;
+    }
+    .btn-send::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(255,255,255,0);
+        transition: background 0.3s;
+    }
+    .btn-send:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(139,92,246,0.4); }
+    .btn-send:hover::after { background: rgba(255,255,255,0.08); }
+    .btn-send:active { transform: translateY(0); }
+    .btn-send.sending {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        pointer-events: none;
+    }
+    .btn-send.sent {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    }
+
+    .form-success {
+        display: none;
+        text-align: center;
+        padding: 40px 20px;
+    }
+    .form-success.show { display: block; }
+    .form-success .success-icon { font-size: 3rem; margin-bottom: 16px; }
+    .form-success h3 { font-size: 1.4rem; font-weight: 800; color: #10b981; margin-bottom: 8px; }
+    .form-success p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ===== CONTACT MAP / LOCATION VISUAL ===== */
+    .location-visual {
+        background: rgba(255,255,255,0.025);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px;
+        padding: 28px 32px;
+        margin-top: 48px;
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 24px;
+    }
+    @media (max-width: 700px) { .location-visual { grid-template-columns: 1fr; } }
+    .location-visual::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(139,92,246,0.06) 0%, transparent 70%);
+        pointer-events: none;
+    }
+    .lv-label { font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 8px; }
+    .lv-city { font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+    .lv-country { font-size: 0.85rem; color: var(--text-muted); }
+    .lv-tz { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 0.8rem; color: var(--text-secondary); }
+    .lv-tz-clock { font-size: 0.95rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .lv-globe { font-size: 4rem; opacity: 0.6; }
+
+    /* ===== CTA BOTTOM ===== */
+    .contact-cta-row {
+        text-align: center;
+        padding: 60px 0 80px;
+    }
+    .contact-cta-row h2 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .contact-cta-row p { color: var(--text-muted); margin-bottom: 28px; font-size: 1rem; }
+    </style>
 </head>
 <body>
-    <div class="scroll-progress-bar" id="scroll-progress" style="background:linear-gradient(90deg,var(--accent),var(--accent-hover));height:3px;position:fixed;top:0;left:0;width:0%;z-index:200;transition:width 0.1s linear"></div>
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
 
-    <nav class="navbar" id="navbar">
+    <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">
-                <div class="logo-mark">PM</div>
-                <span>Prosun Mukherjee</span>
-            </a>
-            <div class="nav-links" id="nav-links">
+            <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
+            <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-                <a href="projects.html">Projects</a>
                 <a href="index.html#research">Research</a>
+                <a href="projects.html">Projects</a>
                 <a href="contact.html" class="active">Contact</a>
             </div>
+            <button class="nav-search-btn" title="Open Command Palette (Ctrl+K)">
+                <span>🔍</span>
+                <span>Search</span>
+                <span class="nav-kbd">⌘K</span>
+            </button>
             <a href="contact.html" class="nav-cta">Hire Me</a>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </nav>
 
-    <!-- CONTACT HERO -->
-    <section class="hero" style="padding:96px 0 0">
-        <div class="hero-container">
-            <div class="hero-content reveal fade-in">
-                <div class="hero-eyebrow" style="background:var(--bg-card);border-color:var(--border);color:var(--text-soft)">Open for Opportunities</div>
-                <h1 style="font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:18px">Let's Build the Future Together</h1>
-                <p class="hero-subtitle" style="max-width:470px;margin-bottom:26px;font-size:1.05rem;color:var(--text-soft)">Whether it's a startup idea, research collaboration, freelance project, or just a great conversation — I'm always open to connect.</p>
-                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
-                    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(21,128,61,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:50px;padding:8px 18px;font-size:0.8rem;font-weight:600;color:#15803d">
-                        <span style="width:7px;height:7px;background:#15803d;border-radius:50%;animation:pulse 2s infinite"></span>
-                        <span>Available for Engineering Roles &amp; Freelance</span>
-                    </div>
-                    <div style="margin-left:8px;display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:50px;padding:6px 14px;font-size:0.75rem;color:#a5b4fc">&#x26A1; Responds within 24 hrs</div>
+    <!-- HERO -->
+    <section class="contact-hero-v2">
+        <div class="container">
+            <div class="hero-label">📡 Open for Opportunities</div>
+            <h1>Let's Build the<br><span class="gradient-text">Future Together</span></h1>
+            <p class="hero-sub">Whether it's a startup idea, research collaboration, freelance project, or just a great conversation — I'm always open to connect.</p>
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+                <div class="contact-avail-badge">
+                    <div class="avail-pulse"></div>
+                    Available for Engineering Roles &amp; Freelance
                 </div>
+                <div class="contact-response-badge">⚡ Responds within 24 hrs</div>
             </div>
         </div>
     </section>
 
-    <!-- CONTACT LAYOUT -->
-    <section style="padding:60px 0 72px">
+    <!-- MAIN CONTACT LAYOUT -->
+    <section class="projects" style="padding-top:0;">
         <div class="container">
-            <div class="contact-layout reveal fade-in">
-                <!-- LEFT: INFO -->
+            <div class="contact-layout">
+
+                <!-- LEFT SIDEBAR -->
                 <div class="contact-sidebar">
                     <div class="contact-profile-block">
                         <img src="images/profile.png" alt="Prosun Mukherjee" width="941" height="1672" loading="lazy">
                         <div>
                             <div class="cpb-name">Prosun Mukherjee</div>
-                            <div class="cpb-title">Full-Stack Engineer &#183; ECE Researcher</div>
-                            <div class="cpb-clock-line">&#x1F551; Khulna, BD &#183; <span class="clock-time" style="margin-left:4px;color:var(--accent)">Loading...</span></div>
+                            <div class="cpb-title">Full-Stack Engineer · ECE Researcher</div>
+                            <div class="cpb-clock-line">
+                                🕐 Khulna, BD · <span class="clock-time" style="margin-left:4px;">Loading...</span>
+                            </div>
                         </div>
                     </div>
 
                     <div class="contact-info-cards">
                         <a href="mailto:prosunsajal123@gmail.com" class="cinfo-card">
-                            <div class="cinfo-icon">&#x2709;&#xFE0F;</div>
+                            <div class="cinfo-icon">✉️</div>
                             <div>
                                 <div class="cinfo-label">Email</div>
                                 <div class="cinfo-value">prosunsajal123@gmail.com</div>
                             </div>
                         </a>
                         <a href="tel:+8801911572117" class="cinfo-card">
-                            <div class="cinfo-icon">&#x1F4F1;</div>
+                            <div class="cinfo-icon">📱</div>
                             <div>
                                 <div class="cinfo-label">Phone / WhatsApp</div>
                                 <div class="cinfo-value">+880 1911-572117</div>
                             </div>
                         </a>
                         <div class="cinfo-card">
-                            <div class="cinfo-icon">&#x1F4CD;</div>
+                            <div class="cinfo-icon">📍</div>
                             <div>
                                 <div class="cinfo-label">Location</div>
                                 <div class="cinfo-value">Khulna, Bangladesh</div>
                             </div>
                         </div>
                         <div class="cinfo-card">
-                            <div class="cinfo-icon">&#x1F3C3;</div>
+                            <div class="cinfo-icon">🎓</div>
                             <div>
                                 <div class="cinfo-label">University</div>
-                                <div class="cinfo-value">Khulna University &#183; ECE '26</div>
+                                <div class="cinfo-value">Khulna University · ECE '22</div>
                             </div>
                         </div>
                     </div>
@@ -99,39 +479,48 @@
                     <div class="connect-section-label">Connect with me</div>
                     <div class="social-row">
                         <a href="https://github.com/Prosunsajal4" target="_blank" rel="noopener noreferrer" class="social-pill">
-                            <span class="sp-icon">&#x1F417;</span> GitHub
+                            <span class="sp-icon">🐙</span> GitHub
                         </a>
                         <a href="https://linkedin.com/in/prosun-mukherjee-sajal" target="_blank" rel="noopener noreferrer" class="social-pill">
-                            <span class="sp-icon">&#x1F4BC;</span> LinkedIn
+                            <span class="sp-icon">💼</span> LinkedIn
                         </a>
                         <a href="https://facebook.com/SajalProsun" target="_blank" rel="noopener noreferrer" class="social-pill">
-                            <span class="sp-icon">&#x1F4E7;</span> Facebook
+                            <span class="sp-icon">📘</span> Facebook
                         </a>
                         <a href="https://instagram.com/prosun_mukherjee_sajal" target="_blank" rel="noopener noreferrer" class="social-pill">
-                            <span class="sp-icon">&#x1F4F7;</span> Instagram
+                            <span class="sp-icon">📸</span> Instagram
                         </a>
                     </div>
 
                     <div class="contact-facts-strip">
-                        <div class="cfact"><div class="cf-num">55+</div><div class="cf-lbl">Repos</div></div>
-                        <div class="cfact"><div class="cf-num">4+</div><div class="cf-lbl">Live Apps</div></div>
-                        <div class="cfact"><div class="cf-num">24h</div><div class="cf-lbl">Response</div></div>
+                        <div class="cfact">
+                            <div class="cf-num">55+</div>
+                            <div class="cf-lbl">Repos</div>
+                        </div>
+                        <div class="cfact">
+                            <div class="cf-num">4+</div>
+                            <div class="cf-lbl">Live Apps</div>
+                        </div>
+                        <div class="cfact">
+                            <div class="cf-num">24h</div>
+                            <div class="cf-lbl">Response</div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- RIGHT: FORM -->
+                <!-- RIGHT: FORM PANEL -->
                 <div class="contact-form-panel">
                     <div id="form-content">
-                        <div class="cfp-title">Send a Message &#x1F680;</div>
+                        <div class="cfp-title">Send a Message 🚀</div>
                         <div class="cfp-sub">Fill out the form below and I'll get back to you as soon as possible.</div>
 
                         <div class="ichip-label">What's this about?</div>
                         <div class="inquiry-chips">
-                            <div class="ichip selected" data-topic="Hiring">&#x1F4BC; Hiring / Job</div>
-                            <div class="ichip" data-topic="Freelance">&#x1F527; Freelance Project</div>
-                            <div class="ichip" data-topic="Research">&#x1F6F0;&#xFE0F; Research Collab</div>
-                            <div class="ichip" data-topic="Startup">&#x1F680; Startup Idea</div>
-                            <div class="ichip" data-topic="General">&#x1F4AC; Just Saying Hi</div>
+                            <div class="ichip selected" data-topic="Hiring">💼 Hiring / Job</div>
+                            <div class="ichip" data-topic="Freelance">🛠️ Freelance Project</div>
+                            <div class="ichip" data-topic="Research">🛰️ Research Collab</div>
+                            <div class="ichip" data-topic="Startup">🚀 Startup Idea</div>
+                            <div class="ichip" data-topic="General">💬 Just Saying Hi</div>
                         </div>
 
                         <form id="contact-form-v2" novalidate>
@@ -140,52 +529,54 @@
                                 <div class="form-field" id="ff-name">
                                     <label for="cf-name">Full Name</label>
                                     <input type="text" id="cf-name" placeholder="Your full name" autocomplete="name">
-                                    <span class="field-valid-icon">&#x2705;</span>
+                                    <span class="field-valid-icon">✅</span>
                                 </div>
                                 <div class="form-field" id="ff-email">
                                     <label for="cf-email">Email Address</label>
                                     <input type="email" id="cf-email" placeholder="your@email.com" autocomplete="email">
-                                    <span class="field-valid-icon">&#x2705;</span>
+                                    <span class="field-valid-icon">✅</span>
                                 </div>
                             </div>
                             <div class="form-field" id="ff-subject">
                                 <label for="cf-subject">Subject</label>
                                 <input type="text" id="cf-subject" placeholder="What is it about?">
-                                <span class="field-valid-icon">&#x2705;</span>
+                                <span class="field-valid-icon">✅</span>
                             </div>
                             <div class="form-field" id="ff-message">
                                 <label for="cf-message">Message</label>
                                 <textarea id="cf-message" placeholder="Tell me about your project, idea, or opportunity..."></textarea>
-                                <span class="field-valid-icon">&#x2705;</span>
+                                <span class="field-valid-icon">✅</span>
                             </div>
                             <button type="submit" class="btn-send" id="send-btn">
                                 <span id="send-btn-text">Send Message</span>
-                                <span id="send-btn-icon">&#x1F680;</span>
+                                <span id="send-btn-icon">🚀</span>
                             </button>
                         </form>
                     </div>
                     <div class="form-success" id="form-success">
-                        <div class="success-icon">&#x1F389;</div>
+                        <div class="success-icon">🎉</div>
                         <h3>Message Sent Successfully!</h3>
                         <p>Thanks for reaching out. I'll get back to you within 24 hours.<br>Looking forward to our conversation!</p>
-                        <button class="btn btn-secondary" style="margin-top:20px;width:100%;" onclick="document.getElementById('form-success').classList.remove('show');document.getElementById('form-content').style.display='block';document.getElementById('contact-form-v2').reset();">Send Another &#x2192;</button>
+                        <button class="btn btn-secondary" style="margin-top:20px;" onclick="document.getElementById('form-success').classList.remove('show');document.getElementById('form-content').style.display='block';">Send Another →</button>
                     </div>
                 </div>
+
             </div>
 
-            <!-- LOCATION -->
-            <div class="location-visual reveal fade-in reveal-delay-1" style="margin-top:40px">
+            <!-- LOCATION VISUAL -->
+            <div class="location-visual">
                 <div>
-                    <div class="lv-label">&#x1F4CD; Based In</div>
+                    <div class="lv-label">📍 Based In</div>
                     <div class="lv-city">Khulna, Bangladesh</div>
-                    <div class="lv-country">South Asia &#183; UTC+6 (BST)</div>
+                    <div class="lv-country">South Asia · UTC+6 (BST)</div>
                     <div class="lv-tz">
-                        &#x1F551; Local Time:&nbsp;<span class="lv-tz-clock clock-time">Loading...</span>
-                        &nbsp;&#183; Active during daytime &amp; evening
+                        🕐 Local Time:&nbsp;<span class="lv-tz-clock clock-time">Loading...</span>
+                        &nbsp;· Active during daytime & evening
                     </div>
                 </div>
-                <div class="lv-globe">&#x1F30F;</div>
+                <div class="lv-globe">🌏</div>
             </div>
+
         </div>
     </section>
 
@@ -193,77 +584,34 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <a href="index.html" class="logo">
-                        <div class="logo-mark">PM</div>
-                        <span>Prosun Mukherjee</span>
-                    </a>
+                    <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
                     <p>Full-Stack Engineer &amp; ECE Researcher at Khulna University.</p>
                 </div>
                 <div class="footer-links">
                     <h4>Quick Links</h4>
                     <a href="about.html">About</a>
                     <a href="projects.html">Projects</a>
-                    <a href="index.html">Home</a>
+                    <a href="index.html#research">Research</a>
+                    <a href="contact.html">Contact</a>
                 </div>
                 <div class="footer-social">
                     <h4>Connect</h4>
                     <div class="social-links">
                         <a href="https://github.com/Prosunsajal4" target="_blank" rel="noopener noreferrer">GitHub</a>
                         <a href="https://linkedin.com/in/prosun-mukherjee-sajal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://facebook.com/SajalProsun" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        <a href="https://instagram.com/prosun_mukherjee_sajal" target="_blank" rel="noopener noreferrer">Instagram</a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; <span id="year">2026</span> Prosun Mukherjee. All rights reserved. &bull; Electronics &amp; Communication Engineering, Khulna University.</p>
+                <p>&copy; 2026 Prosun Mukherjee. All rights reserved. · Electronics &amp; Communication Engineering, Khulna University.</p>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
     <script>
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 10);
-        const sp = document.getElementById('scroll-progress');
-        if(sp) {
-            const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
-            sp.style.width = Math.min(100, Math.max(0, pct)) + '%';
-        }
-    });
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('nav-links');
-    hamburger.addEventListener('click', () => {
-        const open = hamburger.classList.toggle('active');
-        navLinks.classList.toggle('open');
-        navLinks.style.display = open ? 'flex' : 'none';
-        navLinks.style.flexDirection = 'column';
-    });
-    document.querySelectorAll('.nav-links a').forEach(a => {
-        a.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('open');
-            navLinks.style.display = 'none';
-        });
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                e.target.classList.add('visible');
-                observer.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Clock
-    function updateClock(){
-        const now = new Date();
-        const opts = {hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Dhaka'};
-        document.querySelectorAll('.clock-time').forEach(el=>el.textContent=now.toLocaleTimeString('en-US',opts));
-    }
-    setInterval(updateClock,1000);updateClock();
-
     // Inquiry chips
     document.querySelectorAll('.ichip').forEach(chip => {
         chip.addEventListener('click', () => {
@@ -302,7 +650,9 @@
         const wrap = document.getElementById(wid);
         if (inp && wrap) inp.addEventListener('input', () => validateField(inp, wrap));
     });
-    document.getElementById('cf-subject').addEventListener('input', function() { this.dataset.userEdited = '1'; });
+    document.getElementById('cf-subject').addEventListener('input', function() {
+        this.dataset.userEdited = '1';
+    });
 
     // Form submit
     document.getElementById('contact-form-v2').addEventListener('submit', function(e) {
@@ -312,12 +662,12 @@
         const btnIcon = document.getElementById('send-btn-icon');
         btn.classList.add('sending');
         btnText.textContent = 'Launching...';
-        btnIcon.textContent = '&#x23F3;';
+        btnIcon.textContent = '⏳';
         setTimeout(() => {
             btn.classList.remove('sending');
             btn.classList.add('sent');
             btnText.textContent = 'Message Sent!';
-            btnIcon.textContent = '&#x2705;';
+            btnIcon.textContent = '✅';
             setTimeout(() => {
                 document.getElementById('form-content').style.display = 'none';
                 document.getElementById('form-success').classList.add('show');
