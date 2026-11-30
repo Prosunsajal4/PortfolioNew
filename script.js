@@ -1171,14 +1171,41 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             { id: 'graphite', name: 'Graphite', swatch: ['#64748b', '#94a3b8', '#0b0b0d'] },
             { id: 'emerald', name: 'Emerald', swatch: ['#059669', '#34d399', '#06130d'] },
             { id: 'ocean', name: 'Ocean', swatch: ['#0284c7', '#38bdf8', '#06131f'] },
-            { id: 'ember', name: 'Ember', swatch: ['#ea580c', '#fb7185', '#150a06'] }
+            { id: 'ember', name: 'Ember', swatch: ['#ea580c', '#fb7185', '#150a06'] },
+            { id: 'sapphire', name: 'Sapphire', swatch: ['#0ea5e9', '#7dd3fc', '#051420'] },
+            { id: 'crimson', name: 'Crimson', swatch: ['#dc2626', '#f87171', '#160608'] },
+            { id: 'amber', name: 'Amber', swatch: ['#d97706', '#fcd34d', '#160e04'] }
         ],
+
+        sfx: true,
+        entrance: true,
+        glow: 100,
+        customHex: '7c3aed',
+        bg: 'orbs',
+        interaction: 'classic',
+        flow: 'smooth',
+        parallax: false,
+        tilt: false,
 
         init() {
             this.buildDock();
+            this.buildEffects();
             this.buildPanel();
             this.restore();
             this.bindGlobal();
+            this.bindInteractions();
+        },
+
+        buildEffects() {
+            this.bgFx = document.createElement('div');
+            this.bgFx.className = 'dx-bg-fx';
+            this.bgFx.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(this.bgFx);
+
+            this.cursor = document.createElement('div');
+            this.cursor.className = 'dx-cursor';
+            this.cursor.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(this.cursor);
         },
 
         buildDock() {
@@ -1205,6 +1232,17 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 </button>
             `).join('');
 
+            const customHex = (this.customHex || '7c3aed').toLowerCase();
+            const customAccentRow = `
+                <div class="dx-custom-row">
+                    <span class="dx-group-label" style="margin-bottom:0">Custom accent</span>
+                    <div class="dx-custom-controls">
+                        <input type="color" id="dx-color-input" class="dx-color-input" value="#${customHex}" aria-label="Custom accent color">
+                        <code class="dx-hex">#${customHex}</code>
+                    </div>
+                </div>
+            `;
+
             this.panel = document.createElement('div');
             this.panel.id = 'dx-studio';
             this.panel.className = 'dx-studio';
@@ -1215,7 +1253,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 <div class="dx-studio-head">
                     <div>
                         <div class="dx-studio-title">Design studio</div>
-                        <div class="dx-studio-sub">Adjust how this portfolio renders.</div>
+                        <div class="dx-studio-sub">Play with palettes, backgrounds &amp; motion.</div>
                     </div>
                     <button class="dx-studio-close" type="button" aria-label="Close design studio">&times;</button>
                 </div>
@@ -1223,7 +1261,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 <div class="dx-studio-body">
                     <section class="dx-group">
                         <div class="dx-group-label">Palette</div>
-                        <div class="dx-preset-grid">${palette}</div>
+                        <div class="dx-preset-grid">${palette}${customAccentRow}</div>
                     </section>
 
                     <section class="dx-group">
@@ -1243,11 +1281,101 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     </section>
 
                     <section class="dx-group">
+                        <div class="dx-group-label">Effects</div>
+                        <div class="dx-toggle-row">
+                            <div class="exp-toggle-info">
+                                <h4>Sound effects</h4>
+                                <p>UI feedback chimes &amp; audio cues</p>
+                            </div>
+                            <label class="exp-switch">
+                                <input type="checkbox" class="dx-sfx-switch" ${this.sfx ? 'checked' : ''}>
+                                <span class="exp-slider"></span>
+                            </label>
+                        </div>
+                        <div class="dx-toggle-row">
+                            <div class="exp-toggle-info">
+                                <h4>Entrance animations</h4>
+                                <p>Scroll reveal &amp; micro-interactions</p>
+                            </div>
+                            <label class="exp-switch">
+                                <input type="checkbox" class="dx-entrance-switch" ${this.entrance ? 'checked' : ''}>
+                                <span class="exp-slider"></span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
+                        <div class="dx-group-label">Background</div>
+                        <div class="dx-segmented" role="group" aria-label="Background style">
+                            <button type="button" data-bg="orbs">Orbs</button>
+                            <button type="button" data-bg="grid">Grid</button>
+                            <button type="button" data-bg="stars">Stars</button>
+                            <button type="button" data-bg="none">None</button>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
+                        <div class="dx-group-label">Interaction</div>
+                        <div class="dx-segmented" role="group" aria-label="Interaction style">
+                            <button type="button" data-interaction="classic">Classic</button>
+                            <button type="button" data-interaction="magnetic">Magnetic</button>
+                            <button type="button" data-interaction="spotlight">Spotlight</button>
+                            <button type="button" data-interaction="ripple">Ripple</button>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
+                        <div class="dx-group-label">Motion flow</div>
+                        <div class="dx-segmented" role="group" aria-label="Motion flow">
+                            <button type="button" data-flow="cinematic">Cinematic</button>
+                            <button type="button" data-flow="smooth">Smooth</button>
+                            <button type="button" data-flow="snappy">Snappy</button>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
+                        <div class="dx-group-label">Playground</div>
+                        <div class="dx-toggle-row">
+                            <div class="exp-toggle-info">
+                                <h4>Parallax depth</h4>
+                                <p>Hero drifts with the cursor</p>
+                            </div>
+                            <label class="exp-switch">
+                                <input type="checkbox" class="dx-parallax-switch" ${this.parallax ? 'checked' : ''}>
+                                <span class="exp-slider"></span>
+                            </label>
+                        </div>
+                        <div class="dx-toggle-row">
+                            <div class="exp-toggle-info">
+                                <h4>Card tilt</h4>
+                                <p>Interactive 3D card response</p>
+                            </div>
+                            <label class="exp-switch">
+                                <input type="checkbox" class="dx-tilt-switch" ${this.tilt ? 'checked' : ''}>
+                                <span class="exp-slider"></span>
+                            </label>
+                        </div>
+                        <div class="exp-action-grid" style="margin-top:8px">
+                            <button class="exp-action-btn dx-shuffle" type="button">&#x1F3B2; Shuffle</button>
+                            <button class="exp-action-btn dx-pulse-btn" type="button">&#x2726; Pulse</button>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
+                        <div class="dx-group-label">Accent glow</div>
+                        <div class="dx-glow-row">
+                            <input type="range" id="dx-glow" class="dx-glow" min="0" max="100" value="${this.glow}" aria-label="Accent glow intensity">
+                            <code class="dx-glow-value">${this.glow}</code>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
                         <div class="dx-group-label">Live tokens</div>
                         <dl class="dx-tokens">
                             <div><dt>Accent</dt><dd><span class="dx-token-chip" data-token="accent"></span><code data-token-value="accent">--</code></dd></div>
                             <div><dt>Radius</dt><dd><code data-token-value="radius">--</code></dd></div>
                             <div><dt>Surface</dt><dd><code data-token-value="surface">--</code></dd></div>
+                            <div><dt>Glow</dt><dd><code data-token-value="glow">--</code></dd></div>
                         </dl>
                     </section>
                 </div>
@@ -1274,6 +1402,59 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             });
 
             this.panel.querySelector('.dx-reset').addEventListener('click', () => this.reset());
+
+            const colorInput = this.panel.querySelector('#dx-color-input');
+            const hexEl = this.panel.querySelector('.dx-hex');
+            if (colorInput) {
+                colorInput.addEventListener('input', () => {
+                    const hex = colorInput.value.replace(/^#/, '');
+                    this.customHex = hex;
+                    if (hexEl) hexEl.textContent = '#' + hex;
+                    this.applyCustomAccent(hex);
+                });
+            }
+
+            const sfxSwitch = this.panel.querySelector('.dx-sfx-switch');
+            if (sfxSwitch) sfxSwitch.addEventListener('change', () => this.setSfx(sfxSwitch.checked));
+
+            const entranceSwitch = this.panel.querySelector('.dx-entrance-switch');
+            if (entranceSwitch) entranceSwitch.addEventListener('change', () => this.setEntrance(entranceSwitch.checked));
+
+            const glowInput = this.panel.querySelector('#dx-glow');
+            const glowValEl = this.panel.querySelector('.dx-glow-value');
+            if (glowInput) {
+                glowInput.addEventListener('input', () => {
+                    this.setGlow(glowInput.value);
+                    if (glowValEl) glowValEl.textContent = glowInput.value;
+                });
+            }
+
+            this.panel.querySelectorAll('[data-bg]').forEach(btn => {
+                btn.addEventListener('click', () => this.setBackground(btn.dataset.bg));
+            });
+
+            this.panel.querySelectorAll('[data-interaction]').forEach(btn => {
+                btn.addEventListener('click', () => this.setInteraction(btn.dataset.interaction));
+            });
+
+            this.panel.querySelectorAll('[data-flow]').forEach(btn => {
+                btn.addEventListener('click', () => this.setFlow(btn.dataset.flow));
+            });
+
+            const parallaxSwitch = this.panel.querySelector('.dx-parallax-switch');
+            if (parallaxSwitch) parallaxSwitch.addEventListener('change', () => this.setParallax(parallaxSwitch.checked));
+
+            const tiltSwitch = this.panel.querySelector('.dx-tilt-switch');
+            if (tiltSwitch) tiltSwitch.addEventListener('change', () => this.setTilt(tiltSwitch.checked));
+
+            const shuffleBtn = this.panel.querySelector('.dx-shuffle');
+            if (shuffleBtn) shuffleBtn.addEventListener('click', () => this.shuffle());
+
+            const pulseBtn = this.panel.querySelector('.dx-pulse-btn');
+            if (pulseBtn) pulseBtn.addEventListener('click', () => {
+                this.pulse();
+                try { if (this.sfx && typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChord(); } catch (e) {}
+            });
         },
 
         bindGlobal() {
@@ -1308,12 +1489,13 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             const accent = cs.getPropertyValue('--accent').trim() || '--';
             const radius = cs.getPropertyValue('--radius').trim() || '--';
             const surface = cs.getPropertyValue('--bg-card').trim() || '--';
+            const glow = cs.getPropertyValue('--accent-glow').trim() || '--';
             const chip = this.panel.querySelector('[data-token="accent"]');
             const vals = this.panel.querySelectorAll('[data-token-value]');
             if (chip) chip.style.background = accent;
             vals.forEach(v => {
                 const k = v.dataset.tokenValue;
-                v.textContent = k === 'accent' ? accent : (k === 'radius' ? radius : surface);
+                v.textContent = k === 'accent' ? accent : (k === 'radius' ? radius : (k === 'surface' ? surface : glow));
             });
         },
 
@@ -1321,8 +1503,9 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.applyTheme(theme);
             this.updateThemeButtons(theme);
             this.updateTokens();
+            this.setGlow(this.glow, true);
             try { localStorage.setItem('pm_theme', theme); } catch (e) {}
-            if (!silent) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChime(4); } catch (e) {} }
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChime(4); } catch (e) {} }
         },
 
         setDensity(mode, silent) {
@@ -1334,7 +1517,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 b.setAttribute('aria-pressed', on ? 'true' : 'false');
             });
             try { localStorage.setItem('pm_density', mode); } catch (e) {}
-            if (!silent) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
         },
 
         setMotion(mode, silent) {
@@ -1346,30 +1529,247 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 b.setAttribute('aria-pressed', on ? 'true' : 'false');
             });
             try { localStorage.setItem('pm_motion', mode); } catch (e) {}
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setSfx(on, silent) {
+            this.sfx = !!on;
+            try { localStorage.setItem('pm_sfx', on ? '1' : '0'); } catch (e) {}
+            if (this.soundBtn) {
+                const soundOn = (typeof SoundEngine !== 'undefined' && SoundEngine) ? SoundEngine.enabled : on;
+                this.soundBtn.textContent = soundOn ? 'On' : 'Off';
+            }
+            if (!silent) { try { if (this.sfx && typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setEntrance(on, silent) {
+            this.entrance = !!on;
+            document.documentElement.setAttribute('data-anim', on ? 'on' : 'off');
+            try { localStorage.setItem('pm_entrance', on ? '1' : '0'); } catch (e) {}
             if (!silent) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setGlow(level, silent) {
+            this.glow = Math.max(0, Math.min(100, Number(level) || 100));
+            const root = document.documentElement;
+            const accentRaw = getComputedStyle(root).getPropertyValue('--accent').trim() || '#7c3aed';
+            let r, g, b;
+            const hexM = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(accentRaw);
+            if (hexM) {
+                r = parseInt(hexM[1], 16); g = parseInt(hexM[2], 16); b = parseInt(hexM[3], 16);
+            } else {
+                const rgbM = /rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i.exec(accentRaw);
+                if (rgbM) { r = +rgbM[1]; g = +rgbM[2]; b = +rgbM[3]; }
+            }
+            if (r !== undefined) {
+                const a = 0.35 * (this.glow / 100);
+                root.style.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, ${a})`);
+                root.style.setProperty('--shadow-accent', `0 4px 30px rgba(${r}, ${g}, ${b}, ${a})`);
+            }
+            try { localStorage.setItem('pm_glow', String(this.glow)); } catch (e) {}
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        applyCustomAccent(hex, silent) {
+            const clean = (hex || '').trim().replace(/^#/, '');
+            if (!/^([0-9a-f]{6})$/i.test(clean)) return false;
+            const r = parseInt(clean.slice(0, 2), 16), g = parseInt(clean.slice(2, 4), 16), b = parseInt(clean.slice(4, 6), 16);
+            const root = document.documentElement;
+            const accentLight = `rgba(${r}, ${g}, ${b}, 0.78)`;
+            root.style.setProperty('--accent', '#' + clean);
+            root.style.setProperty('--accent-light', accentLight);
+            const a = 0.35 * (this.glow / 100);
+            root.style.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, ${a})`);
+            root.style.setProperty('--accent-bg', `rgba(${r}, ${g}, ${b}, 0.08)`);
+            root.style.setProperty('--gradient-1', `linear-gradient(135deg, #${clean}, ${accentLight})`);
+            root.style.setProperty('--gradient-2', `linear-gradient(135deg, ${accentLight}, #${clean})`);
+            root.style.setProperty('--shadow-accent', `0 4px 30px rgba(${r}, ${g}, ${b}, ${a})`);
+            if (this.panel) this.updateTokens();
+            try { localStorage.setItem('pm_accent', clean); } catch (e) {}
+            if (!silent) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChime(4); } catch (e) {} }
+            return true;
+        },
+
+        updateSegmented(attr, value) {
+            if (!this.panel) return;
+            this.panel.querySelectorAll('[' + attr + ']').forEach(b => {
+                const on = b.getAttribute(attr) === value;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        },
+
+        setBackground(mode, silent) {
+            this.bg = mode || 'orbs';
+            document.documentElement.setAttribute('data-bg', this.bg);
+            this.updateSegmented('data-bg', this.bg);
+            try { localStorage.setItem('pm_bg', this.bg); } catch (e) {}
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChime(3); } catch (e) {} }
+        },
+
+        setInteraction(mode, silent) {
+            this.interaction = mode || 'classic';
+            document.documentElement.setAttribute('data-interaction', this.interaction);
+            this.updateSegmented('data-interaction', this.interaction);
+            try { localStorage.setItem('pm_interaction', this.interaction); } catch (e) {}
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setFlow(mode, silent) {
+            this.flow = mode || 'smooth';
+            document.documentElement.setAttribute('data-flow', this.flow);
+            this.updateSegmented('data-flow', this.flow);
+            try { localStorage.setItem('pm_flow', this.flow); } catch (e) {}
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setParallax(on, silent) {
+            this.parallax = !!on;
+            document.documentElement.setAttribute('data-parallax', this.parallax ? 'on' : 'off');
+            const sw = this.panel ? this.panel.querySelector('.dx-parallax-switch') : null;
+            if (sw) sw.checked = this.parallax;
+            try { localStorage.setItem('pm_parallax', this.parallax ? '1' : '0'); } catch (e) {}
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setTilt(on, silent) {
+            this.tilt = !!on;
+            document.documentElement.setAttribute('data-tilt', this.tilt ? 'on' : 'off');
+            const sw = this.panel ? this.panel.querySelector('.dx-tilt-switch') : null;
+            if (sw) sw.checked = this.tilt;
+            try { localStorage.setItem('pm_tilt', this.tilt ? '1' : '0'); } catch (e) {}
+            if (!silent && this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        bindInteractions() {
+            const root = document.documentElement;
+            window.addEventListener('pointermove', (e) => {
+                root.style.setProperty('--mx', e.clientX + 'px');
+                root.style.setProperty('--my', e.clientY + 'px');
+                if (this.parallax) {
+                    const hero = document.querySelector('.hero-image');
+                    if (hero) {
+                        const cx = e.clientX / window.innerWidth - 0.5;
+                        const cy = e.clientY / window.innerHeight - 0.5;
+                        hero.style.setProperty('--px', (cx * 18).toFixed(1) + 'px');
+                        hero.style.setProperty('--py', (cy * 18).toFixed(1) + 'px');
+                    }
+                }
+                if (this.tilt && e.target.closest) {
+                    const card = e.target.closest('.project-card, .feature-card, .bento-card');
+                    if (card) {
+                        const r = card.getBoundingClientRect();
+                        card.style.setProperty('--rx', (((e.clientY - r.top) / r.height - 0.5) * -8).toFixed(2) + 'deg');
+                        card.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2) + 'deg');
+                    }
+                }
+            }, { passive: true });
+
+            document.addEventListener('pointerout', (e) => {
+                if (this.tilt && e.target.closest) {
+                    const card = e.target.closest('.project-card, .feature-card, .bento-card');
+                    if (card) { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); }
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (this.interaction !== 'ripple') return;
+                if (e.target.closest && (e.target.closest('.dx-studio') || e.target.closest('.dx-dock'))) return;
+                const rip = document.createElement('span');
+                rip.className = 'dx-ripple';
+                rip.style.left = e.clientX + 'px';
+                rip.style.top = e.clientY + 'px';
+                document.body.appendChild(rip);
+                window.setTimeout(() => rip.remove(), 700);
+            });
+        },
+
+        shuffle() {
+            const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+            this.setTheme(pick(this.presets.map(p => p.id)));
+            this.setBackground(pick(['orbs', 'grid', 'stars', 'none']));
+            this.setInteraction(pick(['classic', 'magnetic', 'spotlight', 'ripple']));
+            this.setFlow(pick(['cinematic', 'smooth', 'snappy']));
+            this.setParallax(Math.random() > 0.5, true);
+            this.setTilt(Math.random() > 0.5, true);
+            this.pulse();
+            this.updateTokens();
+            try { if (this.sfx && typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChord(); } catch (e) {}
+        },
+
+        pulse() {
+            document.body.classList.remove('dx-pulse');
+            void document.body.offsetWidth;
+            document.body.classList.add('dx-pulse');
+            window.setTimeout(() => document.body.classList.remove('dx-pulse'), 1100);
         },
 
         reset() {
             this.setTheme('default');
             this.setDensity('comfortable');
             this.setMotion('full');
+            this.setSfx(true, true);
+            this.setEntrance(true, true);
+            this.setGlow(100, true);
+            this.setBackground('orbs', true);
+            this.setInteraction('classic', true);
+            this.setFlow('smooth', true);
+            this.setParallax(false, true);
+            this.setTilt(false, true);
+            const root = document.documentElement;
+            root.style.removeProperty('--accent');
+            root.style.removeProperty('--accent-light');
+            root.style.removeProperty('--accent-glow');
+            root.style.removeProperty('--accent-bg');
+            root.style.removeProperty('--gradient-1');
+            root.style.removeProperty('--gradient-2');
+            root.style.removeProperty('--shadow-accent');
             try {
                 localStorage.removeItem('pm_theme');
                 localStorage.removeItem('pm_density');
                 localStorage.removeItem('pm_motion');
+                localStorage.removeItem('pm_sfx');
+                localStorage.removeItem('pm_entrance');
+                localStorage.removeItem('pm_glow');
+                localStorage.removeItem('pm_accent');
+                localStorage.removeItem('pm_bg');
+                localStorage.removeItem('pm_interaction');
+                localStorage.removeItem('pm_flow');
+                localStorage.removeItem('pm_parallax');
+                localStorage.removeItem('pm_tilt');
             } catch (e) {}
         },
 
         restore() {
             let theme = 'default', density = 'comfortable', motion = 'full';
+            let accent = null, sfx = true, entrance = true, glow = 100;
+            let bg = 'orbs', interaction = 'classic', flow = 'smooth', parallax = false, tilt = false;
             try {
                 theme = localStorage.getItem('pm_theme') || 'default';
                 density = localStorage.getItem('pm_density') || 'comfortable';
                 motion = localStorage.getItem('pm_motion') || 'full';
+                sfx = (localStorage.getItem('pm_sfx') || '1') !== '0';
+                entrance = (localStorage.getItem('pm_entrance') || '1') !== '0';
+                glow = parseInt(localStorage.getItem('pm_glow') || '100', 10) || 100;
+                accent = localStorage.getItem('pm_accent');
+                bg = localStorage.getItem('pm_bg') || 'orbs';
+                interaction = localStorage.getItem('pm_interaction') || 'classic';
+                flow = localStorage.getItem('pm_flow') || 'smooth';
+                parallax = (localStorage.getItem('pm_parallax') || '0') === '1';
+                tilt = (localStorage.getItem('pm_tilt') || '0') === '1';
             } catch (e) {}
+            if (accent) this.applyCustomAccent(accent, true);
             this.setTheme(theme, true);
             this.setDensity(density, true);
             this.setMotion(motion, true);
+            this.setSfx(sfx, true);
+            this.setEntrance(entrance, true);
+            this.setGlow(glow, true);
+            this.setBackground(bg, true);
+            this.setInteraction(interaction, true);
+            this.setFlow(flow, true);
+            this.setParallax(parallax, true);
+            this.setTilt(tilt, true);
         },
 
         syncSoundState() {
@@ -1388,7 +1788,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.panel.classList.add('open');
             this.launcher.setAttribute('aria-expanded', 'true');
             this.updateTokens();
-            try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playClick(); } catch (e) {}
+            if (this.sfx) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playClick(); } catch (e) {} }
         },
 
         close() {
