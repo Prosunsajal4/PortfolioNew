@@ -9,524 +9,310 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-    <style>
-    /* ===== PROJECTS PAGE ULTRA ===== */
-    .projects-hero-v2 {
-        padding: 120px 0 50px;
-        text-align: center;
-        position: relative;
-    }
-    .projects-hero-v2::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(139,92,246,0.12) 0%, transparent 70%);
-        pointer-events: none;
-    }
-    .projects-hero-v2 .ph-eyebrow {
-        display: inline-flex; align-items: center; gap: 8px;
-        background: rgba(139,92,246,0.1);
-        border: 1px solid rgba(139,92,246,0.25);
-        border-radius: 100px; padding: 6px 16px;
-        font-size: 0.75rem; font-weight: 600; color: var(--accent);
-        text-transform: uppercase; letter-spacing: 0.08em;
-        margin-bottom: 20px;
-    }
-    .projects-hero-v2 h1 { font-size: clamp(2.8rem,7vw,5rem); font-weight: 900; letter-spacing: -0.03em; margin-bottom: 16px; }
-    .projects-hero-v2 p { color: var(--text-muted); font-size: 1.1rem; max-width: 540px; margin: 0 auto 32px; }
-
-    /* Search + Filter Bar */
-    .projects-controls {
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;
-        margin-bottom: 48px;
-    }
-    .proj-search {
-        position: relative;
-        flex: 1; min-width: 240px; max-width: 360px;
-    }
-    .proj-search input {
-        width: 100%; background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 12px; padding: 11px 44px 11px 42px;
-        font-family: 'Inter',sans-serif; font-size: 0.88rem;
-        color: var(--text-primary); outline: none;
-        transition: all 0.3s;
-        box-sizing: border-box;
-    }
-    .proj-search input:focus { border-color: var(--accent); background: rgba(139,92,246,0.06); box-shadow: 0 0 0 3px rgba(139,92,246,0.15); }
-    .proj-search input::placeholder { color: rgba(255,255,255,0.3); }
-    .proj-search .ps-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; color: rgba(255,255,255,0.4); pointer-events: none; }
-    .proj-search .ps-clear { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.75rem; color: rgba(255,255,255,0.4); cursor: pointer; display: none; }
-    .proj-search input:not(:placeholder-shown) + .ps-icon + .ps-clear { display: block; }
-
-    .filter-pill-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-    .fpill {
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 100px; padding: 7px 18px;
-        font-size: 0.8rem; font-weight: 600; color: var(--text-muted);
-        cursor: pointer; transition: all 0.25s;
-        display: flex; align-items: center; gap: 6px;
-    }
-    .fpill:hover, .fpill.active {
-        background: rgba(139,92,246,0.15);
-        border-color: rgba(139,92,246,0.4);
-        color: var(--accent);
-    }
-    .fpill .pill-count {
-        background: rgba(139,92,246,0.2);
-        border-radius: 100px; padding: 1px 7px;
-        font-size: 0.7rem; color: var(--accent);
-    }
-
-    /* Project Count Badge */
-    .proj-count-bar {
-        text-align: center; margin-bottom: 32px;
-        font-size: 0.8rem; color: var(--text-muted);
-    }
-    .proj-count-bar .pcb-num { color: var(--accent); font-weight: 700; font-size: 0.95rem; }
-
-    /* ===== PROJECT CARDS ULTRA ===== */
-    .projects-grid-v2 {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-        gap: 24px;
-    }
-    @media (max-width: 700px) { .projects-grid-v2 { grid-template-columns: 1fr; } }
-
-    .proj-card-v2 {
-        background: rgba(255,255,255,0.025);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 20px;
-        overflow: hidden;
-        transition: all 0.35s ease;
-        position: relative;
-        display: flex; flex-direction: column;
-    }
-    .proj-card-v2:hover {
-        border-color: rgba(139,92,246,0.4);
-        transform: translateY(-5px);
-        box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 30px rgba(139,92,246,0.1);
-    }
-    .proj-card-v2.hidden { display: none; }
-
-    .proj-img-wrap {
-        position: relative; overflow: hidden; height: 200px;
-        background: linear-gradient(135deg, rgba(139,92,246,0.15) 0%, rgba(6,182,212,0.1) 100%);
-    }
-    .proj-img-wrap img {
-        width: 100%; height: 100%; object-fit: cover;
-        transition: transform 0.5s ease;
-    }
-    .proj-card-v2:hover .proj-img-wrap img { transform: scale(1.06); }
-    .proj-img-overlay {
-        position: absolute; inset: 0;
-        background: linear-gradient(to top, rgba(10,10,15,0.85) 0%, transparent 50%);
-        opacity: 0; transition: opacity 0.3s;
-        display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px; gap: 10px;
-    }
-    .proj-card-v2:hover .proj-img-overlay { opacity: 1; }
-    .proj-img-overlay a { 
-        background: rgba(255,255,255,0.1); backdrop-filter: blur(8px);
-        border: 1px solid rgba(255,255,255,0.2);
-        border-radius: 10px; padding: 8px 16px;
-        color: #fff; font-size: 0.8rem; font-weight: 600;
-        text-decoration: none; transition: all 0.2s;
-    }
-    .proj-img-overlay a:hover { background: var(--accent); border-color: var(--accent); }
-
-    .proj-badges {
-        position: absolute; top: 12px; left: 12px; display: flex; gap: 6px;
-    }
-    .proj-badge {
-        background: rgba(10,10,15,0.75); backdrop-filter: blur(6px);
-        border: 1px solid rgba(255,255,255,0.15);
-        border-radius: 100px; padding: 3px 10px;
-        font-size: 0.65rem; font-weight: 700; color: #fff;
-        text-transform: uppercase; letter-spacing: 0.05em;
-    }
-    .proj-badge.live { background: rgba(16,185,129,0.3); border-color: rgba(16,185,129,0.4); color: #10b981; }
-    .proj-badge.featured { background: rgba(139,92,246,0.3); border-color: rgba(139,92,246,0.4); color: #c4b5fd; }
-    .proj-badge.new { background: rgba(245,158,11,0.3); border-color: rgba(245,158,11,0.4); color: #fbbf24; }
-
-    .proj-body { padding: 22px 22px 18px; display: flex; flex-direction: column; flex: 1; }
-    .proj-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .proj-title { font-size: 1.1rem; font-weight: 800; color: var(--text-primary); }
-    .proj-category-icon { font-size: 1.1rem; }
-    .proj-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 14px; flex: 1; }
-    .proj-stats-row { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .proj-stat { font-size: 0.72rem; color: var(--text-muted); background: rgba(255,255,255,0.04); border-radius: 100px; padding: 3px 10px; }
-    .proj-tech-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-    .proj-tech-tag { font-size: 0.72rem; color: var(--accent); background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.2); border-radius: 100px; padding: 3px 10px; font-weight: 600; }
-    .proj-actions { display: flex; gap: 10px; }
-    .proj-btn-primary {
-        flex: 1; background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-        color: #fff; border: none; border-radius: 10px; padding: 10px 16px;
-        font-family: 'Inter',sans-serif; font-size: 0.8rem; font-weight: 700;
-        cursor: pointer; text-decoration: none; text-align: center; transition: all 0.3s;
-    }
-    .proj-btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
-    .proj-btn-secondary {
-        background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
-        color: var(--text-secondary); border-radius: 10px; padding: 10px 16px;
-        font-family: 'Inter',sans-serif; font-size: 0.8rem; font-weight: 600;
-        cursor: pointer; text-decoration: none; text-align: center; transition: all 0.3s;
-    }
-    .proj-btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-    .no-results {
-        text-align: center; padding: 60px 20px;
-        color: var(--text-muted); display: none; grid-column: 1/-1;
-    }
-    .no-results.show { display: block; }
-    </style>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090b' stroke='%232563eb' stroke-width='4'/><path d='M45 45 Q50 40 55 45 Q50 50 45 45 Z' fill='none' stroke='%232563eb' stroke-width='6' stroke-linecap='round'/><circle cx='50' cy='55' r='4' fill='%232563eb'/></svg>">
 </head>
 <body>
-    <div class="bg-orbs">
-        <div class="orb"></div><div class="orb"></div><div class="orb"></div>
-    </div>
+    <div class="scroll-progress-bar" id="scroll-progress" style="background:linear-gradient(90deg,var(--accent),var(--accent-hover));height:3px;position:fixed;top:0;left:0;width:0%;z-index:200;transition:width 0.1s linear"></div>
 
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
-            <div class="nav-links">
+            <a href="index.html" class="logo">
+                <div class="logo-mark">PM</div>
+                <span>Prosun Mukherjee</span>
+            </a>
+            <div class="nav-links" id="nav-links">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
-                <a href="index.html#research">Research</a>
                 <a href="projects.html" class="active">Projects</a>
+                <a href="index.html#research">Research</a>
                 <a href="contact.html">Contact</a>
             </div>
-            <button class="nav-search-btn" title="Open Command Palette (Ctrl+K)">
-                <span>🔍</span><span>Search</span><span class="nav-kbd">⌘K</span>
-            </button>
             <a href="contact.html" class="nav-cta">Hire Me</a>
-            <button class="hamburger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
         </div>
     </nav>
 
-    <section class="projects-hero-v2">
+    <!-- PROJECTS HERO -->
+    <section style="padding:100px 0 48px">
         <div class="container">
-            <div class="ph-eyebrow">🛠️ Engineering Portfolio</div>
-            <h1>Projects &amp; <span class="gradient-text">Builds</span></h1>
-            <p>From production-grade web applications to AI-powered tools and satellite research systems.</p>
+            <div class="section-header text-center reveal fade-in">
+                <div class="eyebrow">Engineering Portfolio</div>
+                <h1>Projects &amp; <span class="gradient-text">Builds</span></h1>
+                <p>From production-grade web applications to AI-powered tools and satellite research systems.</p>
+            </div>
 
-            <!-- Controls -->
-            <div class="projects-controls">
-                <div class="proj-search">
-                    <span class="ps-icon">🔍</span>
-                    <input type="text" id="proj-search-input" placeholder="Search projects...">
-                    <span class="ps-clear" id="ps-clear">✕</span>
+            <div class="projects-controls reveal fade-in reveal-delay-1" style="margin-bottom:16px">
+                <div class="proj-search" style="flex:1;min-width:240px;max-width:420px;position:relative">
+                    <span class="ps-icon" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:0.85rem;color:rgba(255,255,255,0.4)">&#x1F50D;</span>
+                    <input type="text" id="proj-search-input" placeholder="Search projects..." style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:50px;padding:11px 44px 11px 44px;font-family:'Inter',sans-serif;font-size:0.88rem;color:var(--text);outline:none;transition:all 0.3s">
+                    <span class="ps-clear" id="ps-clear" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:0.75rem;color:rgba(255,255,255,0.4);cursor:pointer;display:none">&#x2715;</span>
                 </div>
-                <div class="filter-pill-row">
+                <div class="filter-pill-row" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
                     <div class="fpill active" data-filter="all">All <span class="pill-count" id="count-all">10</span></div>
-                    <div class="fpill" data-filter="web">🌐 Web Apps</div>
-                    <div class="fpill" data-filter="ai">🤖 AI/ML</div>
-                    <div class="fpill" data-filter="extension">🔌 Extensions</div>
-                    <div class="fpill" data-filter="research">🛰️ Research</div>
+                    <div class="fpill" data-filter="web">&#x1F310; Web Apps</div>
+                    <div class="fpill" data-filter="ai">&#x1F916; AI/ML</div>
+                    <div class="fpill" data-filter="extension">&#x1F527; Extensions</div>
+                    <div class="fpill" data-filter="research">&#x1F6F0;&#xFE0F; Research</div>
                 </div>
             </div>
-            <div class="proj-count-bar">Showing <span class="pcb-num" id="visible-count">10</span> projects</div>
+            <div class="proj-count-bar reveal fade-in reveal-delay-2" style="text-align:center;margin-bottom:32px;font-size:0.8rem;color:var(--text-dim)">
+                Showing <span class="pcb-num" id="visible-count" style="color:var(--accent);font-weight:700">10</span> projects
+            </div>
         </div>
     </section>
 
-    <section class="projects" style="padding-top:0;">
+    <!-- PROJECTS GRID -->
+    <section style="padding-bottom:72px">
         <div class="container">
-            <div class="projects-grid-v2" id="projects-grid">
+            <div class="projects-grid" id="projects-grid">
 
                 <!-- StudentOS -->
-                <div class="proj-card-v2" data-category="web" data-search="studentos student productivity exam goal assignment react nextjs nodejs mongodb">
-                    <div class="proj-img-wrap">
-                        <img src="images/projects/studentos.svg" alt="StudentOS" onerror="this.style.display='none'">
-                        <div class="proj-badges">
-                            <span class="proj-badge live">🟢 Live</span>
-                            <span class="proj-badge featured">⭐ Featured</span>
-                        </div>
-                        <div class="proj-img-overlay">
-                            <a href="https://studentos-liart.vercel.app/" target="_blank" rel="noopener">🚀 Live Demo</a>
-                            <a href="projects/studentos.html">📄 Case Study</a>
-                        </div>
+                <div class="project-card reveal fade-in" data-category="web" data-search="studentos student productivity exam goal assignment react nextjs nodejs mongodb">
+                    <div class="project-image">
+                        <img src="images/projects/studentos.svg" alt="StudentOS">
+                        <span class="project-badge live">Live</span>
+                        <span class="project-badge featured">Featured</span>
                     </div>
-                    <div class="proj-body">
-                        <div class="proj-title-row">
-                            <div class="proj-title">StudentOS</div>
-                            <span class="proj-category-icon">🎓</span>
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <div class="project-title">StudentOS</div>
+                            <span class="project-category-icon">&#x1F3C3;</span>
                         </div>
-                        <p class="proj-desc">All-in-one student productivity platform with exam preparation, goal tracking, assignment management, and AI-powered study assistance.</p>
-                        <div class="proj-stats-row">
-                            <span class="proj-stat">50+ Students</span>
-                            <span class="proj-stat">90% Completion Rate</span>
+                        <p class="project-desc">All-in-one student productivity platform with exam preparation, goal tracking, assignment management, and AI-powered study assistance.</p>
+                        <div class="project-stats">
+                            <span class="project-stat">50+ Students</span><span class="project-stat">90% Completion</span>
                         </div>
-                        <div class="proj-tech-row">
-                            <span class="proj-tech-tag">React</span><span class="proj-tech-tag">Next.js</span>
-                            <span class="proj-tech-tag">Node.js</span><span class="proj-tech-tag">MongoDB</span>
+                        <div class="project-tech">
+                            <span>React</span><span>Next.js</span><span>Node.js</span><span>MongoDB</span>
                         </div>
-                        <div class="proj-actions">
-                            <a href="https://studentos-liart.vercel.app/" target="_blank" rel="noopener" class="proj-btn-primary">🚀 Live Demo</a>
-                            <a href="projects/studentos.html" class="proj-btn-secondary">Case Study</a>
+                        <div class="project-actions">
+                            <a href="https://studentos-liart.vercel.app/" target="_blank" rel="noopener" class="btn-primary">Live Demo</a>
+                            <a href="projects/studentos.html" class="btn-sm-outline">Case Study</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- SkillMatch AI -->
-                <div class="proj-card-v2" data-category="ai" data-search="skillmatch ai skill resume job match react nodejs">
-                    <div class="proj-img-wrap">
-                        <img src="images/projects/skillmatch.svg" alt="SkillMatch AI" onerror="this.style.display='none'">
-                        <div class="proj-badges">
-                            <span class="proj-badge live">🟢 Live</span>
-                            <span class="proj-badge featured">⭐ Featured</span>
-                        </div>
-                        <div class="proj-img-overlay">
-                            <a href="https://skillmatchai-phi.vercel.app/" target="_blank" rel="noopener">🚀 Live Demo</a>
-                            <a href="projects/skillmatch.html">📄 Case Study</a>
-                        </div>
+                <div class="project-card reveal fade-in reveal-delay-1" data-category="ai" data-search="skillmatch ai skill resume job match react nodejs">
+                    <div class="project-image">
+                        <img src="images/projects/skillmatch.svg" alt="SkillMatch AI">
+                        <span class="project-badge live">Live</span>
+                        <span class="project-badge featured">Featured</span>
                     </div>
-                    <div class="proj-body">
-                        <div class="proj-title-row">
-                            <div class="proj-title">SkillMatch AI</div>
-                            <span class="proj-category-icon">🤖</span>
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <div class="project-title">SkillMatch AI</div>
+                            <span class="project-category-icon">&#x1F680;</span>
                         </div>
-                        <p class="proj-desc">AI-powered skill-to-job matching engine that analyzes candidate profiles against job requirements using NLP and semantic similarity.</p>
-                        <div class="proj-stats-row">
-                            <span class="proj-stat">30+ Active Users</span>
-                            <span class="proj-stat">92% Match Accuracy</span>
+                        <p class="project-desc">AI-powered skill-to-job matching engine that analyzes candidate profiles against job requirements using NLP and semantic similarity.</p>
+                        <div class="project-stats">
+                            <span class="project-stat">30+ Users</span><span class="project-stat">92% Match Accuracy</span>
                         </div>
-                        <div class="proj-tech-row">
-                            <span class="proj-tech-tag">React</span><span class="proj-tech-tag">Node.js</span>
-                            <span class="proj-tech-tag">NLP</span><span class="proj-tech-tag">MongoDB</span>
+                        <div class="project-tech">
+                            <span>React</span><span>Node.js</span><span>NLP</span><span>MongoDB</span>
                         </div>
-                        <div class="proj-actions">
-                            <a href="https://skillmatchai-phi.vercel.app/" target="_blank" rel="noopener" class="proj-btn-primary">🚀 Live Demo</a>
-                            <a href="projects/skillmatch.html" class="proj-btn-secondary">Case Study</a>
+                        <div class="project-actions">
+                            <a href="https://skillmatchai-phi.vercel.app/" target="_blank" rel="noopener" class="btn-primary">Live Demo</a>
+                            <a href="projects/skillmatch.html" class="btn-sm-outline">Case Study</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- FitFat -->
-                <div class="proj-card-v2" data-category="ai" data-search="fitfat fitness nutrition tracker workout coaching ai react node mongodb">
-                    <div class="proj-img-wrap">
-                        <img src="images/projects/fitfat.svg" alt="FitFat" onerror="this.style.display='none'">
-                        <div class="proj-badges">
-                            <span class="proj-badge featured">⭐ Featured</span>
-                        </div>
-                        <div class="proj-img-overlay">
-                            <a href="projects/fitfat.html">📄 Case Study</a>
-                        </div>
+                <div class="project-card reveal fade-in reveal-delay-2" data-category="ai" data-search="fitfat fitness nutrition tracker workout coaching ai react node mongodb">
+                    <div class="project-image">
+                        <img src="images/projects/fitfat.svg" alt="FitFat">
+                        <span class="project-badge featured">Featured</span>
                     </div>
-                    <div class="proj-body">
-                        <div class="proj-title-row">
-                            <div class="proj-title">FitFat</div>
-                            <span class="proj-category-icon">💪</span>
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <div class="project-title">FitFat</div>
+                            <span class="project-category-icon">&#x1F3CB;&#xFE0F;</span>
                         </div>
-                        <p class="proj-desc">AI-powered fitness and nutrition tracker with personalized workout coaching, dietary logging, and progress analytics dashboard.</p>
-                        <div class="proj-stats-row">
-                            <span class="proj-stat">85+ Active Users</span>
-                            <span class="proj-stat">2.5K+ Workouts Logged</span>
+                        <p class="project-desc">AI-powered fitness and nutrition tracker with personalized workout coaching, dietary logging, and progress analytics dashboard.</p>
+                        <div class="project-stats">
+                            <span class="project-stat">85+ Users</span><span class="project-stat">2.5K+ Workouts</span>
                         </div>
-                        <div class="proj-tech-row">
-                            <span class="proj-tech-tag">React</span><span class="proj-tech-tag">Node.js</span>
-                            <span class="proj-tech-tag">Express</span><span class="proj-tech-tag">MongoDB</span><span class="proj-tech-tag">AI Coaching</span>
+                        <div class="project-tech">
+                            <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>AI Coaching</span>
                         </div>
-                        <div class="proj-actions">
-                            <a href="projects/fitfat.html" class="proj-btn-primary">View Case Study →</a>
+                        <div class="project-actions">
+                            <a href="projects/fitfat.html" class="btn-primary">View Case Study</a>
+                            <a href="projects/fitfat.html" class="btn-sm-outline">Features</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- OnTrack -->
-                <div class="proj-card-v2" data-category="web" data-search="ontrack task habit tracker productivity react node mongodb">
-                    <div class="proj-img-wrap">
-                        <img src="images/projects/ontrack.svg" alt="OnTrack" onerror="this.style.display='none'">
-                        <div class="proj-badges">
-                            <span class="proj-badge new">🆕 New</span>
-                        </div>
-                        <div class="proj-img-overlay">
-                            <a href="projects/ontrack.html">📄 Case Study</a>
-                        </div>
+                <div class="project-card reveal fade-in reveal-delay-3" data-category="web" data-search="ontrack task habit tracker productivity react node mongodb">
+                    <div class="project-image">
+                        <img src="images/projects/ontrack.svg" alt="OnTrack">
+                        <span class="project-badge new">New</span>
                     </div>
-                    <div class="proj-body">
-                        <div class="proj-title-row">
-                            <div class="proj-title">OnTrack</div>
-                            <span class="proj-category-icon">📋</span>
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <div class="project-title">OnTrack</div>
+                            <span class="project-category-icon">&#x1F4CC;</span>
                         </div>
-                        <p class="proj-desc">Smart task and habit tracker with streak gamification, productivity insights, and calendar integration for peak performance.</p>
-                        <div class="proj-tech-row">
-                            <span class="proj-tech-tag">React</span><span class="proj-tech-tag">Node.js</span>
-                            <span class="proj-tech-tag">MongoDB</span><span class="proj-tech-tag">Chart.js</span>
+                        <p class="project-desc">Smart task and habit tracker with streak gamification, productivity insights, and calendar integration for peak performance.</p>
+                        <div class="project-tech">
+                            <span>React</span><span>Node.js</span><span>MongoDB</span><span>Chart.js</span>
                         </div>
-                        <div class="proj-actions">
-                            <a href="projects/ontrack.html" class="proj-btn-primary">View Case Study →</a>
+                        <div class="project-actions">
+                            <a href="projects/ontrack.html" class="btn-primary">View Case Study</a>
+                            <a href="projects/ontrack.html" class="btn-sm-outline">Details</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- CubeSat Research -->
-                <div class="proj-card-v2" data-category="research" data-search="cubesat satellite leo power budget matlab analysis ece research">
-                    <div class="proj-img-wrap" style="background: linear-gradient(135deg,rgba(16,185,129,0.15),rgba(6,182,212,0.1));">
-                        <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;">🛰️</div>
-                        <div class="proj-badges">
-                            <span class="proj-badge new" style="background:rgba(16,185,129,0.3);border-color:rgba(16,185,129,0.4);color:#10b981;">🔬 Research</span>
-                        </div>
-                        <div class="proj-img-overlay">
-                            <a href="about.html#cubesat">🛰️ View Simulation</a>
-                        </div>
+                <div class="project-card reveal fade-in reveal-delay-3" data-category="research" data-search="cubesat satellite leo power budget matlab analysis ece research">
+                    <div class="project-image" style="background:linear-gradient(135deg,rgba(21,128,61,0.12),rgba(6,182,212,0.06));">
+                        <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3.5rem;color:#38bdf8">&#x1F6F0;&#xFE0F;</div>
+                        <span class="project-badge research">Research</span>
                     </div>
-                    <div class="proj-body">
-                        <div class="proj-title-row">
-                            <div class="proj-title">1U CubeSat EPS Thesis</div>
-                            <span class="proj-category-icon">🛰️</span>
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <div class="project-title">1U CubeSat EPS Thesis</div>
+                            <span class="project-category-icon">&#x1F6F0;&#xFE0F;</span>
                         </div>
-                        <p class="proj-desc">Power Budget Analysis for a 1U CubeSat in Low Earth Orbit — thesis research supervised by Prof. Sehrish Khan, Khulna University. Field validated at BSCL &amp; BAF.</p>
-                        <div class="proj-stats-row">
-                            <span class="proj-stat">540km LEO</span>
-                            <span class="proj-stat">ECE Thesis 2026</span>
+                        <p class="project-desc">Power Budget Analysis for a 1U CubeSat in Low Earth Orbit — thesis research supervised by Prof. Sehrish Khan, Khulna University. Field validated at BSCL &amp; BAF.</p>
+                        <div class="project-stats">
+                            <span class="project-stat">540km LEO</span><span class="project-stat">ECE Thesis 2026</span>
                         </div>
-                        <div class="proj-tech-row">
-                            <span class="proj-tech-tag">MATLAB</span><span class="proj-tech-tag">Embedded C</span>
-                            <span class="proj-tech-tag">Power Systems</span><span class="proj-tech-tag">Space Eng.</span>
+                        <div class="project-tech">
+                            <span>MATLAB</span><span>Embedded C</span><span>Power Systems</span><span>Space Eng.</span>
                         </div>
-                        <div class="proj-actions">
-                            <a href="about.html" class="proj-btn-primary">🛰️ View Simulation</a>
+                        <div class="project-actions">
+                            <a href="about.html" class="btn-primary">View Simulation</a>
+                            <a href="about.html" class="btn-sm-outline">Read Thesis</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Object Detection -->
-                <div class="proj-card-v2" data-category="ai" data-search="object detection deep learning tensorflow opencv yolo python">
-                    <div class="proj-img-wrap">
-                        <img src="images/projects/objectdetect.svg" alt="Object Detection" onerror="this.style.display='none'">
-                        <div class="proj-img-overlay">
-                            <a href="#">📄 Details</a>
-                        </div>
+                <div class="project-card reveal fade-in reveal-delay-3" data-category="ai" data-search="object detection deep learning tensorflow opencv yolo python">
+                    <div class="project-image">
+                        <img src="images/projects/objectdetect.svg" alt="Object Detection">
                     </div>
-                    <div class="proj-body">
-                        <div class="proj-title-row">
-                            <div class="proj-title">Object Detection System</div>
-                            <span class="proj-category-icon">👁️</span>
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <div class="project-title">Object Detection System</div>
+                            <span class="project-category-icon">&#x1F441;</span>
                         </div>
-                        <p class="proj-desc">Real-time object detection using deep learning models for accurate identification, classification, and tracking across video streams.</p>
-                        <div class="proj-tech-row">
-                            <span class="proj-tech-tag">Python</span><span class="proj-tech-tag">TensorFlow</span>
-                            <span class="proj-tech-tag">OpenCV</span><span class="proj-tech-tag">YOLO</span>
+                        <p class="project-desc">Real-time object detection using deep learning models for accurate identification, classification, and tracking across video streams.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>TensorFlow</span><span>OpenCV</span><span>YOLO</span>
                         </div>
-                        <div class="proj-actions">
-                            <a href="#" class="proj-btn-primary">View Details →</a>
+                        <div class="project-actions">
+                            <a href="#" class="btn-primary">View Details</a>
+                            <a href="#" class="btn-sm-outline">Readme</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Road Crack Detection -->
-                <div class="proj-card-v2" data-category="ai" data-search="road crack detection deep learning opencv infrastructure python">
-                    <div class="proj-img-wrap">
-                        <img src="images/projects/crackdetect.svg" alt="Road Crack Detection" onerror="this.style.display='none'">
-                        <div class="proj-img-overlay">
-                            <a href="#">📄 Details</a>
-                        </div>
+                <div class="project-card reveal fade-in reveal-delay-3" data-category="ai" data-search="road crack detection deep learning opencv infrastructure python">
+                    <div class="project-image">
+                        <img src="images/projects/crackdetect.svg" alt="Road Crack Detection">
                     </div>
-                    <div class="proj-body">
-                        <div class="proj-title-row">
-                            <div class="proj-title">Road Crack Detection</div>
-                            <span class="proj-category-icon">🛣️</span>
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <div class="project-title">Road Crack Detection</div>
+                            <span class="project-category-icon">&#x1F6E3;&#xFE0F;</span>
                         </div>
-                        <p class="proj-desc">AI system for automated road crack detection and classification to assist infrastructure maintenance and smart city planning.</p>
-                        <div class="proj-tech-row">
-                            <span class="proj-tech-tag">Python</span><span class="proj-tech-tag">Deep Learning</span>
-                            <span class="proj-tech-tag">OpenCV</span><span class="proj-tech-tag">CNN</span>
+                        <p class="project-desc">AI system for automated road crack detection and classification to assist infrastructure maintenance and smart city planning.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>Deep Learning</span><span>OpenCV</span><span>CNN</span>
                         </div>
-                        <div class="proj-actions">
-                            <a href="#" class="proj-btn-primary">View Details →</a>
+                        <div class="project-actions">
+                            <a href="#" class="btn-primary">View Details</a>
+                            <a href="#" class="btn-sm-outline">Readme</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Bidyapith -->
-                <div class="proj-card-v2" data-category="web" data-search="bidyapith education tutor student platform react node mongodb">
-                    <div class="proj-img-wrap">
-                        <img src="images/projects/bidyapith.svg" alt="Bidyapith" onerror="this.style.display='none'">
-                        <div class="proj-img-overlay">
-                            <a href="#">📄 Details</a>
-                        </div>
+                <div class="project-card reveal fade-in reveal-delay-3" data-category="web" data-search="bidyapith education tutor student platform react node mongodb">
+                    <div class="project-image">
+                        <img src="images/projects/bidyapith.svg" alt="Bidyapith">
                     </div>
-                    <div class="proj-body">
-                        <div class="proj-title-row">
-                            <div class="proj-title">Bidyapith</div>
-                            <span class="proj-category-icon">📚</span>
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <div class="project-title">Bidyapith</div>
+                            <span class="project-category-icon">&#x1F4DA;</span>
                         </div>
-                        <p class="proj-desc">Educational platform connecting students with tutors, providing access to quality learning resources and personalized coaching sessions.</p>
-                        <div class="proj-tech-row">
-                            <span class="proj-tech-tag">React</span><span class="proj-tech-tag">Node.js</span>
-                            <span class="proj-tech-tag">MongoDB</span><span class="proj-tech-tag">WebRTC</span>
+                        <p class="project-desc">Educational platform connecting students with tutors, providing access to quality learning resources and personalized coaching sessions.</p>
+                        <div class="project-tech">
+                            <span>React</span><span>Node.js</span><span>MongoDB</span><span>WebRTC</span>
                         </div>
-                        <div class="proj-actions">
-                            <a href="#" class="proj-btn-primary">View Details →</a>
+                        <div class="project-actions">
+                            <a href="#" class="btn-primary">View Details</a>
+                            <a href="#" class="btn-sm-outline">Readme</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- MCQ Generator -->
-                <div class="proj-card-v2" data-category="ai" data-search="mcq question generator ai nlp openai python exam">
-                    <div class="proj-img-wrap">
-                        <img src="images/projects/mcqgen.svg" alt="MCQ Generator" onerror="this.style.display='none'">
-                        <div class="proj-img-overlay">
-                            <a href="#">📄 Details</a>
-                        </div>
+                <div class="project-card reveal fade-in reveal-delay-3" data-category="ai" data-search="mcq question generator ai nlp openai python exam">
+                    <div class="project-image">
+                        <img src="images/projects/mcqgen.svg" alt="MCQ Generator">
                     </div>
-                    <div class="proj-body">
-                        <div class="proj-title-row">
-                            <div class="proj-title">MCQ Generator</div>
-                            <span class="proj-category-icon">🧠</span>
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <div class="project-title">MCQ Generator</div>
+                            <span class="project-category-icon">&#x1F9EA;</span>
                         </div>
-                        <p class="proj-desc">AI-powered tool that generates multiple-choice questions from any text content — perfect for teachers and exam preparation platforms.</p>
-                        <div class="proj-tech-row">
-                            <span class="proj-tech-tag">Python</span><span class="proj-tech-tag">NLP</span>
-                            <span class="proj-tech-tag">OpenAI API</span><span class="proj-tech-tag">FastAPI</span>
+                        <p class="project-desc">AI-powered tool that generates multiple-choice questions from any text content — perfect for teachers and exam preparation platforms.</p>
+                        <div class="project-tech">
+                            <span>Python</span><span>NLP</span><span>OpenAI API</span><span>FastAPI</span>
                         </div>
-                        <div class="proj-actions">
-                            <a href="#" class="proj-btn-primary">View Details →</a>
+                        <div class="project-actions">
+                            <a href="#" class="btn-primary">View Details</a>
+                            <a href="#" class="btn-sm-outline">Readme</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Dev Tools Extension -->
-                <div class="proj-card-v2" data-category="extension" data-search="chrome extension developer tools productivity browser javascript">
-                    <div class="proj-img-wrap" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(239,68,68,0.1));">
-                        <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;">🔌</div>
-                        <div class="proj-img-overlay">
-                            <a href="#">📄 Details</a>
-                        </div>
+                <div class="project-card reveal fade-in reveal-delay-3" data-category="extension" data-search="chrome extension developer tools productivity browser javascript">
+                    <div class="project-image" style="background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(239,68,68,0.06));">
+                        <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3.5rem;color:#fbbf24">&#x1F527;</div>
                     </div>
-                    <div class="proj-body">
-                        <div class="proj-title-row">
-                            <div class="proj-title">Dev Tools Extension</div>
-                            <span class="proj-category-icon">🔧</span>
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <div class="project-title">Dev Tools Extension</div>
+                            <span class="project-category-icon">&#x1F527;</span>
                         </div>
-                        <p class="proj-desc">Chrome browser extension for developer productivity — quick JSON formatter, API tester, CSS inspector, and local storage manager in one panel.</p>
-                        <div class="proj-tech-row">
-                            <span class="proj-tech-tag">JavaScript</span><span class="proj-tech-tag">Chrome APIs</span>
-                            <span class="proj-tech-tag">HTML/CSS</span>
+                        <p class="project-desc">Chrome browser extension for developer productivity — quick JSON formatter, API tester, CSS inspector, and local storage manager in one panel.</p>
+                        <div class="project-tech">
+                            <span>JavaScript</span><span>Chrome APIs</span><span>HTML/CSS</span>
                         </div>
-                        <div class="proj-actions">
-                            <a href="#" class="proj-btn-primary">View Details →</a>
+                        <div class="project-actions">
+                            <a href="#" class="btn-primary">View Details</a>
+                            <a href="#" class="btn-sm-outline">Readme</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="no-results" id="no-results">
-                    <div style="font-size:2.5rem;margin-bottom:12px;">🔍</div>
-                    <div style="font-size:1rem;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">No projects found</div>
-                    <div style="font-size:0.85rem;">Try a different search or filter.</div>
+                <div class="no-results" id="no-results" style="text-align:center;padding:60px 20px;color:var(--text-dim);display:none;grid-column:1/-1">
+                    <div style="font-size:2.5rem;margin-bottom:12px">&#x1F50D;</div>
+                    <div style="font-size:1rem;font-weight:600;color:var(--text-soft);margin-bottom:6px">No projects found</div>
+                    <div style="font-size:0.85rem">Try a different search or filter.</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="cta">
+    <!-- CTA -->
+    <section class="mega-cta reveal fade-in">
         <div class="container">
             <h2>Have a Project in Mind?</h2>
             <p>Let's turn your idea into a production-grade engineering solution.</p>
-            <a href="contact.html" class="btn btn-primary">Start the Conversation →</a>
+            <div class="mega-cta-buttons">
+                <a href="contact.html" class="btn btn-primary">Start the Conversation &#x2192;</a>
+                <a href="index.html" class="btn btn-secondary">Back to Home</a>
+            </div>
         </div>
     </section>
 
@@ -534,14 +320,16 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
+                    <a href="index.html" class="logo">
+                        <div class="logo-mark">PM</div>
+                        <span>Prosun Mukherjee</span>
+                    </a>
                     <p>Full-Stack Engineer &amp; ECE Researcher at Khulna University.</p>
                 </div>
                 <div class="footer-links">
                     <h4>Quick Links</h4>
                     <a href="about.html">About</a>
-                    <a href="projects.html">Projects</a>
-                    <a href="index.html#research">Research</a>
+                    <a href="index.html">Home</a>
                     <a href="contact.html">Contact</a>
                 </div>
                 <div class="footer-social">
@@ -549,21 +337,54 @@
                     <div class="social-links">
                         <a href="https://github.com/Prosunsajal4" target="_blank" rel="noopener noreferrer">GitHub</a>
                         <a href="https://linkedin.com/in/prosun-mukherjee-sajal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://facebook.com/SajalProsun" target="_blank" rel="noopener noreferrer">Facebook</a>
-                        <a href="https://instagram.com/prosun_mukherjee_sajal" target="_blank" rel="noopener noreferrer">Instagram</a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Prosun Mukherjee. All rights reserved. · Electronics &amp; Communication Engineering, Khulna University.</p>
+                <p>&copy; <span id="year">2026</span> Prosun Mukherjee. All rights reserved. &bull; Electronics &amp; Communication Engineering, Khulna University.</p>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
     <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 10);
+        const sp = document.getElementById('scroll-progress');
+        if(sp) {
+            const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+            sp.style.width = Math.min(100, Math.max(0, pct)) + '%';
+        }
+    });
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+        const open = hamburger.classList.toggle('active');
+        navLinks.classList.toggle('open');
+        navLinks.style.display = open ? 'flex' : 'none';
+        navLinks.style.flexDirection = 'column';
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('open');
+            navLinks.style.display = 'none';
+        });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
     // Projects filter + search
-    const cards = Array.from(document.querySelectorAll('.proj-card-v2[data-category]'));
+    const cards = Array.from(document.querySelectorAll('.project-card[data-category]'));
     const searchInput = document.getElementById('proj-search-input');
     const psClear = document.getElementById('ps-clear');
     const noResults = document.getElementById('no-results');
@@ -575,7 +396,7 @@
         let shown = 0;
         cards.forEach(card => {
             const cat = card.dataset.category;
-            const searchText = (card.dataset.search || '') + ' ' + (card.querySelector('.proj-title')?.textContent||'') + ' ' + (card.querySelector('.proj-desc')?.textContent||'');
+            const searchText = (card.dataset.search || '') + ' ' + (card.querySelector('.project-title')?.textContent||'') + ' ' + (card.querySelector('.project-desc')?.textContent||'');
             const matchesFilter = currentFilter === 'all' || cat === currentFilter;
             const matchesSearch = !q || searchText.toLowerCase().includes(q);
             if (matchesFilter && matchesSearch) {
@@ -586,10 +407,9 @@
             }
         });
         visibleCount.textContent = shown;
-        noResults.classList.toggle('show', shown === 0);
+        noResults.style.display = shown === 0 ? 'block' : 'none';
         psClear.style.display = q ? 'block' : 'none';
     }
-
     document.querySelectorAll('.fpill').forEach(pill => {
         pill.addEventListener('click', () => {
             document.querySelectorAll('.fpill').forEach(p => p.classList.remove('active'));
@@ -600,8 +420,6 @@
     });
     searchInput.addEventListener('input', filterProjects);
     psClear.addEventListener('click', () => { searchInput.value = ''; filterProjects(); });
-
-    // Update total count badge
     document.getElementById('count-all').textContent = cards.length;
     visibleCount.textContent = cards.length;
     </script>
