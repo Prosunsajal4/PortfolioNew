@@ -2716,8 +2716,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             switch(cmd) {
                 case 'help':
                     this.print(`<b>Available Commands:</b>`);
-                    this.print(`- <b>tour</b> / <b>autopilot</b>: Launch autonomous showcase
-- <b>research</b> / <b>thesis</b>: View 1U CubeSat LEO Satellite Thesis overview`);
+                    this.print(`- <b>research</b> / <b>thesis</b>: View 1U CubeSat LEO Satellite Thesis overview`);
                     this.print(`- <b>matrix</b>: Enable Matrix green digital rain theme`);
                     this.print(`- <b>synthwave</b>: Enable Synthwave cyberpunk theme`);
                     this.print(`- <b>hologram</b>: Enable Hologram cyan theme`);
@@ -2749,13 +2748,6 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     this.print(`Key Highlights: Solar harvesting, EPS optimization & battery lifecycle degradation.`);
                     const rEl = document.getElementById('research');
                     if (rEl) rEl.scrollIntoView({ behavior: 'smooth' });
-                    break;
-
-                case 'tour':
-                case 'autopilot':
-                    this.print(`[SYSTEM]: Launching autonomous showcase...`, '#38bdf8');
-                    this.close();
-                    AutopilotEngine.start();
                     break;
 
                 case 'matrix':
@@ -2953,7 +2945,6 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             }
         } catch (e) {}
         CyberTerminalEngine.init();
-        AutopilotEngine.init();
         CubeSatSimulator.init();
         CommandPaletteEngine.init();
         LiveClockEngine.init();
@@ -3290,7 +3281,6 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     else window.location.href = root + 'index.html#research';
                 }},
                 { id: 'contact', label: 'Get in Touch / Contact Gateway', group: 'Navigation', icon: '📬', action: () => window.location.href = root + 'contact.html' },
-                { id: 'tour', label: 'Launch Autonomous Living Showcase', group: 'Actions', icon: '🤖', action: () => AutopilotEngine.start() },
                 { id: 'zerog', label: 'Toggle Zero-Gravity Physics (Toss Cards)', group: 'Actions', icon: '🚀', action: () => ZeroGravityEngine.toggle() },
                 { id: 'matrix', label: 'Switch Theme: Matrix Digital Rain', group: 'Themes', icon: '⚡', action: () => ExperimentLabUI.setTheme('matrix') },
                 { id: 'synthwave', label: 'Switch Theme: 80s Cyber Synthwave', group: 'Themes', icon: '🔥', action: () => ExperimentLabUI.setTheme('synthwave') },
