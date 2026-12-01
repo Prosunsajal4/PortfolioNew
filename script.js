@@ -2541,11 +2541,19 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         shuffle() {
             const pick = arr => arr[Math.floor(Math.random() * arr.length)];
             document.body.classList.add('dx-shuffling');
+            this.clearCustomAccent(true);
             window.setTimeout(() => {
                 document.body.classList.remove('dx-shuffling');
             }, 700);
-            if (this.shuffleOverlay) this.shuffleOverlay.classList.add('active');
-            window.setTimeout(() => { if (this.shuffleOverlay) this.shuffleOverlay.classList.remove('active'); }, 260);
+            if (this.shuffleOverlay) {
+                this.shuffleOverlay.style.transition = 'none';
+                this.shuffleOverlay.style.opacity = '1';
+                window.setTimeout(() => {
+                    this.shuffleOverlay.style.transition = '';
+                    this.shuffleOverlay.style.opacity = '';
+                    this.shuffleOverlay.classList.remove('active');
+                }, 420);
+            }
             this.setTheme(pick(this.presets.map(p => p.id)), true);
             this.setBackground(pick(['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'mesh', 'particles', 'noise', 'matrix', 'numbers', 'glitter', 'tunnel', 'galaxy', 'rain', 'snow', 'bokeh', 'fireworks', 'dna', 'hex', 'circuit', 'none']), true);
             this.setInteraction(pick(['classic', 'magnetic', 'spotlight', 'ripple']), true);
@@ -2577,7 +2585,6 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 cursor: ['default', 'glow', 'trail']
             };
             Object.keys(axisOptions).forEach(k => this.setStyle(k, pick(axisOptions[k]), true));
-            this.clearCustomAccent(true);
             this.mode = 'original';
             document.documentElement.setAttribute('data-mode', 'original');
             this.updateModeChips('original');
