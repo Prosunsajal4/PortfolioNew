@@ -3305,6 +3305,38 @@ body::before {
     outline-offset: 2px;
 }
 
+.dx-terminal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(14, 14, 18, 0.82);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e5e7eb;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.dx-terminal-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.16);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.dx-terminal-btn:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 2px;
+}
+
 .dx-launcher {
     display: inline-flex;
     align-items: center;
@@ -4830,4 +4862,26 @@ html[data-mode="monochrome"] .btn-primary {
     background: #e5e7eb;
     color: #0a0a0a;
     border-color: #e5e7eb;
+}
+
+/* Hide CSS backgrounds for canvas-driven scenes */
+[data-bg="matrix"] .bg-orbs, [data-bg="matrix"] .dx-bg-fx,
+[data-bg="numbers"] .bg-orbs, [data-bg="numbers"] .dx-bg-fx,
+[data-bg="glitter"] .bg-orbs, [data-bg="glitter"] .dx-bg-fx,
+[data-bg="tunnel"] .bg-orbs, [data-bg="tunnel"] .dx-bg-fx,
+[data-bg="galaxy"] .bg-orbs, [data-bg="galaxy"] .dx-bg-fx,
+[data-bg="rain"] .bg-orbs, [data-bg="rain"] .dx-bg-fx,
+[data-bg="snow"] .bg-orbs, [data-bg="snow"] .dx-bg-fx,
+[data-bg="bokeh"] .bg-orbs, [data-bg="bokeh"] .dx-bg-fx,
+[data-bg="fireworks"] .bg-orbs, [data-bg="fireworks"] .dx-bg-fx,
+[data-bg="dna"] .bg-orbs, [data-bg="dna"] .dx-bg-fx,
+[data-bg="hex"] .bg-orbs, [data-bg="hex"] .dx-bg-fx,
+[data-bg="circuit"] .bg-orbs, [data-bg="circuit"] .dx-bg-fx {
+    display: none;
+}
+
+/* Blink fix: disable transitions during shuffle */
+body.dx-shuffling, body.dx-shuffling * {
+    transition: none !important;
+    animation-play-state: paused !important;
 }
