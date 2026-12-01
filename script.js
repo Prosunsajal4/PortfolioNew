@@ -241,6 +241,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         particles: [],
         mouse: { x: -9999, y: -9999 },
         matrixColumns: [],
+        shuffling: false,
         animFrame: null,
 
         init() {
@@ -701,7 +702,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         },
 
         loop() {
-            if (!document.hidden) {
+            if (!document.hidden && !document.body.classList.contains('dx-shuffling')) {
                 this.renderAmbient();
                 this.renderMatrix();
             }
@@ -1569,6 +1570,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.cursor.className = 'dx-cursor';
             this.cursor.setAttribute('aria-hidden', 'true');
             document.body.appendChild(this.cursor);
+
+            this.shuffleOverlay = document.createElement('div');
+            this.shuffleOverlay.className = 'dx-shuffle-overlay';
+            this.shuffleOverlay.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(this.shuffleOverlay);
         },
 
         buildDock() {
@@ -1657,16 +1663,20 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-font="serif">Serif</button>
                             <button type="button" data-font="mono">Mono</button>
                             <button type="button" data-font="rounded">Rounded</button>
+                            <button type="button" data-font="display">Display</button>
+                            <button type="button" data-font="handwritten">Script</button>
                         </div>
                         <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Text size">
                             <button type="button" data-scale="small">Small</button>
                             <button type="button" data-scale="normal">Normal</button>
                             <button type="button" data-scale="large">Large</button>
+                            <button type="button" data-scale="xlarge">X-Large</button>
                         </div>
                         <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Heading style">
                             <button type="button" data-heading="normal">Headings</button>
                             <button type="button" data-heading="uppercase">Caps</button>
                             <button type="button" data-heading="tight">Tight</button>
+                            <button type="button" data-heading="smallcaps">Small caps</button>
                         </div>
                     </section>
 
@@ -1676,11 +1686,13 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-align="left">Left</button>
                             <button type="button" data-align="center">Center</button>
                             <button type="button" data-align="justify">Justify</button>
+                            <button type="button" data-align="right">Right</button>
                         </div>
                         <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Content width">
                             <button type="button" data-width="narrow">Narrow</button>
                             <button type="button" data-width="normal">Normal</button>
                             <button type="button" data-width="wide">Wide</button>
+                            <button type="button" data-width="full">Full</button>
                         </div>
                         <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Content layout">
                             <button type="button" data-layout="grid">Grid</button>
@@ -1690,6 +1702,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-radius="sharp">Sharp</button>
                             <button type="button" data-radius="soft">Soft</button>
                             <button type="button" data-radius="round">Round</button>
+                            <button type="button" data-radius="pill">Pill</button>
                         </div>
                     </section>
 
@@ -1700,18 +1713,22 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-card="elevated">Elevated</button>
                             <button type="button" data-card="outline">Outline</button>
                             <button type="button" data-card="glass">Glass</button>
+                            <button type="button" data-card="neumorphic">Neumorphic</button>
                         </div>
                         <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Button style">
                             <button type="button" data-button="default">Buttons</button>
                             <button type="button" data-button="square">Square</button>
                             <button type="button" data-button="outline">Outline</button>
                             <button type="button" data-button="gradient">Gradient</button>
+                            <button type="button" data-button="pill">Pill</button>
+                            <button type="button" data-button="ghost">Ghost</button>
                         </div>
                         <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Navigation style">
                             <button type="button" data-nav="default">Nav default</button>
                             <button type="button" data-nav="floating">Floating</button>
                             <button type="button" data-nav="solid">Solid</button>
                             <button type="button" data-nav="minimal">Minimal</button>
+                            <button type="button" data-nav="hidden">Hidden</button>
                         </div>
                     </section>
 
@@ -1729,6 +1746,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-density="compact">Compact</button>
                             <button type="button" data-density="comfortable" aria-pressed="true">Comfortable</button>
                             <button type="button" data-density="spacious">Spacious</button>
+                            <button type="button" data-density="ultra">Ultra</button>
                         </div>
                     </section>
 
@@ -1737,6 +1755,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                         <div class="dx-segmented" role="group" aria-label="Motion">
                             <button type="button" data-motion="full" aria-pressed="true">Full</button>
                             <button type="button" data-motion="reduced" aria-pressed="false">Reduced</button>
+                            <button type="button" data-motion="off" aria-pressed="false">Off</button>
                         </div>
                     </section>
 
@@ -1799,6 +1818,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-interaction="magnetic">Magnetic</button>
                             <button type="button" data-interaction="spotlight">Spotlight</button>
                             <button type="button" data-interaction="ripple">Ripple</button>
+                            <button type="button" data-interaction="trail">Trail</button>
                         </div>
                     </section>
 
@@ -1810,6 +1830,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-flow="snappy">Snappy</button>
                             <button type="button" data-flow="bounce">Bounce</button>
                             <button type="button" data-flow="glide">Glide</button>
+                            <button type="button" data-flow="elastic">Elastic</button>
                         </div>
                     </section>
 
@@ -1848,26 +1869,31 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-shadow="none">Flat</button>
                             <button type="button" data-shadow="soft">Soft</button>
                             <button type="button" data-shadow="deep">Deep</button>
+                            <button type="button" data-shadow="glow">Glow</button>
                         </div>
                         <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Border strength">
                             <button type="button" data-border="none">No border</button>
                             <button type="button" data-border="subtle">Subtle</button>
                             <button type="button" data-border="strong">Strong</button>
+                            <button type="button" data-border="dashed">Dashed</button>
                         </div>
                         <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Hover effect">
                             <button type="button" data-hover="none">Still</button>
                             <button type="button" data-hover="lift">Lift</button>
                             <button type="button" data-hover="glow">Glow</button>
                             <button type="button" data-hover="tilt">Tilt</button>
+                            <button type="button" data-hover="bounce">Bounce</button>
                         </div>
                         <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Motion speed">
                             <button type="button" data-speed="slow">Slow</button>
                             <button type="button" data-speed="normal">Normal</button>
                             <button type="button" data-speed="fast">Fast</button>
+                            <button type="button" data-speed="instant">Instant</button>
                         </div>
                         <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Cursor style">
                             <button type="button" data-cursor="default">Default</button>
                             <button type="button" data-cursor="glow">Glow</button>
+                            <button type="button" data-cursor="trail">Trail</button>
                         </div>
                         <div class="dx-glow-row" style="margin-top:8px">
                             <span style="font-size:0.72rem;color:#a1a1aa;white-space:nowrap">Background intensity</span>
@@ -2216,7 +2242,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
 
         setMotion(mode, silent) {
             this.motion = mode || 'full';
-            if (this.motion === 'reduced') document.documentElement.setAttribute('data-motion', 'reduced');
+            if (this.motion === 'reduced' || this.motion === 'off') document.documentElement.setAttribute('data-motion', this.motion);
             else document.documentElement.removeAttribute('data-motion');
             this.panel.querySelectorAll('[data-motion]').forEach(b => {
                 const on = b.dataset.motion === mode;
@@ -2515,37 +2541,43 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         shuffle() {
             const pick = arr => arr[Math.floor(Math.random() * arr.length)];
             document.body.classList.add('dx-shuffling');
-            window.setTimeout(() => document.body.classList.remove('dx-shuffling'), 700);
-            this.clearCustomAccent(true);
+            window.setTimeout(() => {
+                document.body.classList.remove('dx-shuffling');
+            }, 700);
+            if (this.shuffleOverlay) this.shuffleOverlay.classList.add('active');
+            window.setTimeout(() => { if (this.shuffleOverlay) this.shuffleOverlay.classList.remove('active'); }, 260);
             this.setTheme(pick(this.presets.map(p => p.id)), true);
             this.setBackground(pick(['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'mesh', 'particles', 'noise', 'matrix', 'numbers', 'glitter', 'tunnel', 'galaxy', 'rain', 'snow', 'bokeh', 'fireworks', 'dna', 'hex', 'circuit', 'none']), true);
             this.setInteraction(pick(['classic', 'magnetic', 'spotlight', 'ripple']), true);
-            this.setFlow(pick(['cinematic', 'smooth', 'snappy', 'bounce', 'glide']), true);
+            this.setFlow(pick(['cinematic', 'smooth', 'snappy', 'bounce', 'glide', 'elastic']), true);
             this.setParallax(Math.random() > 0.5, true);
             this.setTilt(Math.random() > 0.5, true);
             this.setReactivity(pick(['off', 'subtle', 'full']), true);
-            this.setPerf(Math.random() > 0.7 ? 'lite' : 'full', true);
+            this.setPerf(Math.random() > 0.85 ? 'lite' : 'full', true);
+            this.setMotion(pick(['full', 'reduced', 'off']), true);
+            this.setDensity(pick(['compact', 'comfortable', 'spacious', 'ultra']), true);
+            this.setInteraction(pick(['classic', 'magnetic', 'spotlight', 'ripple', 'trail']), true);
             this.setA11y(pick(['default', 'default', 'larger']), true);
             this.setBgIntensity(Math.floor(Math.random() * 61) + 20, true);
-            this.setAutoTheme(Math.random() > 0.6, true);
             const axisOptions = {
-                font: ['sans', 'serif', 'mono', 'rounded'],
-                scale: ['small', 'normal', 'large'],
-                align: ['left', 'center', 'justify'],
-                width: ['narrow', 'normal', 'wide'],
-                radius: ['sharp', 'soft', 'round'],
+                font: ['sans', 'serif', 'mono', 'rounded', 'display', 'handwritten'],
+                scale: ['small', 'normal', 'large', 'xlarge'],
+                align: ['left', 'center', 'justify', 'right'],
+                width: ['narrow', 'normal', 'wide', 'full'],
+                radius: ['sharp', 'soft', 'round', 'pill'],
                 layout: ['grid', 'list'],
-                heading: ['normal', 'uppercase', 'tight'],
-                card: ['default', 'elevated', 'outline', 'glass'],
-                button: ['default', 'square', 'outline', 'gradient'],
-                nav: ['default', 'floating', 'solid', 'minimal'],
-                shadow: ['none', 'soft', 'deep'],
-                border: ['none', 'subtle', 'strong'],
-                hover: ['none', 'lift', 'glow', 'tilt'],
-                speed: ['slow', 'normal', 'fast'],
-                cursor: ['default', 'glow']
+                heading: ['normal', 'uppercase', 'tight', 'smallcaps'],
+                card: ['default', 'elevated', 'outline', 'glass', 'neumorphic'],
+                button: ['default', 'square', 'outline', 'gradient', 'pill', 'ghost'],
+                nav: ['default', 'floating', 'solid', 'minimal', 'hidden'],
+                shadow: ['none', 'soft', 'deep', 'glow'],
+                border: ['none', 'subtle', 'strong', 'dashed'],
+                hover: ['none', 'lift', 'glow', 'tilt', 'bounce'],
+                speed: ['slow', 'normal', 'fast', 'instant'],
+                cursor: ['default', 'glow', 'trail']
             };
             Object.keys(axisOptions).forEach(k => this.setStyle(k, pick(axisOptions[k]), true));
+            this.clearCustomAccent(true);
             this.mode = 'original';
             document.documentElement.setAttribute('data-mode', 'original');
             this.updateModeChips('original');
