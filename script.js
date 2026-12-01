@@ -349,6 +349,9 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             const h = this.ambientCanvas.height;
             ctx.clearRect(0, 0, w, h);
 
+            const bg = document.documentElement.getAttribute('data-bg');
+            if (this.renderScene(bg, ctx, w, h)) return;
+
             const theme = document.documentElement.getAttribute('data-theme');
             let pColor = '167, 139, 250';
             if (theme === 'matrix') pColor = '0, 255, 102';
@@ -402,6 +405,299 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     }
                 }
             }
+        },
+
+        renderScene(bg, ctx, w, h) {
+            const scenes = {
+                matrix: () => this.sceneMatrix(ctx, w, h),
+                numbers: () => this.sceneNumbers(ctx, w, h),
+                glitter: () => this.sceneGlitter(ctx, w, h),
+                tunnel: () => this.sceneTunnel(ctx, w, h),
+                galaxy: () => this.sceneGalaxy(ctx, w, h),
+                rain: () => this.sceneRain(ctx, w, h),
+                snow: () => this.sceneSnow(ctx, w, h),
+                bokeh: () => this.sceneBokeh(ctx, w, h),
+                fireworks: () => this.sceneFireworks(ctx, w, h),
+                dna: () => this.sceneDna(ctx, w, h),
+                hex: () => this.sceneHex(ctx, w, h),
+                circuit: () => this.sceneCircuit(ctx, w, h)
+            };
+            if (!scenes[bg]) return false;
+            scenes[bg]();
+            return true;
+        },
+
+        ensureArray(name, factory) {
+            if (!this[name] || this[name].length === 0) this[name] = factory();
+            return this[name];
+        },
+
+        sceneMatrix(ctx, w, h) {
+            if (!this.matrixScene) {
+                const fontSize = 16;
+                const cols = Math.floor(w / fontSize);
+                this.matrixScene = { fontSize, cols, drops: Array.from({length: cols}, () => Math.random() * -40) };
+            }
+            const { fontSize, drops } = this.matrixScene;
+            ctx.fillStyle = 'rgba(2, 11, 4, 0.12)';
+            ctx.fillRect(0, 0, w, h);
+            ctx.font = fontSize + 'px monospace';
+            const chars = '0123456789ｱｲｳｴｵ<>{}/*+=';
+            for (let i = 0; i < drops.length; i++) {
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                const x = i * fontSize;
+                const y = drops[i] * fontSize;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText(char, x, y);
+                ctx.fillStyle = '#00ff66';
+                if (y > 0) ctx.fillText(chars[Math.floor(Math.random() * chars.length)], x, y - fontSize);
+                if (y > h && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        },
+
+        sceneNumbers(ctx, w, h) {
+            if (!this.numberDrops) {
+                const cols = Math.floor(w / 22);
+                this.numberDrops = Array.from({length: cols}, () => ({ y: Math.random() * -h, speed: 2 + Math.random() * 4, val: Math.floor(Math.random() * 9999) }));
+            }
+            ctx.fillStyle = 'rgba(5, 5, 12, 0.18)';
+            ctx.fillRect(0, 0, w, h);
+            ctx.font = 'bold 14px monospace';
+            ctx.fillStyle = 'rgba(124, 58, 237, 0.85)';
+            this.numberDrops.forEach((d, i) => {
+                const x = i * 22 + 8;
+                ctx.fillText(String(d.val).padStart(4, '0'), x, d.y);
+                d.y += d.speed;
+                if (d.y > h + 20) { d.y = -20; d.val = Math.floor(Math.random() * 9999); d.speed = 2 + Math.random() * 4; }
+                if (Math.random() > 0.98) d.val = Math.floor(Math.random() * 9999);
+            });
+        },
+
+        sceneGlitter(ctx, w, h) {
+            if (!this.glitterParticles) {
+                this.glitterParticles = Array.from({length: 120}, () => ({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2.2+0.6, a: Math.random(), va: (Math.random()-0.5)*0.04, vx: (Math.random()-0.5)*0.6, vy: (Math.random()-0.5)*0.6, hue: Math.random()*360 }));
+            }
+            ctx.fillStyle = 'rgba(8, 8, 16, 0.25)';
+            ctx.fillRect(0, 0, w, h);
+            this.glitterParticles.forEach(p => {
+                p.x += p.vx; p.y += p.vy; p.a += p.va;
+                if (p.a < 0.1 || p.a > 1) p.va *= -1;
+                if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+                if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+                const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r*6);
+                g.addColorStop(0, 'hsla(' + p.hue + ',90%,70%,' + p.a + ')');
+                g.addColorStop(1, 'hsla(' + p.hue + ',90%,70%,0)');
+                ctx.fillStyle = g;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r*6, 0, Math.PI*2); ctx.fill();
+            });
+            ctx.font = 'bold 44px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(255,255,255,0.08)';
+            ctx.fillText('PROSUN', w/2, h/2);
+            ctx.textAlign = 'left';
+        },
+
+        sceneTunnel(ctx, w, h) {
+            if (!this.tunnelT) this.tunnelT = 0;
+            this.tunnelT += 0.02;
+            ctx.fillStyle = 'rgba(4, 4, 10, 0.25)';
+            ctx.fillRect(0, 0, w, h);
+            const cx = w/2, cy = h/2;
+            for (let i = 0; i < 18; i++) {
+                const z = (i + (this.tunnelT * 4 % 1)) * 0.08;
+                const scale = 1 / (1 - z * 0.9);
+                const size = Math.min(w, h) * 0.12 * scale;
+                const alpha = Math.max(0, 1 - z * 1.1);
+                ctx.strokeStyle = 'rgba(124, 58, 237, ' + alpha + ')';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(cx - size/2, cy - size/2, size, size);
+            }
+        },
+
+        sceneGalaxy(ctx, w, h) {
+            if (!this.galaxyStars) {
+                this.galaxyStars = Array.from({length: 260}, () => {
+                    const a = Math.random() * Math.PI * 2;
+                    const r = Math.random() * Math.min(w,h) * 0.45;
+                    return { a, r, size: Math.random()*1.8+0.4, speed: 0.0008 + Math.random()*0.002, hue: 200 + Math.random()*120 };
+                });
+            }
+            ctx.fillStyle = 'rgba(3, 3, 8, 0.22)';
+            ctx.fillRect(0, 0, w, h);
+            const cx = w/2, cy = h/2;
+            this.galaxyStars.forEach(s => {
+                s.a += s.speed;
+                const x = cx + Math.cos(s.a) * s.r;
+                const y = cy + Math.sin(s.a) * s.r * 0.55;
+                ctx.fillStyle = 'hsla(' + s.hue + ',80%,75%,0.85)';
+                ctx.beginPath(); ctx.arc(x, y, s.size, 0, Math.PI*2); ctx.fill();
+            });
+            // core
+            const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 80);
+            g.addColorStop(0, 'rgba(255,255,255,0.35)');
+            g.addColorStop(1, 'rgba(124,58,237,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(cx, cy, 80, 0, Math.PI*2); ctx.fill();
+        },
+
+        sceneRain(ctx, w, h) {
+            if (!this.rainDrops) {
+                this.rainDrops = Array.from({length: 180}, () => ({ x: Math.random()*w, y: Math.random()*h, l: 10 + Math.random()*18, s: 6 + Math.random()*8 }));
+            }
+            ctx.fillStyle = 'rgba(4, 6, 16, 0.25)';
+            ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+            ctx.lineWidth = 1;
+            this.rainDrops.forEach(d => {
+                ctx.beginPath();
+                ctx.moveTo(d.x, d.y);
+                ctx.lineTo(d.x - 1, d.y + d.l);
+                ctx.stroke();
+                d.y += d.s;
+                d.x -= 0.3;
+                if (d.y > h) { d.y = -20; d.x = Math.random()*w; }
+            });
+        },
+
+        sceneSnow(ctx, w, h) {
+            if (!this.snowFlakes) {
+                this.snowFlakes = Array.from({length: 140}, () => ({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2.5+0.8, s: 0.5 + Math.random()*1.8, drift: (Math.random()-0.5)*0.6 }));
+            }
+            ctx.fillStyle = 'rgba(6, 8, 18, 0.2)';
+            ctx.fillRect(0, 0, w, h);
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            this.snowFlakes.forEach(f => {
+                ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill();
+                f.y += f.s; f.x += f.drift;
+                if (f.y > h) { f.y = -5; f.x = Math.random()*w; }
+                if (f.x < 0 || f.x > w) f.x = (f.x + w) % w;
+            });
+        },
+
+        sceneBokeh(ctx, w, h) {
+            if (!this.bokehCircles) {
+                this.bokehCircles = Array.from({length: 28}, () => ({ x: Math.random()*w, y: Math.random()*h, r: 40 + Math.random()*90, vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.4, hue: Math.random()*360 }));
+            }
+            ctx.fillStyle = 'rgba(4, 4, 10, 0.18)';
+            ctx.fillRect(0, 0, w, h);
+            this.bokehCircles.forEach(c => {
+                c.x += c.vx; c.y += c.vy;
+                if (c.x < -c.r) c.x = w + c.r; if (c.x > w + c.r) c.x = -c.r;
+                if (c.y < -c.r) c.y = h + c.r; if (c.y > h + c.r) c.y = -c.r;
+                const g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.r);
+                g.addColorStop(0, 'hsla(' + c.hue + ',70%,60%,0.22)');
+                g.addColorStop(1, 'hsla(' + c.hue + ',70%,60%,0)');
+                ctx.fillStyle = g;
+                ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI*2); ctx.fill();
+            });
+        },
+
+        sceneFireworks(ctx, w, h) {
+            if (!this.fireParticles) this.fireParticles = [];
+            ctx.fillStyle = 'rgba(4, 4, 10, 0.2)';
+            ctx.fillRect(0, 0, w, h);
+            if (Math.random() > 0.96) {
+                const x = Math.random() * w;
+                const y = Math.random() * h * 0.6;
+                const hue = Math.random() * 360;
+                for (let i = 0; i < 40; i++) {
+                    const a = (Math.PI * 2 * i) / 40;
+                    const sp = 2 + Math.random() * 3;
+                    this.fireParticles.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 1, hue });
+                }
+            }
+            this.fireParticles = this.fireParticles.filter(p => p.life > 0);
+            this.fireParticles.forEach(p => {
+                p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 0.018;
+                ctx.fillStyle = 'hsla(' + p.hue + ',90%,65%,' + p.life + ')';
+                ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI*2); ctx.fill();
+            });
+        },
+
+        sceneDna(ctx, w, h) {
+            if (!this.dnaT) this.dnaT = 0;
+            this.dnaT += 0.03;
+            ctx.fillStyle = 'rgba(4, 4, 10, 0.22)';
+            ctx.fillRect(0, 0, w, h);
+            const cx = w/2, strands = 2;
+            for (let s = 0; s < strands; s++) {
+                ctx.beginPath();
+                for (let y = 0; y < h; y += 4) {
+                    const x = cx + Math.sin((y + this.dnaT*60) * 0.02 + s*Math.PI) * (w * 0.18);
+                    if (y === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = s === 0 ? 'rgba(124,58,237,0.8)' : 'rgba(14,165,233,0.8)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            // rungs
+            for (let y = 0; y < h; y += 18) {
+                const x1 = cx + Math.sin((y + this.dnaT*60) * 0.02) * (w * 0.18);
+                const x2 = cx + Math.sin((y + this.dnaT*60) * 0.02 + Math.PI) * (w * 0.18);
+                ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+            }
+        },
+
+        sceneHex(ctx, w, h) {
+            if (!this.hexT) this.hexT = 0;
+            this.hexT += 0.02;
+            ctx.fillStyle = 'rgba(4, 4, 10, 0.25)';
+            ctx.fillRect(0, 0, w, h);
+            const size = 34;
+            const cols = Math.ceil(w / (size * 1.5)) + 1;
+            const rows = Math.ceil(h / (size * Math.sqrt(3))) + 1;
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const x = c * size * 1.5;
+                    const y = r * size * Math.sqrt(3) + (c % 2 ? size * Math.sqrt(3)/2 : 0);
+                    const pulse = 0.25 + 0.25 * Math.sin(this.hexT + (c + r) * 0.4);
+                    ctx.strokeStyle = 'rgba(124, 58, 237, ' + pulse + ')';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    for (let i = 0; i < 6; i++) {
+                        const a = Math.PI / 3 * i;
+                        const px = x + size * 0.45 * Math.cos(a);
+                        const py = y + size * 0.45 * Math.sin(a);
+                        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
+                    ctx.stroke();
+                }
+            }
+        },
+
+        sceneCircuit(ctx, w, h) {
+            if (!this.circuitLines) {
+                this.circuitLines = Array.from({length: 40}, () => {
+                    const horizontal = Math.random() > 0.5;
+                    return {
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        len: 60 + Math.random() * 120,
+                        horizontal,
+                        speed: 0.8 + Math.random() * 1.6,
+                        hue: Math.random() > 0.5 ? 260 : 190
+                    };
+                });
+            }
+            ctx.fillStyle = 'rgba(4, 4, 10, 0.22)';
+            ctx.fillRect(0, 0, w, h);
+            this.circuitLines.forEach(l => {
+                ctx.strokeStyle = 'hsla(' + l.hue + ',80%,60%,0.7)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                if (l.horizontal) { ctx.moveTo(l.x, l.y); ctx.lineTo(l.x + l.len, l.y); }
+                else { ctx.moveTo(l.x, l.y); ctx.lineTo(l.x, l.y + l.len); }
+                ctx.stroke();
+                // node
+                ctx.fillStyle = 'hsla(' + l.hue + ',90%,70%,0.9)';
+                ctx.beginPath(); ctx.arc(l.horizontal ? l.x + l.len : l.x, l.horizontal ? l.y : l.y + l.len, 3, 0, Math.PI*2); ctx.fill();
+                if (l.horizontal) { l.x += l.speed; if (l.x > w) l.x = -l.len; }
+                else { l.y += l.speed; if (l.y > h) l.y = -l.len; }
+            });
         },
 
         loop() {
@@ -1287,12 +1583,22 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     <span aria-hidden="true">🎲</span>
                     <span>Shuffle</span>
                 </button>
+                <button class="dx-terminal-btn" type="button" aria-label="Open control terminal">
+                    <span aria-hidden="true">⌨️</span>
+                    <span>Terminal</span>
+                </button>
             `;
             document.body.appendChild(this.dock);
             this.launcher = this.dock.querySelector('.dx-launcher');
             this.launcher.addEventListener('click', () => this.toggle());
             const shuffleBtn = this.dock.querySelector('.dx-shuffle-btn');
             if (shuffleBtn) shuffleBtn.addEventListener('click', () => this.shuffle());
+
+            const terminalBtn = this.dock.querySelector('.dx-terminal-btn');
+            if (terminalBtn) terminalBtn.addEventListener('click', () => {
+                const term = document.getElementById('cyber-terminal');
+                if (term) term.classList.toggle('open');
+            });
         },
 
         buildPanel() {
@@ -1470,6 +1776,18 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-bg="mesh">Mesh</button>
                             <button type="button" data-bg="particles">Particles</button>
                             <button type="button" data-bg="noise">Noise</button>
+                            <button type="button" data-bg="matrix">Matrix</button>
+                            <button type="button" data-bg="numbers">Numbers</button>
+                            <button type="button" data-bg="glitter">Glitter</button>
+                            <button type="button" data-bg="tunnel">Tunnel</button>
+                            <button type="button" data-bg="galaxy">Galaxy</button>
+                            <button type="button" data-bg="rain">Rain</button>
+                            <button type="button" data-bg="snow">Snow</button>
+                            <button type="button" data-bg="bokeh">Bokeh</button>
+                            <button type="button" data-bg="fireworks">Fireworks</button>
+                            <button type="button" data-bg="dna">DNA</button>
+                            <button type="button" data-bg="hex">Hex</button>
+                            <button type="button" data-bg="circuit">Circuit</button>
                             <button type="button" data-bg="none">None</button>
                         </div>
                     </section>
@@ -2196,9 +2514,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
 
         shuffle() {
             const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+            document.body.classList.add('dx-shuffling');
+            window.setTimeout(() => document.body.classList.remove('dx-shuffling'), 700);
             this.clearCustomAccent(true);
             this.setTheme(pick(this.presets.map(p => p.id)), true);
-            this.setBackground(pick(['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'mesh', 'particles', 'noise', 'none']), true);
+            this.setBackground(pick(['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'mesh', 'particles', 'noise', 'matrix', 'numbers', 'glitter', 'tunnel', 'galaxy', 'rain', 'snow', 'bokeh', 'fireworks', 'dna', 'hex', 'circuit', 'none']), true);
             this.setInteraction(pick(['classic', 'magnetic', 'spotlight', 'ripple']), true);
             this.setFlow(pick(['cinematic', 'smooth', 'snappy', 'bounce', 'glide']), true);
             this.setParallax(Math.random() > 0.5, true);
@@ -2230,7 +2550,6 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             document.documentElement.setAttribute('data-mode', 'original');
             this.updateModeChips('original');
             try { localStorage.setItem('pm_mode', 'original'); } catch (e) {}
-            this.pulse();
             this.updateTokens();
             this.toast('Shuffled a fresh look');
             try { if (this.sfx && typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChord(); } catch (e) {}
@@ -2604,6 +2923,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
 
         init() {
             this.terminal = document.createElement('div');
+            this.terminal.id = 'cyber-terminal';
             this.terminal.className = 'pm-terminal';
             this.terminal.innerHTML = `
                 <div class="pm-terminal-header">
@@ -2875,6 +3195,130 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 case 'reset-design': {
                     ExperimentLabUI.reset();
                     this.print(`[STYLE]: Original design restored.`, '#a78bfa');
+                    break;
+                }
+
+                case 'bg': {
+                    const name = (args[1] || '').toLowerCase();
+                    if (!name) { this.print(`[STYLE]: Usage: bg <name>. Try: bgs`, '#f87171'); break; }
+                    if (name === 'list' || name === 'bgs') {
+                        this.print(`[BGS]: orbs, grid, stars, aurora, waves, dots, mesh, particles, noise, matrix, numbers, glitter, tunnel, galaxy, rain, snow, bokeh, fireworks, dna, hex, circuit, none`, '#38bdf8');
+                        break;
+                    }
+                    ExperimentLabUI.setBackground(name);
+                    this.print(`[STYLE]: Background set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'flow': {
+                    const name = args[1] || '';
+                    if (ExperimentLabUI.styles && (name in ExperimentLabUI.styles) === false && !['cinematic','smooth','snappy','bounce','glide'].includes(name)) { this.print(`[STYLE]: Unknown flow '${name}'.`, '#f87171'); break; }
+                    ExperimentLabUI.setFlow(name);
+                    this.print(`[STYLE]: Flow set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'density': {
+                    const name = args[1] || '';
+                    ExperimentLabUI.setDensity(name);
+                    this.print(`[STYLE]: Density set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'motion': {
+                    const name = args[1] || '';
+                    ExperimentLabUI.setMotion(name);
+                    this.print(`[STYLE]: Motion set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'font': {
+                    const name = args[1] || '';
+                    ExperimentLabUI.setStyle('font', name);
+                    this.print(`[STYLE]: Font set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'shadow': {
+                    const name = args[1] || '';
+                    ExperimentLabUI.setStyle('shadow', name);
+                    this.print(`[STYLE]: Shadow set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'border': {
+                    const name = args[1] || '';
+                    ExperimentLabUI.setStyle('border', name);
+                    this.print(`[STYLE]: Border set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'hover': {
+                    const name = args[1] || '';
+                    ExperimentLabUI.setStyle('hover', name);
+                    this.print(`[STYLE]: Hover set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'speed': {
+                    const name = args[1] || '';
+                    ExperimentLabUI.setStyle('speed', name);
+                    this.print(`[STYLE]: Speed set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'cursor': {
+                    const name = args[1] || '';
+                    ExperimentLabUI.setStyle('cursor', name);
+                    this.print(`[STYLE]: Cursor set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'reactivity': {
+                    const name = args[1] || '';
+                    ExperimentLabUI.setReactivity(name);
+                    this.print(`[STYLE]: Reactivity set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'perf': {
+                    const name = args[1] || '';
+                    ExperimentLabUI.setPerf(name);
+                    this.print(`[STYLE]: Performance set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'a11y': {
+                    const name = args[1] || '';
+                    ExperimentLabUI.setA11y(name);
+                    this.print(`[STYLE]: Accessibility set to ${name}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'glow': {
+                    const lvl = args[1] || '';
+                    ExperimentLabUI.setGlow(lvl);
+                    this.print(`[STYLE]: Glow set to ${lvl}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'accent': {
+                    const hex = (args[1] || '').replace(/^#/, '');
+                    if (!hex) { this.print(`[STYLE]: Usage: accent <hex>`, '#f87171'); break; }
+                    ExperimentLabUI.applyCustomAccent(hex);
+                    this.print(`[STYLE]: Accent set to #${hex}.`, '#38bdf8');
+                    break;
+                }
+
+                case 'randombg': {
+                    const list = ['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'mesh', 'particles', 'noise', 'matrix', 'numbers', 'glitter', 'tunnel', 'galaxy', 'rain', 'snow', 'bokeh', 'fireworks', 'dna', 'hex', 'circuit', 'none'];
+                    ExperimentLabUI.setBackground(list[Math.floor(Math.random() * list.length)]);
+                    this.print(`[STYLE]: Random background applied.`, '#38bdf8');
+                    break;
+                }
+
+                case 'control': {
+                    this.print(`[CONTROL]: Full control commands: bg, flow, density, motion, font, shadow, border, hover, speed, cursor, reactivity, perf, a11y, glow, accent, randombg, modes, mode <name>, style-shuffle, mode-roll, surprise-accent, save-look, look, copy-style, reset-design`, '#a78bfa');
                     break;
                 }
 
