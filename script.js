@@ -1283,10 +1283,16 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     <span class="dx-launcher-dot" aria-hidden="true"></span>
                     <span class="dx-launcher-label">Design</span>
                 </button>
+                <button class="dx-shuffle-btn" type="button" aria-label="Shuffle the whole site design">
+                    <span aria-hidden="true">🎲</span>
+                    <span>Shuffle</span>
+                </button>
             `;
             document.body.appendChild(this.dock);
             this.launcher = this.dock.querySelector('.dx-launcher');
             this.launcher.addEventListener('click', () => this.toggle());
+            const shuffleBtn = this.dock.querySelector('.dx-shuffle-btn');
+            if (shuffleBtn) shuffleBtn.addEventListener('click', () => this.shuffle());
         },
 
         buildPanel() {
