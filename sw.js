@@ -1,4 +1,4 @@
-const CACHE = 'pm-v10';
+const CACHE = 'pm-v11';
 const ASSETS = [
   '/',
   '/index.html',
@@ -31,6 +31,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
+  const url = new URL(event.request.url);
+  // Live data: never serve API responses from the cache.
+  if (url.origin === self.location.origin && url.pathname.startsWith('/api/')) return;
+
   const isHTML = event.request.mode === 'navigate' ||
     (event.request.headers.get('accept') || '').includes('text/html');
 
@@ -38,8 +42,10 @@ self.addEventListener('fetch', (event) => {
     // Network-first so deploys are picked up immediately.
     event.respondWith(
       fetch(event.request).then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        }
         return response;
       }).catch(() => caches.match(event.request))
     );
@@ -49,8 +55,10 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((cached) => {
       return cached || fetch(event.request).then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        }
         return response;
       }).catch(() => cached);
     })
