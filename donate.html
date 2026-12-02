@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Support | Prosun Mukherjee</title>
-    <meta name="description" content="Support Prosun Mukherjee's work via bKash, Nagad, or Rocket — secure online checkout or a direct transfer, both without commission from this site.">
+    <meta name="description" content="Support Prosun Mukherjee's work directly via bKash, Nagad, or Rocket. No payment gateway or commission is involved.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Support | Prosun Mukherjee">
     <meta property="og:description" content="If my work helped you, you can send support directly through bKash, Nagad, or Rocket. Completely optional.">
@@ -55,41 +55,10 @@
         .donate-thanks { text-align: center; margin-top: 40px; }
         .donate-thanks p { color: var(--text-secondary); margin-bottom: 16px; }
 
-        .donate-banner { display: none; max-width: 860px; margin: 0 auto 22px; padding: 15px 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
-        .donate-banner.show { display: block; }
-        .donate-banner.ok { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.08); }
-        .donate-banner.warn { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.08); }
-        .donate-banner.err { border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.08); }
-        .donate-banner strong { color: var(--text-primary); }
-
-        .auto-panel { max-width: 860px; margin: 0 auto 32px; padding: 28px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-lg); }
-        .auto-panel[hidden] { display: none; }
-        .auto-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 8px; }
-        .auto-title { font-size: 1.35rem; }
-        .auto-badge { flex: 0 0 auto; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
-        .auto-sub { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.65; margin-bottom: 20px; }
-        .amount-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-        .amount-chip { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
-        .amount-chip:hover { border-color: var(--accent); color: var(--text-primary); transform: translateY(-1px); }
-        .amount-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-        .auto-fields { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 18px; }
-        .auto-field label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); margin-bottom: 6px; }
-        .auto-field input { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-primary, #0b0b12); color: var(--text-primary); font-family: inherit; font-size: 0.95rem; }
-        .auto-field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-        .auto-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; border-radius: 999px; border: none; background: var(--accent); color: #fff; font-family: inherit; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: transform 0.2s ease, opacity 0.2s ease; }
-        .auto-submit:hover:not(:disabled) { transform: translateY(-1px); }
-        .auto-submit:disabled { opacity: 0.6; cursor: progress; }
-        .auto-error { margin-top: 14px; color: #f87171; font-size: 0.84rem; line-height: 1.6; }
-        .auto-error:empty { display: none; }
-        .auto-foot { margin-top: 16px; color: var(--text-secondary); font-size: 0.76rem; line-height: 1.6; }
-        .pay-heading { max-width: 1000px; margin: 0 auto 16px; font-size: 1rem; font-weight: 600; color: var(--text-secondary); }
-
         @media (max-width: 560px) {
             .donate-card { padding: 20px; }
             .donate-steps { padding: 22px; }
-            .auto-panel { padding: 22px; }
             .free-note { flex-direction: column; }
-            .auto-head { flex-direction: column; }
         }
     </style>
     <meta name="theme-color" content="#7c3aed">
@@ -129,47 +98,10 @@
 
     <section class="donate-section">
         <div class="container">
-            <div class="donate-banner" id="donate-banner" role="status" aria-live="polite"></div>
-
-            <section class="auto-panel" id="auto-panel" aria-labelledby="auto-title" hidden>
-                <div class="auto-head">
-                    <h2 class="auto-title" id="auto-title">Pay online</h2>
-                    <span class="auto-badge">bKash · Nagad · Rocket</span>
-                </div>
-                <p class="auto-sub">Pick an amount and continue to a secure checkout hosted by UddoktaPay. The money still lands directly in my wallet — this site adds no commission.</p>
-                <form id="auto-form" novalidate>
-                    <div class="amount-chips" role="group" aria-label="Donation amount">
-                        <button class="amount-chip" type="button" data-amount="100" aria-pressed="false">৳100</button>
-                        <button class="amount-chip" type="button" data-amount="250" aria-pressed="false">৳250</button>
-                        <button class="amount-chip" type="button" data-amount="500" aria-pressed="true">৳500</button>
-                        <button class="amount-chip" type="button" data-amount="1000" aria-pressed="false">৳1,000</button>
-                    </div>
-                    <div class="auto-fields">
-                        <div class="auto-field">
-                            <label for="auto-amount">Amount (BDT)</label>
-                            <input id="auto-amount" name="amount" type="number" inputmode="decimal" min="10" max="100000" step="1" value="500" placeholder="500">
-                        </div>
-                        <div class="auto-field">
-                            <label for="auto-name">Name (optional)</label>
-                            <input id="auto-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your name">
-                        </div>
-                        <div class="auto-field">
-                            <label for="auto-email">Email (optional)</label>
-                            <input id="auto-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
-                        </div>
-                    </div>
-                    <button class="auto-submit" id="auto-submit" type="submit">Continue to secure checkout →</button>
-                    <p class="auto-error" id="auto-error" role="alert"></p>
-                    <p class="auto-foot">No card number or PIN is entered on this site. UddoktaPay only verifies the transfer and never holds the money.</p>
-                </form>
-            </section>
-
             <div class="free-note">
                 <span class="free-icon" aria-hidden="true">💸</span>
-                <span><strong>No commission from this site.</strong> Money always goes straight to my own wallet — bKash, Nagad, or Rocket may apply their own app charges.</span>
+                <span><strong>No payment gateway, no commission.</strong> This is a direct transfer to my personal wallet, so there is no checkout fee. bKash, Nagad, or Rocket may apply their own app charges.</span>
             </div>
-
-            <h2 class="pay-heading">Or send directly</h2>
 
             <div class="donate-grid">
 
@@ -270,185 +202,41 @@
     </footer>
 
     <script>
-    (function () {
-        'use strict';
-
-        var COPY_LABELS = {
-            idle: 'Copy',
-            done: '✅ Copied',
-            fail: '⚠️ Copy manually'
-        };
-
-        document.querySelectorAll('.pay-copy').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var number = btn.getAttribute('data-number');
-                var original = btn.textContent;
-                var flash = function (label) {
-                    btn.textContent = label;
-                    btn.classList.add('copied');
-                    window.setTimeout(function () {
-                        btn.textContent = original;
-                        btn.classList.remove('copied');
-                    }, 1600);
-                };
-                var fallback = function () {
-                    try {
-                        var ta = document.createElement('textarea');
-                        ta.value = number;
-                        ta.setAttribute('readonly', '');
-                        ta.style.position = 'fixed';
-                        ta.style.opacity = '0';
-                        document.body.appendChild(ta);
-                        ta.select();
-                        var ok = document.execCommand('copy');
-                        document.body.removeChild(ta);
-                        flash(ok ? COPY_LABELS.done : COPY_LABELS.fail);
-                    } catch (e) {
-                        flash(COPY_LABELS.fail);
-                    }
-                };
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(number).then(function () { flash(COPY_LABELS.done); }).catch(fallback);
-                } else {
-                    fallback();
+    document.querySelectorAll('.pay-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var number = btn.getAttribute('data-number');
+            var original = btn.textContent;
+            var flash = function (label) {
+                btn.textContent = label;
+                btn.classList.add('copied');
+                window.setTimeout(function () {
+                    btn.textContent = original;
+                    btn.classList.remove('copied');
+                }, 1600);
+            };
+            var fallback = function () {
+                try {
+                    var ta = document.createElement('textarea');
+                    ta.value = number;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    var ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    flash(ok ? '✅ Copied' : '⚠️ Copy manually');
+                } catch (e) {
+                    flash('⚠️ Copy manually');
                 }
-            });
-        });
-
-        var panel = document.getElementById('auto-panel');
-        var form = document.getElementById('auto-form');
-        var amountInput = document.getElementById('auto-amount');
-        var nameInput = document.getElementById('auto-name');
-        var emailInput = document.getElementById('auto-email');
-        var submitBtn = document.getElementById('auto-submit');
-        var errorBox = document.getElementById('auto-error');
-        var banner = document.getElementById('donate-banner');
-        var chips = Array.prototype.slice.call(document.querySelectorAll('.amount-chip'));
-
-        function setError(message) {
-            if (errorBox) errorBox.textContent = message || '';
-        }
-
-        function showBanner(kind, message) {
-            if (!banner) return;
-            banner.className = 'donate-banner show' + (kind ? ' ' + kind : '');
-            banner.textContent = message;
-        }
-
-        function clearQuery() {
-            if (window.history && window.history.replaceState) {
-                window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(number).then(function () { flash('✅ Copied'); }).catch(fallback);
+            } else {
+                fallback();
             }
-        }
-
-        function readJson(res) {
-            return res.json().catch(function () { return {}; }).then(function (data) {
-                return { ok: res.ok, data: data };
-            });
-        }
-
-        chips.forEach(function (chip) {
-            chip.addEventListener('click', function () {
-                if (amountInput) amountInput.value = chip.getAttribute('data-amount');
-                chips.forEach(function (other) {
-                    other.setAttribute('aria-pressed', String(other === chip));
-                });
-                setError('');
-            });
         });
-
-        if (amountInput) {
-            amountInput.addEventListener('input', function () {
-                chips.forEach(function (chip) {
-                    chip.setAttribute('aria-pressed', String(chip.getAttribute('data-amount') === amountInput.value));
-                });
-                setError('');
-            });
-        }
-
-        if (panel) {
-            fetch('/api/donate/config', { headers: { Accept: 'application/json' } })
-                .then(function (res) { return res.ok ? res.json() : null; })
-                .then(function (config) {
-                    if (config && config.configured) panel.hidden = false;
-                })
-                .catch(function () { /* keep the direct transfer options available */ });
-        }
-
-        if (form) {
-            form.addEventListener('submit', function (event) {
-                event.preventDefault();
-                var amount = Number(amountInput ? amountInput.value : 0);
-                setError('');
-
-                if (!Number.isFinite(amount) || amount < 10 || amount > 100000) {
-                    setError('Enter an amount between ৳10 and ৳100,000.');
-                    if (amountInput) amountInput.focus();
-                    return;
-                }
-
-                var original = submitBtn.textContent;
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Starting secure checkout…';
-
-                fetch('/api/donate/init', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify({
-                        amount: amount,
-                        name: nameInput ? nameInput.value.trim() : '',
-                        email: emailInput ? emailInput.value.trim() : ''
-                    })
-                })
-                    .then(readJson)
-                    .then(function (result) {
-                        if (!result.ok || !result.data.payment_url) {
-                            throw new Error(result.data.message || 'Could not start the checkout. Please try again.');
-                        }
-                        window.location.href = result.data.payment_url;
-                    })
-                    .catch(function (error) {
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = original;
-                        setError(error && error.message ? error.message : 'Could not start the checkout. Please try again.');
-                    });
-            });
-        }
-
-        var params = new URLSearchParams(window.location.search);
-        var invoice = params.get('invoice_id');
-        var donationState = params.get('donation');
-
-        if (invoice) {
-            showBanner('', '⏳ Checking your payment…');
-            fetch('/api/donate/verify?invoice_id=' + encodeURIComponent(invoice), { headers: { Accept: 'application/json' } })
-                .then(readJson)
-                .then(function (result) {
-                    var data = result.data || {};
-                    if (!result.ok) {
-                        showBanner('err', 'We could not verify this payment automatically. If money left your wallet, email the transaction ID to prosunsajal123@gmail.com.');
-                        return;
-                    }
-                    if (data.status === 'COMPLETED') {
-                        showBanner('ok', '✅ Payment received — thank you! Your support means a lot.');
-                    } else if (data.status === 'PENDING') {
-                        showBanner('warn', '⏳ Payment is pending. It usually clears in a moment, so refresh this page to check again.');
-                    } else {
-                        showBanner('err', 'This payment was not completed, so no money should have left your wallet.');
-                    }
-                    clearQuery();
-                })
-                .catch(function () {
-                    showBanner('err', 'We could not verify this payment right now. If money left your wallet, email the transaction ID to prosunsajal123@gmail.com.');
-                });
-        } else if (donationState === 'cancelled') {
-            showBanner('warn', 'Checkout cancelled — no money was taken. You can still use the direct transfer options below.');
-            clearQuery();
-        } else if (donationState === 'success') {
-            showBanner('ok', '✅ Thanks for the support!');
-            clearQuery();
-        }
-    })();
+    });
     </script>
     <script src="script.js"></script>
 </body>
