@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Support | Prosun Mukherjee</title>
-    <meta name="description" content="Support Prosun Mukherjee's work with a secure donation through SSLCommerz using bKash, Nagad, Rocket, card, or bank.">
+    <meta name="description" content="Support Prosun Mukherjee's work directly via bKash, Nagad, or Rocket. No payment gateway or commission is involved.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Support | Prosun Mukherjee">
-    <meta property="og:description" content="If my work helped you, you can support it with a secure checkout through SSLCommerz. Completely optional.">
+    <meta property="og:description" content="If my work helped you, you can send support directly through bKash, Nagad, or Rocket. Completely optional.">
     <meta property="og:url" content="https://prosunmukherjee.vercel.app/donate.html">
     <meta property="og:image" content="https://prosunmukherjee.vercel.app/images/profile.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -21,83 +21,44 @@
         .donate-hero { padding: 140px 0 24px; text-align: center; }
         .donate-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; margin-bottom: 20px; }
         .donate-hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); margin-bottom: 16px; }
-        .donate-hero p { max-width: 640px; margin: 0 auto; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; }
+        .donate-hero p { max-width: 660px; margin: 0 auto; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; }
 
-        .donate-section { padding: 30px 0 100px; }
+        .donate-section { padding: 34px 0 100px; }
+        .free-note { display: flex; align-items: flex-start; gap: 12px; max-width: 860px; margin: 0 auto 28px; padding: 16px 18px; border: 1px solid rgba(16,185,129,0.35); border-radius: var(--radius-lg); background: rgba(16,185,129,0.07); color: var(--text-secondary); font-size: 0.88rem; line-height: 1.65; }
+        .free-note .free-icon { flex: 0 0 auto; font-size: 1.15rem; line-height: 1; }
+        .free-note strong { color: var(--text-primary); }
 
-        .status-panel { max-width: 1000px; margin: 0 auto 24px; display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-secondary); }
-        .status-panel[hidden], .checkout-grid[hidden] { display: none; }
-        .status-panel.success { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.08); }
-        .status-panel.fail { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.08); }
-        .status-panel.cancel { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.08); }
-        .status-icon { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 1.05rem; color: #fff; background: var(--accent); }
-        .status-panel.success .status-icon { background: #10b981; }
-        .status-panel.fail .status-icon { background: #ef4444; }
-        .status-panel.cancel .status-icon { background: #f59e0b; }
-        .status-copy h2 { font-size: 1.08rem; margin-bottom: 4px; }
-        .status-copy p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-bottom: 0; }
-        .status-detail { margin-top: 8px !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem !important; word-break: break-all; }
-        .status-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-        .status-actions a { color: var(--accent); font-size: 0.86rem; font-weight: 700; }
+        .donate-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 1000px; margin: 0 auto 42px; }
+        .donate-card { position: relative; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; overflow: hidden; transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+        .donate-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--pay, var(--accent)); }
+        .donate-card:hover { transform: translateY(-6px); border-color: var(--pay, var(--accent)); box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+        .donate-card.primary { border-color: color-mix(in srgb, var(--pay) 45%, var(--border)); }
+        .pay-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+        .pay-logo { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; color: var(--pay, var(--accent)); }
+        .pay-type { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+        .pay-number { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.32rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 6px; word-break: break-all; }
+        .pay-name { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 16px; }
+        .pay-copy { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--pay, var(--accent)); background: transparent; color: var(--pay, var(--accent)); font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease; font-family: inherit; }
+        .pay-copy:hover { background: var(--pay, var(--accent)); color: #fff; transform: translateY(-1px); }
+        .pay-copy.copied { background: #10b981; border-color: #10b981; color: #fff; }
+        .pay-hint { margin-top: 14px; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; }
 
-        .checkout-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(270px, 0.85fr); gap: 22px; align-items: start; max-width: 1000px; margin: 0 auto; }
-        .checkout-card, .trust-card, .impact-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px; }
-        .checkout-card h2 { font-size: 1.25rem; margin-bottom: 6px; }
-        .checkout-sub { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-bottom: 22px; }
+        .donate-steps { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 30px; max-width: 860px; margin: 0 auto 22px; }
+        .donate-steps h2 { font-size: 1.3rem; margin-bottom: 18px; }
+        .donate-steps ol { list-style: none; counter-reset: step; display: grid; gap: 14px; margin: 0; padding: 0; }
+        .donate-steps li { counter-increment: step; display: flex; gap: 14px; align-items: flex-start; color: var(--text-secondary); line-height: 1.6; }
+        .donate-steps li::before { content: counter(step); flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 0.85rem; display: grid; place-items: center; }
+        .donate-steps strong { color: var(--text-primary, inherit); }
+        .receipt-note { max-width: 860px; margin: 0 auto 22px; padding: 16px 18px; border: 1px dashed var(--border); border-radius: var(--radius-lg); color: var(--text-secondary); font-size: 0.84rem; line-height: 1.65; text-align: center; }
+        .receipt-note a { color: var(--accent); font-weight: 700; }
+        .donate-note { max-width: 760px; margin: 0 auto; text-align: center; color: var(--text-secondary); font-size: 0.83rem; line-height: 1.7; }
+        .donate-thanks { text-align: center; margin-top: 40px; }
+        .donate-thanks p { color: var(--text-secondary); margin-bottom: 16px; }
 
-        .amount-fieldset { border: 0; padding: 0; margin: 0 0 20px; }
-        .amount-fieldset legend { font-size: 0.78rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px; padding: 0; }
-        .amount-presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
-        .amount-btn { padding: 12px 8px; border: 1px solid var(--border); border-radius: 12px; background: transparent; color: var(--text-primary); font: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s ease; }
-        .amount-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-        .amount-btn[aria-pressed="true"] { border-color: var(--accent); background: rgba(124,58,237,0.14); color: var(--accent); }
-        .amount-custom-label { display: block; color: var(--text-secondary); font-size: 0.82rem; margin-bottom: 7px; }
-        .amount-input-wrap { display: flex; align-items: center; gap: 8px; padding: 0 14px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,0.03); transition: border-color 0.18s ease, box-shadow 0.18s ease; }
-        .amount-input-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,58,237,0.16); }
-        .amount-input-wrap span { color: var(--text-secondary); font-weight: 700; }
-        .amount-input-wrap input { flex: 1; width: 100%; padding: 12px 0; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: inherit; font-size: 1.05rem; font-weight: 600; }
-        .amount-help { margin-top: 6px; color: var(--text-secondary); font-size: 0.76rem; }
-
-        .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .field { display: flex; flex-direction: column; }
-        .field.full { grid-column: 1 / -1; }
-        .field label { margin-bottom: 6px; color: var(--text-secondary); font-size: 0.82rem; font-weight: 500; }
-        .field input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,0.03); color: var(--text-primary); font: inherit; font-size: 0.94rem; outline: 0; transition: border-color 0.18s ease, box-shadow 0.18s ease; }
-        .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,58,237,0.16); }
-        .field input::placeholder { color: var(--text-secondary); opacity: 0.75; }
-
-        .pay-submit { width: 100%; margin-top: 20px; padding: 14px 18px; border: 0; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent-secondary, #06b6d4)); color: #fff; font: inherit; font-weight: 800; font-size: 0.94rem; cursor: pointer; transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease; }
-        .pay-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(124,58,237,0.3); }
-        .pay-submit:disabled { opacity: 0.65; cursor: wait; }
-        .form-note { margin-top: 12px; color: var(--text-secondary); font-size: 0.76rem; line-height: 1.6; text-align: center; }
-        .form-error { min-height: 20px; margin-top: 10px; color: #f87171; font-size: 0.82rem; text-align: center; }
-
-        .trust-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
-        .trust-lock { font-size: 1.3rem; line-height: 1; }
-        .trust-card h2 { font-size: 1.02rem; margin-bottom: 2px; }
-        .trust-card .trust-sub { color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; }
-        .trust-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.65; }
-        .method-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
-        .method-chips span { font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 999px; padding: 4px 9px; }
-        .sandbox-note { margin-top: 14px; padding: 10px 12px; border: 1px dashed rgba(245,158,11,0.6); border-radius: 10px; background: rgba(245,158,11,0.08); color: #fbbf24; font-size: 0.76rem; line-height: 1.55; }
-        .sandbox-note[hidden] { display: none; }
-
-        .impact-card { margin-top: 18px; }
-        .impact-card h3 { font-size: 0.95rem; margin-bottom: 12px; }
-        .impact-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-        .impact-card li { display: flex; gap: 9px; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.55; }
-        .impact-card li::before { content: '•'; color: var(--accent); font-weight: 900; }
-        .side-link { display: block; margin-top: 18px; text-align: center; color: var(--accent); font-size: 0.82rem; font-weight: 700; line-height: 1.6; }
-
-        @media (max-width: 840px) {
-            .checkout-grid { grid-template-columns: 1fr; }
-            .amount-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
         @media (max-width: 560px) {
-            .field-grid { grid-template-columns: 1fr; }
-            .field.full { grid-column: auto; }
-            .checkout-card, .trust-card, .impact-card { padding: 20px; }
-            .status-panel { flex-direction: column; }
+            .donate-card { padding: 20px; }
+            .donate-steps { padding: 22px; }
+            .free-note { flex-direction: column; }
         }
     </style>
     <meta name="theme-color" content="#7c3aed">
@@ -131,88 +92,78 @@
         <div class="container">
             <div class="donate-badge">💜 Optional support</div>
             <h1>Support the <span class="gradient-text">work</span></h1>
-            <p>If something I built or wrote helped you, you can buy me a coffee through a secure checkout. It is completely optional — the work stays free either way.</p>
+            <p>If something I built or wrote helped you, you can send support directly through bKash, Nagad, or Rocket. It is completely optional — the work stays free either way.</p>
         </div>
     </section>
 
     <section class="donate-section">
         <div class="container">
-            <div id="status-panel" class="status-panel" hidden role="status" aria-live="polite"></div>
+            <div class="free-note">
+                <span class="free-icon" aria-hidden="true">💸</span>
+                <span><strong>No payment gateway, no commission.</strong> This is a direct transfer to my personal wallet, so there is no checkout fee. bKash, Nagad, or Rocket may apply their own app charges.</span>
+            </div>
 
-            <div id="checkout-grid" class="checkout-grid">
-                <div class="checkout-card">
-                    <h2>Make a donation</h2>
-                    <p class="checkout-sub">Choose an amount and continue to the SSLCommerz hosted checkout. You can pay with bKash, Nagad, Rocket, card, or bank.</p>
+            <div class="donate-grid">
 
-                    <form id="donate-form" novalidate>
-                        <fieldset class="amount-fieldset">
-                            <legend>Choose an amount</legend>
-                            <div class="amount-presets" role="group" aria-label="Preset donation amounts">
-                                <button class="amount-btn" type="button" data-amount="100" aria-pressed="false">৳100</button>
-                                <button class="amount-btn" type="button" data-amount="250" aria-pressed="true">৳250</button>
-                                <button class="amount-btn" type="button" data-amount="500" aria-pressed="false">৳500</button>
-                                <button class="amount-btn" type="button" data-amount="1000" aria-pressed="false">৳1,000</button>
-                            </div>
-                            <label class="amount-custom-label" for="amount">Or enter a custom amount (BDT)</label>
-                            <div class="amount-input-wrap">
-                                <span aria-hidden="true">৳</span>
-                                <input id="amount" name="amount" type="number" inputmode="decimal" min="10" max="500000" step="0.01" value="250" required aria-describedby="amount-help">
-                            </div>
-                            <p class="amount-help" id="amount-help">Minimum ৳10. Maximum ৳500,000. The gateway confirms the exact amount.</p>
-                        </fieldset>
-
-                        <div class="field-grid">
-                            <div class="field">
-                                <label for="name">Full name</label>
-                                <input id="name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Your name" required>
-                            </div>
-                            <div class="field">
-                                <label for="email">Email</label>
-                                <input id="email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="you@example.com" required>
-                            </div>
-                            <div class="field full">
-                                <label for="phone">Phone</label>
-                                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+880 1XXX-XXXXXX" required>
-                            </div>
-                        </div>
-
-                        <button class="pay-submit" id="pay-btn" type="submit">Continue to secure checkout →</button>
-                        <p class="form-note">Payments are processed by SSLCommerz. This site never sees or stores your card, bKash, Nagad, or Rocket credentials.</p>
-                        <div class="form-error" id="form-error" role="alert" aria-live="polite"></div>
-                    </form>
-                </div>
-
-                <aside>
-                    <div class="trust-card">
-                        <div class="trust-head">
-                            <span class="trust-lock" aria-hidden="true">🔒</span>
-                            <div>
-                                <h2>Secure checkout</h2>
-                                <div class="trust-sub">Powered by SSLCommerz</div>
-                            </div>
-                        </div>
-                        <p>SSLCommerz is a licensed payment gateway in Bangladesh. Your payment details are entered on its hosted page, not here.</p>
-                        <div class="method-chips" aria-label="Payment methods available">
-                            <span>bKash</span>
-                            <span>Nagad</span>
-                            <span>Rocket</span>
-                            <span>Visa / Mastercard</span>
-                            <span>Bank</span>
-                        </div>
-                        <div class="sandbox-note" id="sandbox-note" hidden></div>
+                <article class="donate-card primary" style="--pay:#e2136e;">
+                    <div class="pay-head">
+                        <span class="pay-logo">bKash</span>
+                        <span class="pay-type">Primary</span>
                     </div>
+                    <div class="pay-number" id="num-bkash">01911572117</div>
+                    <div class="pay-name">+880 1911-572117</div>
+                    <button class="pay-copy" type="button" data-number="01911572117">📋 Copy bKash number</button>
+                    <p class="pay-hint">Open the bKash app → <strong>Send Money</strong> → enter this number and amount.</p>
+                </article>
 
-                    <div class="impact-card">
-                        <h3>What your support does</h3>
-                        <ul>
-                            <li>Keeps the portfolio and open-source work maintained.</li>
-                            <li>Covers hosting, domains, and small hardware costs.</li>
-                            <li>Makes room for more free notes and experiments.</li>
-                        </ul>
+                <article class="donate-card" style="--pay:#f2711c;">
+                    <div class="pay-head">
+                        <span class="pay-logo">Nagad</span>
+                        <span class="pay-type">Send Money</span>
                     </div>
+                    <div class="pay-number" id="num-nagad">01911572117</div>
+                    <div class="pay-name">+880 1911-572117</div>
+                    <button class="pay-copy" type="button" data-number="01911572117">📋 Copy Nagad number</button>
+                    <p class="pay-hint">Open the Nagad app → <strong>Send Money</strong> → enter this number and amount.</p>
+                </article>
 
-                    <a class="side-link" href="contact.html">Prefer to hire or collaborate? Let's talk →</a>
-                </aside>
+                <article class="donate-card" style="--pay:#8c3494;">
+                    <div class="pay-head">
+                        <span class="pay-logo">Rocket</span>
+                        <span class="pay-type">Send Money</span>
+                    </div>
+                    <div class="pay-number" id="num-rocket">01911572117</div>
+                    <div class="pay-name">+880 1911-572117</div>
+                    <button class="pay-copy" type="button" data-number="01911572117">📋 Copy Rocket number</button>
+                    <p class="pay-hint">Open the Rocket app → <strong>Send Money</strong> → enter this number and amount. Confirm the account name/check digit in the app before sending.</p>
+                </article>
+
+            </div>
+
+            <div class="donate-steps">
+                <h2>How it works</h2>
+                <ol>
+                    <li>Open your <strong>bKash, Nagad, or Rocket</strong> app.</li>
+                    <li>Choose <strong>Send Money</strong>.</li>
+                    <li>Paste the number above, enter the amount, and confirm with your PIN.</li>
+                    <li>That's it — thank you for the support. 🙏</li>
+                </ol>
+            </div>
+
+            <div class="receipt-note">
+                Want an acknowledgment? After sending, email the transaction ID to
+                <a href="mailto:prosunsajal123@gmail.com?subject=Donation%20sent&amp;body=Hi%20Prosun%2C%0A%0AI%20sent%20a%20donation%20via%20bKash%2FNagad%2FRocket.%0ATransaction%20ID%3A%20%0AAmount%3A%20">prosunsajal123@gmail.com</a>.
+                It is optional — no receipt is generated automatically.
+            </div>
+
+            <p class="donate-note">
+                These are personal accounts, not a merchant checkout. No card details or auto-debit are involved.
+                Please double-check the number and account name before confirming a transfer. Donations are voluntary and non-refundable.
+            </p>
+
+            <div class="donate-thanks">
+                <p>Prefer to collaborate or hire instead?</p>
+                <a class="btn btn-primary" href="contact.html">Work with me →</a>
             </div>
         </div>
     </section>
@@ -251,185 +202,41 @@
     </footer>
 
     <script>
-    (function () {
-        var form = document.getElementById('donate-form');
-        var amountInput = document.getElementById('amount');
-        var nameInput = document.getElementById('name');
-        var emailInput = document.getElementById('email');
-        var phoneInput = document.getElementById('phone');
-        var payBtn = document.getElementById('pay-btn');
-        var formError = document.getElementById('form-error');
-        var statusPanel = document.getElementById('status-panel');
-        var checkoutGrid = document.getElementById('checkout-grid');
-        var sandboxNote = document.getElementById('sandbox-note');
-        var presets = Array.prototype.slice.call(document.querySelectorAll('.amount-btn'));
-        var submitting = false;
-
-        function clearError() {
-            formError.textContent = '';
-        }
-
-        function showError(message) {
-            formError.textContent = message;
-            formError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        function syncPresets() {
-            var current = Number(amountInput.value);
-            presets.forEach(function (button) {
-                button.setAttribute('aria-pressed', String(Number(button.getAttribute('data-amount')) === current));
-            });
-        }
-
-        presets.forEach(function (button) {
-            button.addEventListener('click', function () {
-                amountInput.value = button.getAttribute('data-amount');
-                syncPresets();
-                clearError();
-            });
-        });
-        amountInput.addEventListener('input', function () {
-            syncPresets();
-            clearError();
-        });
-
-        function formatAmount(value) {
-            var number = Number(value);
-            if (!isFinite(number)) return '';
-            return number.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-
-        function showStatus(kind, title, message, detail) {
-            statusPanel.hidden = false;
-            statusPanel.className = 'status-panel ' + kind + ' dx-reveal dx-visible';
-            statusPanel.innerHTML = '<div class="status-icon" aria-hidden="true"></div><div class="status-copy"><h2></h2><p class="status-message"></p><p class="status-detail" hidden></p><div class="status-actions"><a class="status-action-primary" href="index.html">Back home →</a><a href="donate.html">Make another donation</a></div></div>';
-            statusPanel.querySelector('.status-icon').textContent = kind === 'success' ? '✓' : (kind === 'cancel' ? '×' : '!');
-            statusPanel.querySelector('h2').textContent = title;
-            statusPanel.querySelector('.status-message').textContent = message;
-            if (detail) {
-                var detailEl = statusPanel.querySelector('.status-detail');
-                detailEl.hidden = false;
-                detailEl.textContent = detail;
-            }
-            if (kind === 'success') {
-                statusPanel.querySelector('.status-action-primary').textContent = 'Back home →';
-                checkoutGrid.hidden = true;
-            }
-            window.setTimeout(function () {
-                var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                statusPanel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-            }, 80);
-        }
-
-        function applyStatusFromUrl() {
-            var params = new URLSearchParams(window.location.search);
-            var status = params.get('status');
-            if (!status) return;
-
-            if (status === 'success') {
-                var amount = Number(params.get('amount'));
-                var tran = params.get('tran') || '';
-                var amountText = isFinite(amount) && amount > 0 ? '৳' + formatAmount(amount) + ' BDT' : 'your donation';
-                showStatus(
-                    'success',
-                    'Thank you — payment validated',
-                    'Your support means a lot. The gateway confirmed ' + amountText + '.',
-                    tran ? 'Transaction: ' + tran : ''
-                );
-                checkoutGrid.hidden = true;
-            } else if (status === 'cancel') {
-                showStatus(
-                    'cancel',
-                    'Checkout cancelled',
-                    'No payment was taken. You can try again whenever you are ready.',
-                    params.get('tran') ? 'Transaction: ' + params.get('tran') : ''
-                );
-            } else if (status === 'fail') {
-                var reason = params.get('reason') || '';
-                var message = 'The payment was not completed. No donation was recorded.';
-                if (reason === 'validation') {
-                    message = 'We could not verify this payment. If money left your account, contact me with the transaction ID below.';
-                } else if (reason === 'unexpected') {
-                    message = 'Something went wrong while confirming the payment. If you were charged, contact me with the transaction ID below.';
-                }
-                showStatus('fail', 'Payment could not be completed', message, params.get('tran') ? 'Transaction: ' + params.get('tran') : '');
-            }
-        }
-
-        function loadConfig() {
-            fetch('/api/donate/config', { headers: { Accept: 'application/json' } })
-                .then(function (response) { return response.json(); })
-                .then(function (config) {
-                    if (!config || config.configured !== false) {
-                        if (config && config.sandbox) {
-                            sandboxNote.hidden = false;
-                            sandboxNote.textContent = 'Test mode is active: no real money moves. Use SSLCommerz sandbox credentials — card 4111 1111 1111 1111, expiry 12/26, CVV 111, OTP 111111.';
-                        }
-                        return;
-                    }
-                    sandboxNote.hidden = false;
-                    sandboxNote.textContent = 'Donation checkout is not configured yet. Please use the contact page if you need to reach me.';
-                    payBtn.disabled = true;
-                })
-                .catch(function () {});
-        }
-
-        form.addEventListener('submit', function (event) {
-            event.preventDefault();
-            if (submitting) return;
-            clearError();
-
-            if (!form.reportValidity()) return;
-
-            var amount = Number(amountInput.value);
-            if (!isFinite(amount) || amount < 10 || amount > 500000) {
-                showError('Enter a donation amount between ৳10 and ৳500,000.');
-                amountInput.focus();
-                return;
-            }
-
-            var payload = {
-                amount: Math.round(amount * 100) / 100,
-                name: nameInput.value.trim(),
-                email: emailInput.value.trim(),
-                phone: phoneInput.value.trim()
+    document.querySelectorAll('.pay-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var number = btn.getAttribute('data-number');
+            var original = btn.textContent;
+            var flash = function (label) {
+                btn.textContent = label;
+                btn.classList.add('copied');
+                window.setTimeout(function () {
+                    btn.textContent = original;
+                    btn.classList.remove('copied');
+                }, 1600);
             };
-
-            submitting = true;
-            payBtn.disabled = true;
-            payBtn.textContent = 'Starting secure checkout…';
-
-            fetch('/api/donate/init', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json'
-                },
-                body: JSON.stringify(payload)
-            })
-                .then(function (response) {
-                    return response.json().catch(function () { return {}; }).then(function (data) {
-                        if (!response.ok || !data.url) {
-                            throw new Error(data.error || 'Could not start the payment. Please try again.');
-                        }
-                        return data;
-                    });
-                })
-                .then(function (data) {
-                    window.location.assign(data.url);
-                })
-                .catch(function (error) {
-                    submitting = false;
-                    payBtn.disabled = false;
-                    payBtn.textContent = 'Continue to secure checkout →';
-                    showError(error.message || 'Could not start the payment. Please try again.');
-                });
+            var fallback = function () {
+                try {
+                    var ta = document.createElement('textarea');
+                    ta.value = number;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    var ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    flash(ok ? '✅ Copied' : '⚠️ Copy manually');
+                } catch (e) {
+                    flash('⚠️ Copy manually');
+                }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(number).then(function () { flash('✅ Copied'); }).catch(fallback);
+            } else {
+                fallback();
+            }
         });
-
-        syncPresets();
-        applyStatusFromUrl();
-        loadConfig();
-    })();
+    });
     </script>
     <script src="script.js"></script>
 </body>

@@ -3947,7 +3947,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 { id: 'notes', label: 'Read Notes & Writing', group: 'Navigation', icon: '📝', action: () => window.location.href = root + 'blog.html' },
                 { id: 'now', label: 'See What I am Doing Now', group: 'Navigation', icon: '📍', action: () => window.location.href = root + 'now.html' },
                 { id: 'resume', label: 'View / Print Resume', group: 'Navigation', icon: '📄', action: () => window.location.href = root + 'resume.html' },
-                { id: 'support', label: 'Support the Work (SSLCommerz)', group: 'Navigation', icon: '💜', action: () => window.location.href = root + 'donate.html' },
+                { id: 'support', label: 'Support the Work (bKash / Nagad / Rocket)', group: 'Navigation', icon: '💜', action: () => window.location.href = root + 'donate.html' },
                 { id: 'post-api', label: 'Note: APIs that survive real traffic', group: 'Notes', icon: '🔌', action: () => window.location.href = root + 'post.html?slug=api-traffic' },
                 { id: 'post-ai', label: 'Note: Practical AI features users keep', group: 'Notes', icon: '🤖', action: () => window.location.href = root + 'post.html?slug=practical-ai' },
                 { id: 'post-cubesat', label: 'Note: CubeSat power budgets', group: 'Notes', icon: '🛰️', action: () => window.location.href = root + 'post.html?slug=cubesat-power' },
