@@ -9,7 +9,6 @@ const ASSETS = [
   '/now.html',
   '/resume.html',
   '/post.html',
-  '/donate.html',
   '/404.html',
   '/feed.xml',
   '/styles.css',
