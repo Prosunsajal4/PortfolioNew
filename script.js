@@ -33,6 +33,41 @@ if (hamburger) {
 }
 
 // ========================================
+// Sliding Nav Indicator
+// ========================================
+if (navLinks) {
+    const indicator = document.createElement('span');
+    indicator.className = 'nav-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    navLinks.appendChild(indicator);
+
+    const navItems = Array.from(navLinks.querySelectorAll('a'));
+    const activeItem = navItems.find(link => link.classList.contains('active')) || navItems[0];
+
+    const moveIndicator = (link) => {
+        if (!link) {
+            indicator.style.opacity = '0';
+            return;
+        }
+        indicator.style.opacity = '1';
+        indicator.style.width = (link.offsetWidth + 12) + 'px';
+        indicator.style.transform = `translate(${link.offsetLeft - 6}px, -50%)`;
+    };
+
+    requestAnimationFrame(() => moveIndicator(activeItem));
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => moveIndicator(activeItem));
+    }
+
+    navItems.forEach(link => {
+        link.addEventListener('mouseenter', () => moveIndicator(link));
+        link.addEventListener('focus', () => moveIndicator(link));
+    });
+    navLinks.addEventListener('mouseleave', () => moveIndicator(activeItem));
+    window.addEventListener('resize', () => moveIndicator(activeItem));
+}
+
+// ========================================
 // Intersection Observer - Fade In Animations
 // ========================================
 const observerOptions = {
@@ -2069,6 +2104,9 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                         <button class="dx-reset" type="button">Reset</button>
                         <button class="dx-peek" type="button" aria-label="Hold to preview the original design">Peek original</button>
                         <button class="dx-copy-style" type="button">Copy style</button>
+                        <button class="dx-export" type="button" aria-label="Export the current theme as a JSON file">Export</button>
+                        <button class="dx-import" type="button" aria-label="Import a theme JSON file">Import</button>
+                        <input class="dx-import-file" type="file" accept="application/json,.json" hidden>
                     </div>
                     <span class="dx-saved">Saved in this browser</span>
                 </div>
@@ -2212,6 +2250,35 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
 
             const copyBtn = this.panel.querySelector('.dx-copy-style');
             if (copyBtn) copyBtn.addEventListener('click', () => this.copyStyle());
+
+            const themeExportBtn = this.panel.querySelector('.dx-export');
+            if (themeExportBtn) themeExportBtn.addEventListener('click', () => this.exportTheme());
+
+            const themeImportBtn = this.panel.querySelector('.dx-import');
+            const themeImportFile = this.panel.querySelector('.dx-import-file');
+            if (themeImportBtn && themeImportFile) {
+                themeImportBtn.addEventListener('click', () => themeImportFile.click());
+                themeImportFile.addEventListener('change', () => {
+                    const file = themeImportFile.files && themeImportFile.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        try {
+                            const state = JSON.parse(String(reader.result));
+                            this.applyState(state);
+                            this.toast('Theme imported');
+                        } catch (e) {
+                            this.toast('That file is not valid theme JSON');
+                        }
+                        themeImportFile.value = '';
+                    };
+                    reader.onerror = () => {
+                        this.toast('Could not read that file');
+                        themeImportFile.value = '';
+                    };
+                    reader.readAsText(file);
+                });
+            }
         },
 
         bindReactivity() {
@@ -2905,6 +2972,20 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             };
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback);
             else fallback();
+        },
+
+        exportTheme() {
+            const data = JSON.stringify(this.captureState(), null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'prosun-theme.json';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+            this.toast('Theme exported as JSON');
         },
 
         toast(message) {
