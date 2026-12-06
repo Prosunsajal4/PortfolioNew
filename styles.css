@@ -3937,17 +3937,17 @@ body { transition: background-color 0.35s ease, color 0.35s ease; }
     --site-width: 1200px;
 }
 
-html[data-font="serif"] { --site-font: Georgia, 'Times New Roman', serif; }
-html[data-font="mono"] { --site-font: 'Courier New', Courier, ui-monospace, monospace; }
-html[data-font="rounded"] { --site-font: 'Trebuchet MS', 'Arial Rounded MT Bold', Verdana, sans-serif; }
+html[data-font="serif"] { --site-font: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+html[data-font="mono"] { --site-font: 'JetBrains Mono', 'Courier New', Courier, ui-monospace, monospace; }
+html[data-font="rounded"] { --site-font: 'Quicksand', 'Trebuchet MS', Verdana, sans-serif; }
 
-html[data-scale="small"] { font-size: 15px; }
+html[data-scale="small"] { font-size: 14px; }
 html[data-scale="normal"] { font-size: 16px; }
-html[data-scale="large"] { font-size: 17px; }
-html[data-scale="xlarge"] { font-size: 18.5px; }
+html[data-scale="large"] { font-size: 18.5px; }
+html[data-scale="xlarge"] { font-size: 21px; }
 
-html[data-font="display"] { --site-font: Impact, 'Arial Black', 'Helvetica Neue', sans-serif; }
-html[data-font="handwritten"] { --site-font: 'Brush Script MT', 'Segoe Script', cursive; }
+html[data-font="display"] { --site-font: 'Space Grotesk', Impact, 'Arial Black', sans-serif; }
+html[data-font="handwritten"] { --site-font: 'Caveat', 'Brush Script MT', 'Segoe Script', cursive; }
 
 html[data-heading="smallcaps"] h1, html[data-heading="smallcaps"] h2, html[data-heading="smallcaps"] h3 { font-variant: small-caps; letter-spacing: 0.04em; }
 
@@ -5469,4 +5469,56 @@ button:focus-visible,
 }
 @media (max-width: 560px) {
     .footer-content { grid-template-columns: 1fr; }
+}
+
+/* Light themes — day/night variety for Shuffle and the palette picker */
+[data-theme="porcelain"] {
+    --bg-primary: #faf8f5;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f1ece5;
+    --bg-card: #ffffff;
+    --text-primary: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
+    --accent: #7c3aed;
+    --accent-light: #a78bfa;
+    --accent-glow: rgba(124, 58, 237, 0.22);
+    --border: #e7e0d6;
+    --gradient-1: linear-gradient(135deg, #7c3aed, #ec4899);
+    --gradient-2: linear-gradient(135deg, #ec4899, #7c3aed);
+    --shadow-accent: 0 4px 30px rgba(124, 58, 237, 0.18);
+}
+
+[data-theme="sky"] {
+    --bg-primary: #f4f9fd;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e6f1f9;
+    --bg-card: #ffffff;
+    --text-primary: #0c2233;
+    --text-secondary: #3d5a73;
+    --text-muted: #8aa5ba;
+    --accent: #0284c7;
+    --accent-light: #38bdf8;
+    --accent-glow: rgba(2, 132, 199, 0.22);
+    --border: #dbeaf5;
+    --gradient-1: linear-gradient(135deg, #0284c7, #06b6d4);
+    --gradient-2: linear-gradient(135deg, #06b6d4, #0284c7);
+    --shadow-accent: 0 4px 30px rgba(2, 132, 199, 0.18);
+}
+
+[data-theme="blossom"] {
+    --bg-primary: #fdf6f4;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #fbeae6;
+    --bg-card: #ffffff;
+    --text-primary: #2d1a1e;
+    --text-secondary: #6d4a52;
+    --text-muted: #b08d94;
+    --accent: #db2777;
+    --accent-light: #f472b6;
+    --accent-glow: rgba(219, 39, 119, 0.22);
+    --border: #f3dcd8;
+    --gradient-1: linear-gradient(135deg, #db2777, #fb923c);
+    --gradient-2: linear-gradient(135deg, #fb923c, #db2777);
+    --shadow-accent: 0 4px 30px rgba(219, 39, 119, 0.18);
 }

@@ -1528,7 +1528,10 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             { id: 'ember', name: 'Ember', swatch: ['#ea580c', '#fb7185', '#150a06'] },
             { id: 'sapphire', name: 'Sapphire', swatch: ['#0ea5e9', '#7dd3fc', '#051420'] },
             { id: 'crimson', name: 'Crimson', swatch: ['#dc2626', '#f87171', '#160608'] },
-            { id: 'amber', name: 'Amber', swatch: ['#d97706', '#fcd34d', '#160e04'] }
+            { id: 'amber', name: 'Amber', swatch: ['#d97706', '#fcd34d', '#160e04'] },
+            { id: 'porcelain', name: 'Porcelain', swatch: ['#7c3aed', '#ec4899', '#faf8f5'] },
+            { id: 'sky', name: 'Sky', swatch: ['#0284c7', '#22d3ee', '#f4f9fd'] },
+            { id: 'blossom', name: 'Blossom', swatch: ['#db2777', '#fb923c', '#fdf6f4'] }
         ],
 
         sfx: true,
@@ -1597,6 +1600,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         },
 
         init() {
+            this.loadStudioFonts();
             this.buildDock();
             this.buildEffects();
             this.buildPanel();
@@ -1623,6 +1627,15 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     }).catch(() => {});
                 });
             }
+        },
+
+        loadStudioFonts() {
+            if (document.getElementById('dx-fonts')) return;
+            const link = document.createElement('link');
+            link.id = 'dx-fonts';
+            link.rel = 'stylesheet';
+            link.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Quicksand:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap';
+            document.head.appendChild(link);
         },
 
         initA11y() {
@@ -2719,6 +2732,12 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
 
         shuffle() {
             const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+            const pickDiff = (arr, current) => {
+                let value = pick(arr);
+                let guard = 0;
+                while (value === current && guard++ < 10) value = pick(arr);
+                return value;
+            };
             document.body.classList.add('dx-shuffling');
             this.clearCustomAccent(true);
             window.setTimeout(() => {
@@ -2733,8 +2752,8 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     this.shuffleOverlay.classList.remove('active');
                 }, 420);
             }
-            this.setTheme(pick(this.presets.map(p => p.id)), true);
-            this.setBackground(pick(['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'mesh', 'particles', 'noise', 'matrix', 'numbers', 'glitter', 'tunnel', 'galaxy', 'rain', 'snow', 'bokeh', 'fireworks', 'dna', 'hex', 'circuit', 'none']), true);
+            this.setTheme(pickDiff(this.presets.map(p => p.id), this.theme), true);
+            this.setBackground(pickDiff(['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'mesh', 'particles', 'noise', 'matrix', 'numbers', 'glitter', 'tunnel', 'galaxy', 'rain', 'snow', 'bokeh', 'fireworks', 'dna', 'hex', 'circuit', 'none'], this.bg), true);
             this.setInteraction(pick(['classic', 'magnetic', 'spotlight', 'ripple']), true);
             this.setFlow(pick(['cinematic', 'smooth', 'snappy', 'bounce', 'glide', 'elastic']), true);
             this.setParallax(Math.random() > 0.5, true);
@@ -2742,7 +2761,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.setReactivity(pick(['off', 'subtle', 'full']), true);
             this.setPerf(Math.random() > 0.85 ? 'lite' : 'full', true);
             this.setMotion(pick(['full', 'reduced', 'off']), true);
-            this.setDensity(pick(['compact', 'comfortable', 'spacious', 'ultra']), true);
+            this.setDensity(pickDiff(['compact', 'comfortable', 'spacious', 'ultra'], this.density), true);
             this.setInteraction(pick(['classic', 'magnetic', 'spotlight', 'ripple', 'trail']), true);
             this.setA11y(pick(['default', 'default', 'larger']), true);
             this.setBgIntensity(Math.floor(Math.random() * 61) + 20, true);
@@ -2763,14 +2782,15 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 speed: ['slow', 'normal', 'fast', 'instant'],
                 cursor: ['default', 'glow', 'trail']
             };
-            Object.keys(axisOptions).forEach(k => this.setStyle(k, pick(axisOptions[k]), true));
+            Object.keys(axisOptions).forEach(k => this.setStyle(k, pickDiff(axisOptions[k], this.styles[k]), true));
             this.mode = 'original';
             document.documentElement.setAttribute('data-mode', 'original');
             this.updateModeChips('original');
             try { localStorage.setItem('pm_mode', 'original'); } catch (e) {}
             this.updateTokens();
             this.shuffleContent();
-            this.toast('Shuffled a fresh look');
+            const preset = this.presets.find(p => p.id === this.theme);
+            this.toast(`Shuffled → ${preset ? preset.name : this.theme} · ${this.styles.font}`);
             try { if (this.sfx && typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playChord(); } catch (e) {}
         },
 
