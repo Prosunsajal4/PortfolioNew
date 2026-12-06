@@ -5130,3 +5130,45 @@ body.dx-focus-mode main {
         }
     }
 }
+
+/* ============================================
+   ACCESSIBILITY & PRINT
+   ============================================ */
+
+/* Clear keyboard focus on interactive elements. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Printing: keep pages readable on paper. */
+@media print {
+    .navbar, .footer, .dx-dock, .dx-studio, .cyber-terminal, .cmd-palette,
+    .bg-orbs, .orb, #matrix-canvas, .scroll-progress-bar, .hamburger,
+    .nav-search-btn, .dx-toast, .hero-code-panel, .hero-image {
+        display: none !important;
+    }
+    body {
+        background: #fff !important;
+        color: #111 !important;
+    }
+    h1, h2, h3, h4, p, li, span, a, strong, em, dt, dd, code {
+        color: #111 !important;
+    }
+    .gradient-text {
+        background: none !important;
+        -webkit-text-fill-color: #111 !important;
+        color: #111 !important;
+    }
+    .blog-card, .project-card, .feature-card, .bento-card,
+    .philosophy-card, .research-card, .about-stat, .stat-item, [class*="card"] {
+        background: #fff !important;
+        border-color: #ccc !important;
+        box-shadow: none !important;
+    }
+    a { text-decoration: underline; }
+    section { padding-top: 0 !important; }
+}

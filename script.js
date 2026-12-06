@@ -65,6 +65,10 @@ if (navLinks) {
     });
     navLinks.addEventListener('mouseleave', () => moveIndicator(activeItem));
     window.addEventListener('resize', () => moveIndicator(activeItem));
+
+    navItems
+        .filter(link => link.classList.contains('active'))
+        .forEach(link => link.setAttribute('aria-current', 'page'));
 }
 
 // ========================================
