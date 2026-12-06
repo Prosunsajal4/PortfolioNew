@@ -34,6 +34,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   // Live data: never serve API responses from the cache.
   if (url.origin === self.location.origin && url.pathname.startsWith('/api/')) return;
+  // Third-party assets (fonts, etc.): leave them to the browser.
+  if (url.origin !== self.location.origin) return;
 
   const isHTML = event.request.mode === 'navigate' ||
     (event.request.headers.get('accept') || '').includes('text/html');
