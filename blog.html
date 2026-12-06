@@ -34,6 +34,16 @@
         .blog-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--text-secondary); font-size: 0.78rem; margin-bottom: 12px; }
         .blog-meta .sep { opacity: 0.5; }
         .blog-hero .rss { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+        .blog-tools { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin: 6px 0 26px; }
+        .blog-search { display: flex; align-items: center; gap: 8px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 999px; padding: 9px 16px; flex: 1 1 260px; max-width: 380px; transition: border-color 0.2s ease; }
+        .blog-search:focus-within { border-color: var(--accent); }
+        .blog-search input { background: transparent; border: none; outline: none; color: var(--text-primary); font-family: inherit; font-size: 0.92rem; width: 100%; }
+        .blog-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+        .bfilter { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 999px; padding: 7px 16px; color: var(--text-secondary); font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+        .bfilter:hover { border-color: var(--accent); color: var(--text-primary); }
+        .bfilter.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .blog-card[hidden] { display: none; }
+        .blog-empty { text-align: center; color: var(--text-secondary); padding: 10px 0 80px; }
     </style>
     <meta name="theme-color" content="#7c3aed">
 </head>
@@ -71,6 +81,20 @@
 
     <section>
         <div class="container">
+            <div class="blog-tools">
+                <label class="blog-search">
+                    <span aria-hidden="true">🔍</span>
+                    <input id="blog-search" type="search" placeholder="Search notes…" autocomplete="off" aria-label="Search notes">
+                </label>
+                <div class="blog-filter" id="blog-filter" role="group" aria-label="Filter notes by topic">
+                    <button class="bfilter active" type="button" data-tag="all">All</button>
+                    <button class="bfilter" type="button" data-tag="Full-Stack">Full-Stack</button>
+                    <button class="bfilter" type="button" data-tag="AI">AI</button>
+                    <button class="bfilter" type="button" data-tag="Aerospace">Aerospace</button>
+                    <button class="bfilter" type="button" data-tag="Performance">Performance</button>
+                </div>
+            </div>
+            <p class="blog-empty" id="blog-empty" hidden>No notes match that yet — try another word or topic.</p>
             <div class="blog-grid">
                 <article class="blog-card">
                     <span class="tag">Full-Stack</span>
@@ -112,6 +136,42 @@
         </div>
     </footer>
 
+    <script>
+    (function () {
+        const cards = Array.from(document.querySelectorAll('.blog-card'));
+        const search = document.getElementById('blog-search');
+        const filters = Array.from(document.querySelectorAll('.bfilter'));
+        const empty = document.getElementById('blog-empty');
+        let activeTag = 'all';
+
+        cards.forEach((card) => {
+            const tag = card.querySelector('.tag');
+            card.dataset.tag = tag ? tag.textContent.trim() : '';
+        });
+
+        function apply() {
+            const query = (search.value || '').toLowerCase().trim();
+            let shown = 0;
+            cards.forEach((card) => {
+                const matchesTag = activeTag === 'all' || card.dataset.tag === activeTag;
+                const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+                const visible = matchesTag && matchesQuery;
+                card.hidden = !visible;
+                if (visible) shown++;
+            });
+            empty.hidden = shown !== 0;
+        }
+
+        search.addEventListener('input', apply);
+        filters.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeTag = btn.dataset.tag;
+                filters.forEach((other) => other.classList.toggle('active', other === btn));
+                apply();
+            });
+        });
+    })();
+    </script>
     <script src="script.js"></script>
 </body>
 </html>

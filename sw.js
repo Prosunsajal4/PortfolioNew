@@ -1,4 +1,4 @@
-const CACHE = 'pm-v12';
+const CACHE = 'pm-v13';
 const ASSETS = [
   '/',
   '/index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   '/now.html',
   '/resume.html',
   '/post.html',
+  '/offline.html',
   '/404.html',
   '/feed.xml',
   '/styles.css',
@@ -46,7 +47,15 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
         }
         return response;
-      }).catch(() => caches.match(event.request))
+      }).catch(async () => {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+        if (event.request.mode === 'navigate') {
+          const offline = await caches.match('/offline.html');
+          if (offline) return offline;
+        }
+        return Response.error();
+      })
     );
     return;
   }

@@ -16,12 +16,26 @@ module.exports = async (req, res) => {
         const stars = Array.isArray(repos)
             ? repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
             : null;
+        const recent = Array.isArray(repos)
+            ? repos
+                .filter((repo) => !repo.fork && !repo.archived)
+                .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+                .slice(0, 4)
+                .map((repo) => ({
+                    name: repo.name,
+                    description: repo.description,
+                    url: repo.html_url,
+                    language: repo.language,
+                    stars: repo.stargazers_count
+                }))
+            : [];
 
         res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
         res.status(200).json({
             repos: userData ? userData.public_repos : null,
             followers: userData ? userData.followers : null,
             stars,
+            recent,
             updated: new Date().toISOString()
         });
     } catch (error) {

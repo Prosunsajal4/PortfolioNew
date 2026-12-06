@@ -161,6 +161,15 @@
     .mega-cta h2 { font-size: clamp(2rem,5vw,3.8rem); font-weight: 900; letter-spacing: -0.03em; margin-bottom: 16px; }
     .mega-cta p { color: var(--text-muted); font-size: 1.05rem; max-width: 500px; margin: 0 auto 32px; }
     .mega-cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* Recently updated GitHub repos */
+    .gh-recent { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 18px; }
+    .gh-repo { display: block; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 16px 18px; text-decoration: none; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .gh-repo:hover { border-color: rgba(139,92,246,0.4); transform: translateY(-2px); }
+    .gh-repo-name { font-weight: 700; color: var(--text-primary); font-size: 0.95rem; }
+    .gh-repo-desc { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.55; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .gh-repo-meta { display: flex; gap: 14px; margin-top: 10px; font-size: 0.72rem; color: var(--text-muted); }
+    .gh-repo-lang::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 5px; }
     </style>
     <meta name="theme-color" content="#7c3aed">
 </head>
@@ -542,6 +551,7 @@
                     <div style="color:var(--text-secondary);font-size:0.85rem;margin-top:6px;">@Prosunsajal4</div>
                 </div>
             </div>
+            <div class="gh-recent" id="gh-recent" aria-label="Recently updated repositories" hidden></div>
         </div>
     </section>
 
@@ -634,6 +644,47 @@
             set('gh-repos', data.repos);
             set('gh-followers', data.followers);
             set('gh-stars', data.stars);
+
+            const recentEl = document.getElementById('gh-recent');
+            if (recentEl && Array.isArray(data.recent) && data.recent.length) {
+                data.recent.forEach((repo) => {
+                    const link = document.createElement('a');
+                    link.className = 'gh-repo';
+                    link.href = repo.url;
+                    link.target = '_blank';
+                    link.rel = 'noopener';
+
+                    const name = document.createElement('div');
+                    name.className = 'gh-repo-name';
+                    name.textContent = repo.name;
+                    link.appendChild(name);
+
+                    if (repo.description) {
+                        const desc = document.createElement('div');
+                        desc.className = 'gh-repo-desc';
+                        desc.textContent = repo.description;
+                        link.appendChild(desc);
+                    }
+
+                    const meta = document.createElement('div');
+                    meta.className = 'gh-repo-meta';
+                    if (repo.language) {
+                        const lang = document.createElement('span');
+                        lang.className = 'gh-repo-lang';
+                        lang.textContent = repo.language;
+                        meta.appendChild(lang);
+                    }
+                    if (repo.stars != null) {
+                        const stars = document.createElement('span');
+                        stars.textContent = '★ ' + repo.stars;
+                        meta.appendChild(stars);
+                    }
+                    if (meta.childNodes.length) link.appendChild(meta);
+
+                    recentEl.appendChild(link);
+                });
+                recentEl.hidden = false;
+            }
         } catch (e) {
             // Static fallback values remain visible.
         }
