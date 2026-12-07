@@ -1,4 +1,4 @@
-const CACHE = 'pm-v20';
+const CACHE = 'pm-v21';
 const ASSETS = [
   '/',
   '/index.html',
@@ -9,11 +9,14 @@ const ASSETS = [
   '/now.html',
   '/resume.html',
   '/post.html',
+  '/lab.html',
   '/offline.html',
   '/404.html',
   '/feed.xml',
   '/styles.min.css',
-  '/script.min.js'
+  '/script.min.js',
+  '/lab.min.js',
+  '/companion.min.js'
 ];
 
 self.addEventListener('install', (event) => {

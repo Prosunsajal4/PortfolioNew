@@ -447,6 +447,91 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             }
         },
 
+        sceneEcosystem(ctx, w, h) {
+            const count = Math.max(36, Math.min(130, Math.floor((w * h) / 24000)));
+            const boids = this.ensureArray('ecoBoids', () => Array.from({ length: count }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                vx: (Math.random() - 0.5) * 2,
+                vy: (Math.random() - 0.5) * 2
+            })));
+
+            const accentHex = (getComputedStyle(document.documentElement).getPropertyValue('--accent') || '').trim().replace('#', '');
+            const rgb = accentHex.length === 6
+                ? [0, 2, 4].map(i => parseInt(accentHex.substr(i, 2), 16))
+                : [124, 58, 237];
+
+            const PERCEPTION = 56;
+            const MAX_SPEED = 1.8;
+            const MIN_SPEED = 0.6;
+
+            for (let i = 0; i < boids.length; i++) {
+                const b = boids[i];
+                let alignX = 0, alignY = 0, cohX = 0, cohY = 0, sepX = 0, sepY = 0, neighbors = 0;
+
+                for (let j = 0; j < boids.length; j++) {
+                    if (j === i) continue;
+                    const o = boids[j];
+                    const dx = b.x - o.x;
+                    const dy = b.y - o.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist > 0 && dist < PERCEPTION) {
+                        alignX += o.vx; alignY += o.vy;
+                        cohX += o.x; cohY += o.y;
+                        if (dist < 28) { sepX += dx / dist; sepY += dy / dist; }
+                        neighbors++;
+                        if (dist < 44) {
+                            ctx.strokeStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(1 - dist / 44) * 0.16})`;
+                            ctx.lineWidth = 0.7;
+                            ctx.beginPath();
+                            ctx.moveTo(b.x, b.y);
+                            ctx.lineTo(o.x, o.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                if (neighbors > 0) {
+                    alignX = (alignX / neighbors - b.vx) * 0.05;
+                    alignY = (alignY / neighbors - b.vy) * 0.05;
+                    cohX = ((cohX / neighbors) - b.x) * 0.003;
+                    cohY = ((cohY / neighbors) - b.y) * 0.003;
+                    b.vx += alignX + cohX + sepX * 0.12;
+                    b.vy += alignY + cohY + sepY * 0.12;
+                }
+
+                // Cursor gravity: gentle repulsion with a tangential swirl
+                const mdx = b.x - this.mouse.x;
+                const mdy = b.y - this.mouse.y;
+                const mDist = Math.hypot(mdx, mdy);
+                if (mDist > 0 && mDist < 130) {
+                    const force = (130 - mDist) / 130;
+                    b.vx += (mdx / mDist) * force * 0.22 + (-mdy / mDist) * force * 0.1;
+                    b.vy += (mdy / mDist) * force * 0.22 + (mdx / mDist) * force * 0.1;
+                }
+
+                // Soft bounds steering
+                if (b.x < 60) b.vx += 0.03;
+                if (b.x > w - 60) b.vx -= 0.03;
+                if (b.y < 60) b.vy += 0.03;
+                if (b.y > h - 60) b.vy -= 0.03;
+
+                const speed = Math.hypot(b.vx, b.vy);
+                if (speed > MAX_SPEED) { b.vx = b.vx / speed * MAX_SPEED; b.vy = b.vy / speed * MAX_SPEED; }
+                else if (speed > 0 && speed < MIN_SPEED) { b.vx = b.vx / speed * MIN_SPEED; b.vy = b.vy / speed * MIN_SPEED; }
+
+                b.x += b.vx;
+                b.y += b.vy;
+                if (b.x < -10) b.x = w + 10; else if (b.x > w + 10) b.x = -10;
+                if (b.y < -10) b.y = h + 10; else if (b.y > h + 10) b.y = -10;
+
+                ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.75)`;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, i % 9 === 0 ? 2.2 : 1.4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        },
+
         renderScene(bg, ctx, w, h) {
             const scenes = {
                 matrix: () => this.sceneMatrix(ctx, w, h),
@@ -460,7 +545,8 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 fireworks: () => this.sceneFireworks(ctx, w, h),
                 dna: () => this.sceneDna(ctx, w, h),
                 hex: () => this.sceneHex(ctx, w, h),
-                circuit: () => this.sceneCircuit(ctx, w, h)
+                circuit: () => this.sceneCircuit(ctx, w, h),
+                ecosystem: () => this.sceneEcosystem(ctx, w, h)
             };
             if (!scenes[bg]) return false;
             scenes[bg]();
@@ -1535,6 +1621,8 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         ],
 
         sfx: true,
+        ambience: false,
+        ambienceNodes: null,
         entrance: true,
         glow: 100,
         customHex: '7c3aed',
@@ -1781,6 +1869,15 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
 
                 <div class="dx-studio-body">
                     <section class="dx-group">
+                        <div class="dx-group-label">Experience mode</div>
+                        <div class="dx-segmented" role="group" aria-label="Experience mode">
+                            <button type="button" data-xmode="professional">Professional</button>
+                            <button type="button" data-xmode="experimental">Experimental</button>
+                            <button type="button" data-xmode="research">Research</button>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
                         <div class="dx-group-label">One-click styles</div>
                         <div class="dx-mode-row">${modeChips}</div>
                     </section>
@@ -1910,6 +2007,16 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                                 <span class="exp-slider"></span>
                             </label>
                         </div>
+                        <div class="dx-toggle-row">
+                            <div class="exp-toggle-info">
+                                <h4>Ambient sound</h4>
+                                <p>Quiet generative space pad (off by default)</p>
+                            </div>
+                            <label class="exp-switch">
+                                <input type="checkbox" class="dx-ambience-switch" ${this.ambience ? 'checked' : ''}>
+                                <span class="exp-slider"></span>
+                            </label>
+                        </div>
                     </section>
 
                     <section class="dx-group">
@@ -1936,6 +2043,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-bg="dna">DNA</button>
                             <button type="button" data-bg="hex">Hex</button>
                             <button type="button" data-bg="circuit">Circuit</button>
+                            <button type="button" data-bg="ecosystem">🌿 Ecosystem</button>
                             <button type="button" data-bg="none">None</button>
                         </div>
                     </section>
@@ -2169,6 +2277,26 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
 
             const sfxSwitch = this.panel.querySelector('.dx-sfx-switch');
             if (sfxSwitch) sfxSwitch.addEventListener('change', () => this.setSfx(sfxSwitch.checked));
+
+            const ambienceSwitch = this.panel.querySelector('.dx-ambience-switch');
+            if (ambienceSwitch) ambienceSwitch.addEventListener('change', () => this.setAmbience(ambienceSwitch.checked));
+
+            this.panel.querySelectorAll('[data-xmode]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mode = btn.dataset.xmode;
+                    if (mode === 'professional') {
+                        this.reset(true);
+                        this.setMotion('full', true);
+                        this.toast('Professional mode');
+                    } else if (mode === 'research') {
+                        this.setMode('editorial', true);
+                        this.setBackground('grid', true);
+                        this.toast('Research mode');
+                    } else {
+                        this.shuffle();
+                    }
+                });
+            });
 
             const entranceSwitch = this.panel.querySelector('.dx-entrance-switch');
             if (entranceSwitch) entranceSwitch.addEventListener('change', () => this.setEntrance(entranceSwitch.checked));
@@ -2424,6 +2552,69 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             const sw = this.panel ? this.panel.querySelector('.dx-sfx-switch') : null;
             if (sw) sw.checked = this.sfx;
             if (!silent) { try { if (this.sfx && typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setAmbience(on, silent) {
+            this.ambience = !!on;
+            const sw = this.panel ? this.panel.querySelector('.dx-ambience-switch') : null;
+            if (sw) sw.checked = this.ambience;
+            if (this.ambience) this.startAmbience();
+            else this.stopAmbience();
+            if (!silent) this.toast(this.ambience ? 'Ambience on' : 'Ambience off');
+        },
+
+        startAmbience() {
+            if (this.ambienceNodes) return;
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            const actx = new AC();
+            const master = actx.createGain();
+            master.gain.value = 0;
+            master.connect(actx.destination);
+            master.gain.linearRampToValueAtTime(0.035, actx.currentTime + 2.5);
+
+            const filter = actx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 520;
+            filter.connect(master);
+
+            const mk = (freq, type, gain) => {
+                const osc = actx.createOscillator();
+                osc.type = type;
+                osc.frequency.value = freq;
+                const node = actx.createGain();
+                node.gain.value = gain;
+                osc.connect(node);
+                node.connect(filter);
+                osc.start();
+                return osc;
+            };
+
+            const oscs = [mk(110, 'sine', 0.5), mk(164.81, 'sine', 0.32), mk(220, 'triangle', 0.12)];
+
+            const lfo = actx.createOscillator();
+            lfo.frequency.value = 0.07;
+            const lfoGain = actx.createGain();
+            lfoGain.gain.value = 140;
+            lfo.connect(lfoGain);
+            lfoGain.connect(filter.frequency);
+            lfo.start();
+
+            this.ambienceNodes = { ctx: actx, master, oscs, lfo };
+        },
+
+        stopAmbience() {
+            if (!this.ambienceNodes) return;
+            const nodes = this.ambienceNodes;
+            this.ambienceNodes = null;
+            try {
+                nodes.master.gain.linearRampToValueAtTime(0, nodes.ctx.currentTime + 0.8);
+                window.setTimeout(() => {
+                    nodes.oscs.forEach(osc => { try { osc.stop(); } catch (e) {} });
+                    try { nodes.lfo.stop(); } catch (e) {}
+                    nodes.ctx.close().catch(() => {});
+                }, 900);
+            } catch (e) {}
         },
 
         setEntrance(on, silent) {
@@ -2753,7 +2944,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 }, 420);
             }
             this.setTheme(pickDiff(this.presets.map(p => p.id), this.theme), true);
-            this.setBackground(pickDiff(['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'mesh', 'particles', 'noise', 'matrix', 'numbers', 'glitter', 'tunnel', 'galaxy', 'rain', 'snow', 'bokeh', 'fireworks', 'dna', 'hex', 'circuit', 'none'], this.bg), true);
+            this.setBackground(pickDiff(['orbs', 'grid', 'stars', 'aurora', 'waves', 'dots', 'mesh', 'particles', 'noise', 'matrix', 'numbers', 'glitter', 'tunnel', 'galaxy', 'rain', 'snow', 'bokeh', 'fireworks', 'dna', 'hex', 'circuit', 'ecosystem', 'none'], this.bg), true);
             this.setInteraction(pick(['classic', 'magnetic', 'spotlight', 'ripple']), true);
             this.setFlow(pick(['cinematic', 'smooth', 'snappy', 'bounce', 'glide', 'elastic']), true);
             this.setParallax(Math.random() > 0.5, true);
@@ -4055,6 +4246,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 { id: 'post-api', label: 'Note: APIs that survive real traffic', group: 'Notes', icon: '🔌', action: () => window.location.href = root + 'post.html?slug=api-traffic' },
                 { id: 'post-ai', label: 'Note: Practical AI features users keep', group: 'Notes', icon: '🤖', action: () => window.location.href = root + 'post.html?slug=practical-ai' },
                 { id: 'post-cubesat', label: 'Note: CubeSat power budgets', group: 'Notes', icon: '🛰️', action: () => window.location.href = root + 'post.html?slug=cubesat-power' },
+                { id: 'lab', label: 'Open Generative Lab', group: 'Playground', icon: '🧪', action: () => window.location.href = root + 'lab.html' },
                 { id: 'post-fast', label: 'Note: Making a portfolio feel instant', group: 'Notes', icon: '⚡', action: () => window.location.href = root + 'post.html?slug=portfolio-fast' },
                 { id: 'zerog', label: 'Toggle Zero-Gravity Physics (Toss Cards)', group: 'Actions', icon: '🚀', action: () => ZeroGravityEngine.toggle() },
                 { id: 'matrix', label: 'Switch Theme: Matrix Digital Rain', group: 'Themes', icon: '⚡', action: () => ExperimentLabUI.setTheme('matrix') },

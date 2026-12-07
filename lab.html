@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generative Lab | Prosun Mukherjee</title>
+    <meta name="description" content="Interactive generative art experiments and a personal-universe map of Prosun Mukherjee's projects, research, and skills.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Generative Lab | Prosun Mukherjee">
+    <meta property="og:description" content="Flow fields, strange attractors, and an explorable map of my projects and research. Everything runs live in your browser.">
+    <meta property="og:url" content="https://prosunmukherjee.vercel.app/lab.html">
+    <meta property="og:image" content="https://prosunmukherjee.vercel.app/images/profile.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://prosunmukherjee.vercel.app/lab.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.min.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <style>
+        .lab-hero { padding: 140px 0 36px; text-align: center; }
+        .lab-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 16px; }
+        .lab-hero p { max-width: 680px; margin: 0 auto; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; }
+        .lab-shell { max-width: 1080px; margin: 0 auto; padding: 0 24px 90px; }
+        .lab-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 18px; }
+        .lab-tab {
+            padding: 10px 22px; border-radius: 999px; border: 1px solid var(--border);
+            background: transparent; color: var(--text-secondary); font-family: inherit;
+            font-weight: 700; font-size: 0.88rem; cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+        .lab-tab:hover { border-color: var(--accent); color: var(--text-primary); transform: translateY(-1px); }
+        .lab-tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .lab-stage {
+            position: relative; border: 1px solid var(--border); border-radius: var(--radius-lg);
+            overflow: hidden; background: #06060c; aspect-ratio: 16 / 10;
+        }
+        .lab-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+        .lab-stage canvas:focus-visible { outline-offset: -3px; }
+        .lab-controls {
+            display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end;
+            margin-top: 18px; padding: 18px 20px; background: var(--bg-secondary);
+            border: 1px solid var(--border); border-radius: var(--radius-lg);
+        }
+        .lab-controls[hidden] { display: none; }
+        .lab-field { display: grid; gap: 6px; }
+        .lab-field label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+        .lab-field input[type="range"] { width: 170px; accent-color: var(--accent); }
+        .lab-field select {
+            padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--bg-primary); color: var(--text-primary); font-family: inherit; font-size: 0.88rem;
+        }
+        .lab-btn {
+            padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border);
+            background: transparent; color: var(--text-primary); font-family: inherit;
+            font-weight: 700; font-size: 0.84rem; cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+        .lab-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+        .lab-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .lab-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+        .lab-val { font-size: 0.78rem; color: var(--text-muted); font-family: ui-monospace, Menlo, monospace; }
+        .lab-info {
+            margin-top: 18px; padding: 20px 24px; background: var(--bg-secondary);
+            border: 1px solid var(--border); border-radius: var(--radius-lg);
+        }
+        .lab-info[hidden] { display: none; }
+        .lab-info h3 { font-size: 1.15rem; margin-bottom: 6px; }
+        .lab-info p { color: var(--text-secondary); line-height: 1.7; font-size: 0.92rem; margin-bottom: 12px; }
+        .lab-planets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+        .lab-planet-btn {
+            padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border);
+            background: transparent; color: var(--text-secondary); font-family: inherit;
+            font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .lab-planet-btn:hover, .lab-planet-btn.active { border-color: var(--accent); color: var(--text-primary); }
+        .lab-hint { color: var(--text-muted); font-size: 0.82rem; margin-top: 12px; line-height: 1.6; }
+        @media (max-width: 560px) {
+            .lab-stage { aspect-ratio: 4 / 3; }
+            .lab-field input[type="range"] { width: 140px; }
+            .lab-btns { margin-left: 0; }
+        }
+    </style>
+    <meta name="theme-color" content="#7c3aed">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">PM<span class="logo-dot">.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="blog.html">Notes</a>
+                <a href="lab.html" class="active">Lab</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <a href="contact.html" class="nav-cta">Hire Me</a>
+            <button class="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="lab-hero">
+        <div class="container">
+            <p class="section-overline">Playground</p>
+            <h1>Generative <span class="gradient-text">Lab</span></h1>
+            <p>Three small universes that run live in your browser: a flow field that reacts to your cursor, a strange attractor you can tune, and a map of my work as orbiting planets. Drag, scroll and poke everything.</p>
+        </div>
+    </section>
+
+    <main class="lab-shell">
+        <div class="lab-tabs" role="group" aria-label="Experiment">
+            <button class="lab-tab" type="button" data-lab-mode="flow" aria-pressed="true">🌊 Flow Field</button>
+            <button class="lab-tab" type="button" data-lab-mode="attractor" aria-pressed="false">🌀 Strange Attractor</button>
+            <button class="lab-tab" type="button" data-lab-mode="universe" aria-pressed="false">🪐 Personal Universe</button>
+        </div>
+
+        <div class="lab-stage">
+            <canvas id="lab-canvas" tabindex="0" aria-label="Interactive generative art canvas. Use the controls below, or switch to the planet list for an accessible alternative."></canvas>
+        </div>
+
+        <div class="lab-controls" data-panel="flow">
+            <div class="lab-field">
+                <label for="flow-particles">Particles <span class="lab-val" id="flow-particles-val"></span></label>
+                <input id="flow-particles" type="range" min="200" max="4000" step="100" value="1400">
+            </div>
+            <div class="lab-field">
+                <label for="flow-trail">Trail length <span class="lab-val" id="flow-trail-val"></span></label>
+                <input id="flow-trail" type="range" min="0" max="100" step="1" value="65">
+            </div>
+            <div class="lab-field">
+                <label for="flow-speed">River speed <span class="lab-val" id="flow-speed-val"></span></label>
+                <input id="flow-speed" type="range" min="0.2" max="3" step="0.1" value="1">
+            </div>
+            <div class="lab-field">
+                <label for="pal-flow">Palette</label>
+                <select id="pal-flow" class="lab-palette">
+                    <option value="violet">Violet Nebula</option>
+                    <option value="cyan">Deep Cyan</option>
+                    <option value="ember">Ember Drift</option>
+                    <option value="mono">Monochrome</option>
+                </select>
+            </div>
+            <div class="lab-btns">
+                <button class="lab-btn" type="button" id="flow-random">🎲 Randomize river</button>
+                <button class="lab-btn lab-pause" type="button">⏸ Pause</button>
+                <button class="lab-btn primary lab-save" type="button">⬇ Save PNG</button>
+            </div>
+        </div>
+
+        <div class="lab-controls" data-panel="attractor" hidden>
+            <div class="lab-field">
+                <label for="att-a">a <span class="lab-val" id="att-a-val"></span></label>
+                <input id="att-a" type="range" min="-2" max="2" step="0.01" value="-1.4">
+            </div>
+            <div class="lab-field">
+                <label for="att-b">b <span class="lab-val" id="att-b-val"></span></label>
+                <input id="att-b" type="range" min="-2" max="2" step="0.01" value="1.3">
+            </div>
+            <div class="lab-field">
+                <label for="att-c">c <span class="lab-val" id="att-c-val"></span></label>
+                <input id="att-c" type="range" min="-2" max="2" step="0.01" value="-1">
+            </div>
+            <div class="lab-field">
+                <label for="att-d">d <span class="lab-val" id="att-d-val"></span></label>
+                <input id="att-d" type="range" min="-2" max="2" step="0.01" value="0.7">
+            </div>
+            <div class="lab-field">
+                <label for="pal-attractor">Palette</label>
+                <select id="pal-attractor" class="lab-palette">
+                    <option value="violet">Violet Nebula</option>
+                    <option value="cyan">Deep Cyan</option>
+                    <option value="ember">Ember Drift</option>
+                    <option value="mono">Monochrome</option>
+                </select>
+            </div>
+            <div class="lab-btns">
+                <button class="lab-btn" type="button" id="att-random">🎲 Randomize shape</button>
+                <button class="lab-btn" type="button" id="att-clear">↺ Clear</button>
+                <button class="lab-btn lab-pause" type="button">⏸ Pause</button>
+                <button class="lab-btn primary lab-save" type="button">⬇ Save PNG</button>
+            </div>
+        </div>
+
+        <div class="lab-controls" data-panel="universe" hidden>
+            <p class="lab-hint" style="margin:0;">Drag to pan · scroll or pinch to zoom · click a planet to explore it. Arrow keys pan, <strong>+ / −</strong> zoom when the canvas is focused.</p>
+            <div class="lab-btns">
+                <button class="lab-btn" type="button" id="universe-reset">⌂ Reset view</button>
+                <button class="lab-btn lab-pause" type="button">⏸ Pause orbits</button>
+                <button class="lab-btn primary lab-save" type="button">⬇ Save PNG</button>
+            </div>
+        </div>
+
+        <div class="lab-info" id="universe-info" hidden>
+            <h3 id="universe-info-title"></h3>
+            <p id="universe-info-text"></p>
+            <a class="lab-btn primary" id="universe-info-link" href="#" target="_blank" rel="noopener">Explore →</a>
+        </div>
+
+        <div class="lab-planets" id="universe-list" role="group" aria-label="Projects in the universe"></div>
+
+        <p class="lab-hint">Everything here is computed live in your browser — no images, no video. Simulations pause automatically when this tab is hidden, and respect reduced-motion settings.</p>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Prosun Mukherjee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.min.js"></script>
+    <script src="lab.min.js"></script>
+</body>
+</html>
