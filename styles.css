@@ -11,7 +11,7 @@
     --accent-glow: rgba(124, 58, 237, 0.4);
     --text-primary: #fafafa;
     --text-secondary: #a1a1aa;
-    --text-muted: #52525b;
+    --text-muted: #84848e;
     --border: #1e1e25;
     --gradient-1: linear-gradient(135deg, #7c3aed, #ec4899);
     --gradient-2: linear-gradient(135deg, #ec4899, #7c3aed);
@@ -5479,7 +5479,7 @@ button:focus-visible,
     --bg-card: #ffffff;
     --text-primary: #1c1917;
     --text-secondary: #57534e;
-    --text-muted: #a8a29e;
+    --text-muted: #6b6660;
     --accent: #7c3aed;
     --accent-light: #a78bfa;
     --accent-glow: rgba(124, 58, 237, 0.22);
@@ -5496,7 +5496,7 @@ button:focus-visible,
     --bg-card: #ffffff;
     --text-primary: #0c2233;
     --text-secondary: #3d5a73;
-    --text-muted: #8aa5ba;
+    --text-muted: #4f6f86;
     --accent: #0284c7;
     --accent-light: #38bdf8;
     --accent-glow: rgba(2, 132, 199, 0.22);
@@ -5513,7 +5513,7 @@ button:focus-visible,
     --bg-card: #ffffff;
     --text-primary: #2d1a1e;
     --text-secondary: #6d4a52;
-    --text-muted: #b08d94;
+    --text-muted: #8a6270;
     --accent: #db2777;
     --accent-light: #f472b6;
     --accent-glow: rgba(219, 39, 119, 0.22);
@@ -5640,5 +5640,20 @@ button:focus-visible,
     .features, .projects-section, .endorsement-section {
         padding-top: 72px;
         padding-bottom: 72px;
+    }
+}
+
+/* Comfortable touch targets on touch devices */
+@media (pointer: coarse) {
+    .lab-btn, .lab-tab, .lab-planet-btn,
+    .dx-launcher, .dx-shuffle-btn, .dx-terminal-btn,
+    .bfilter, .fpill, .amount-chip,
+    .post-share-btn, .nav-search-btn {
+        min-height: 44px;
+    }
+    .lab-btn, .lab-tab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 }

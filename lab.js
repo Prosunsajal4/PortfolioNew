@@ -148,7 +148,7 @@
             const py = cy + attractor.y * scale;
             if (px < 0 || px >= W || py < 0 || py >= H) continue;
             ctx.fillStyle = attractor.colors[i % attractor.colors.length];
-            ctx.globalAlpha = 0.05;
+            ctx.globalAlpha = 0.09;
             ctx.fillRect(px, py, 1.3, 1.3);
         }
         ctx.globalAlpha = 1;

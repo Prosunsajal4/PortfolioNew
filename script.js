@@ -1702,7 +1702,9 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.bindKonami();
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('sw.js').then((reg) => {
+                    const swScript = document.querySelector('script[src*="script.min.js"]');
+                    const swUrl = swScript ? new URL('sw.js', swScript.src).href : 'sw.js';
+                    navigator.serviceWorker.register(swUrl).then((reg) => {
                         reg.addEventListener('updatefound', () => {
                             const next = reg.installing;
                             if (!next) return;
@@ -3387,7 +3389,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 </div>
                 <div class="pm-terminal-input-row">
                     <span class="pm-terminal-prompt">visitor@prosun-web:~$</span>
-                    <input type="text" class="pm-terminal-input" autofocus spellcheck="false">
+                    <input type="text" class="pm-terminal-input" aria-label="Terminal command input" autofocus spellcheck="false">
                 </div>
             `;
             document.body.appendChild(this.terminal);
@@ -3438,7 +3440,9 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             });
 
             this.input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
+                if (e.key === 'Escape') {
+                    this.close();
+                } else if (e.key === 'Enter') {
                     const cmd = this.input.value.trim();
                     if (cmd) {
                         this.history.push(cmd);
@@ -4170,7 +4174,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 <div class="cmd-palette-modal">
                     <div class="cmd-search-row">
                         <span class="cmd-icon">🔍</span>
-                        <input type="text" class="cmd-search-input" placeholder="Type a command or search portfolio..." autofocus>
+                        <input type="text" class="cmd-search-input" aria-label="Search commands" placeholder="Type a command or search portfolio..." autofocus>
                         <span class="nav-kbd">ESC</span>
                     </div>
                     <div class="cmd-results-list"></div>

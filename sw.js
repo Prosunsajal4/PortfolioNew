@@ -1,4 +1,4 @@
-const CACHE = 'pm-v24';
+const CACHE = 'pm-v25';
 const ASSETS = [
   '/',
   '/index.html',
