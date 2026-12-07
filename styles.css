@@ -5582,3 +5582,63 @@ button:focus-visible,
         background: rgba(8, 8, 12, 0.96);
     }
 }
+
+/* ============================================
+   PROFESSIONAL POLISH
+   ============================================ */
+
+/* Calmer atmosphere */
+.bg-orbs .orb { opacity: 0.18; }
+
+/* Consistent section rhythm */
+.features, .projects-section, .endorsement-section {
+    padding-top: 96px;
+    padding-bottom: 96px;
+}
+.section-title { margin-bottom: 48px; }
+.section-title::after {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin-top: 14px;
+}
+
+/* Headline tracking */
+.hero h1 { letter-spacing: -0.03em; }
+
+/* Slimmer, quieter dock */
+.dx-dock { right: 18px; bottom: 18px; gap: 6px; opacity: 0.88; transition: opacity 0.25s ease; }
+.dx-dock:hover { opacity: 1; }
+.dx-launcher, .dx-shuffle-btn, .dx-terminal-btn {
+    padding: 8px 13px;
+    font-size: 0.75rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+.dx-shuffle-btn:hover, .dx-terminal-btn:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Credibility line under the hero */
+.trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 24px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+.trust-row .sep { color: var(--accent); font-size: 0.65rem; }
+
+/* Companion stays out of the way on phones */
+@media (max-width: 560px) {
+    .dx-companion { transform: scale(0.72); transform-origin: bottom left; }
+    .features, .projects-section, .endorsement-section {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+}

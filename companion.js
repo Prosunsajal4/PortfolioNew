@@ -9,10 +9,11 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     try { if (localStorage.getItem('pm_companion') === '0') return; } catch (e) {}
 
-    const SIZE = 118;
+    const SIZE = 96;
     const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const wrap = document.createElement('div');
+    wrap.className = 'dx-companion';
     wrap.setAttribute('aria-hidden', 'true');
     wrap.style.cssText = 'position:fixed;left:14px;bottom:14px;width:' + SIZE + 'px;height:' + SIZE + 'px;z-index:9990;pointer-events:none';
 
@@ -177,11 +178,11 @@
         }
         ctx.closePath();
         const grad = ctx.createRadialGradient(state.x - 6, state.y - 8, 2, state.x, state.y, 34);
-        grad.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',' + (0.5 * alpha).toFixed(2) + ')');
-        grad.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',' + (0.08 * alpha).toFixed(2) + ')');
+        grad.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',' + (0.38 * alpha).toFixed(2) + ')');
+        grad.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',' + (0.06 * alpha).toFixed(2) + ')');
         ctx.fillStyle = grad;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (0.55 * alpha).toFixed(2) + ')';
+        ctx.strokeStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (0.45 * alpha).toFixed(2) + ')';
         ctx.lineWidth = 1.4;
         ctx.stroke();
 
