@@ -311,6 +311,17 @@
         else drawUniverse(0);
     }
 
+    /* Paint initial content immediately so the canvas is never blank
+       while the animation loop warms up (slow devices, throttled rAF). */
+    function warmUp() {
+        if (mode === 'flow') {
+            const base = performance.now();
+            for (let i = 0; i < 40; i++) stepFlow(base + i * 16);
+        } else if (mode === 'attractor') {
+            for (let i = 0; i < 24; i++) stepAttractor();
+        }
+    }
+
     /* ---------------- Pointer: flow mouse + universe camera ---------------- */
     const pointers = new Map();
     let lastPinch = 0;
@@ -416,6 +427,7 @@
             if (mode !== 'universe') document.getElementById('universe-info').hidden = true;
             fit();
             initFlow();
+            warmUp();
             if (!shouldAnimate()) drawOnce();
         });
     });
@@ -534,5 +546,6 @@
 
     fit();
     initFlow();
+    warmUp();
     if (shouldAnimate()) startLoop(); else drawOnce();
 })();
