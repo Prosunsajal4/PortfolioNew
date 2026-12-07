@@ -3949,7 +3949,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         },
 
         loop() {
-            if (this.canvas) {
+            if (this.canvas && !document.hidden) {
                 if (this.running) {
                     this.angle += this.speed;
                 }

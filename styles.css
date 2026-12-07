@@ -5564,3 +5564,21 @@ button:focus-visible,
     }
     .hero-stats .stat-item { align-items: center; }
 }
+
+/* Low-power devices: cheaper paint (static orbs, no backdrop blur on cards) */
+@media (max-width: 768px) {
+    .bg-orbs .orb { filter: blur(40px); animation: none; }
+    .profile-wrapper::before,
+    .about-profile-wrapper::before { animation: none; filter: blur(26px); }
+    .orbit-track { animation: none; }
+    .bento-card {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--bg-secondary);
+    }
+    .navbar.scrolled {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(8, 8, 12, 0.96);
+    }
+}
