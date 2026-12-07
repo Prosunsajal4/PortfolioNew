@@ -67,6 +67,7 @@
                 'Instrumented the app to measure activation and repeat use.'
             ],
             result: 'Shipped as a live product with real users and a roadmap for collaborative study spaces.',
+            redo: 'Add deadline reminders and calendar sync much earlier — a plan only works if it interrupts you at the right moment, not just when you open the app.',
             link: 'https://studentos-liart.vercel.app/'
         },
         skillmatch: {
@@ -81,6 +82,7 @@
                 'Added a human fallback for ambiguous profiles.'
             ],
             result: 'A clearer recommendation experience — with visible reasoning and a path from suggestion to action.',
+            redo: 'Validate the matching weights against real outcomes before adding more signals — a precise-looking score can still be the wrong score.',
             link: 'projects.html'
         },
         fitfat: {
@@ -95,6 +97,7 @@
                 'Added rest and recovery guidance to reduce burnout.'
             ],
             result: 'A calmer fitness experience with clear progress signals and low friction for daily use.',
+            redo: 'Spend as much time on food-logging friction as on coaching — logging is where people quit first, and I optimized the advice before the input.',
             link: 'projects.html'
         },
         ontrack: {
@@ -109,6 +112,7 @@
                 'Trimmed every feature that did not support the daily loop.'
             ],
             result: 'A lightweight tracker that stays usable on busy days and makes progress visible without pressure.',
+            redo: 'Lead with the weekly review instead of the streaks — the reflection was the valuable part; the streaks were mostly decoration.',
             link: 'projects.html'
         },
         objectdetect: {
@@ -123,6 +127,7 @@
                 'Evaluated failure cases instead of reporting only aggregate scores.'
             ],
             result: 'A working detection pipeline with documented trade-offs between accuracy, latency, and hardware cost.',
+            redo: 'Collect hard negative examples — glare, clutter, occlusion — before scaling the model. Clean-image accuracy flattered the pipeline.',
             link: 'projects.html'
         },
         crackdetect: {
@@ -137,6 +142,7 @@
                 'Measured false negatives carefully because missed defects are costly.'
             ],
             result: 'A practical triage prototype that shows how vision models can support maintenance planning.',
+            redo: 'Bring in severity levels from day one instead of binary crack / no-crack — maintenance crews need priorities, not just detections.',
             link: 'projects.html'
         },
         bidyapith: {
@@ -151,6 +157,7 @@
                 'Kept the interface usable without training.'
             ],
             result: 'A working EdTech prototype with a clear path to pilot programs.',
+            redo: 'Test on a real low-end phone over a throttled connection in week one — my assumptions about connectivity were the biggest blind spot.',
             link: 'projects.html'
         }
     };
@@ -179,6 +186,7 @@
             <h2>Outcome</h2>
             <p>${p.result}</p>
         </div>
+        ${p.redo ? `<div class="case-section"><h2>What I’d Do Differently</h2><p>${p.redo}</p></div>` : ''}
         <div class="case-actions">
             <a class="btn btn-primary" href="${p.link}" ${p.link.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>View project</a>
             <a class="btn btn-secondary" href="contact.html">Talk about this</a>

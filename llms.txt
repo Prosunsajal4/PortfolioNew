@@ -1,0 +1,48 @@
+# Prosun Mukherjee
+
+> Full-stack engineer (MERN) and ECE researcher at Khulna University, Bangladesh. Final-year ECE student building production web platforms, practical AI features, and 1U CubeSat power-system simulations. Available for engineering roles and freelance projects; replies usually within a day.
+
+## Identity
+
+- Name: Prosun Mukherjee
+- Location: Khulna, Bangladesh (UTC+6), works remote-first across time zones
+- Education: B.Sc. Electronics & Communication Engineering, Khulna University (thesis: power budget analysis of a 1U CubeSat in LEO, supervised by Prof. Sehrish Khan)
+- Field exposure: Bangladesh Satellite Company Limited (BSCL), Bangladesh Air Force (BAF)
+- Email: prosunsajal123@gmail.com
+- Phone/WhatsApp: +880 1911-572117
+- GitHub: https://github.com/Prosunsajal4 (97+ public repositories)
+- LinkedIn: https://linkedin.com/in/prosun-mukherjee-sajal
+
+## Key pages
+
+- Home: https://prosunmukherjee.vercel.app/
+- About & CubeSat simulator: https://prosunmukherjee.vercel.app/about.html
+- Projects: https://prosunmukherjee.vercel.app/projects.html
+- Notes (blog): https://prosunmukherjee.vercel.app/blog.html
+- Generative Lab (interactive art + personal universe map): https://prosunmukherjee.vercel.app/lab.html
+- Resume: https://prosunmukherjee.vercel.app/resume.html
+- Contact: https://prosunmukherjee.vercel.app/contact.html
+- RSS feed: https://prosunmukherjee.vercel.app/feed.xml
+
+## Featured projects
+
+- StudentOS — student productivity platform (MERN, live): https://studentos-liart.vercel.app/ — case study: https://prosunmukherjee.vercel.app/projects/studentos.html
+- SkillMatch AI — NLP skill-to-job matching (live): https://skillmatchai-phi.vercel.app/ — case study: https://prosunmukherjee.vercel.app/projects/skillmatch.html
+- FitFat — AI fitness coaching tracker: https://prosunmukherjee.vercel.app/projects/fitfat.html
+- OnTrack — task & habit tracker: https://prosunmukherjee.vercel.app/projects/ontrack.html
+- CubeSat power budget research (MATLAB, 540 km LEO): https://prosunmukherjee.vercel.app/about.html
+
+## Skills
+
+React, Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL, REST APIs, GraphQL, Python, TensorFlow, OpenCV, OpenAI API, MATLAB, embedded C, Docker, Vercel, Linux.
+
+## Notes
+
+- Designing APIs that survive real traffic: https://prosunmukherjee.vercel.app/post.html?slug=api-traffic
+- Practical AI features users actually keep: https://prosunmukherjee.vercel.app/post.html?slug=practical-ai
+- CubeSat power budgets without spreadsheet chaos: https://prosunmukherjee.vercel.app/post.html?slug=cubesat-power
+- Making a heavy portfolio feel instant: https://prosunmukherjee.vercel.app/post.html?slug=portfolio-fast
+
+## Working style
+
+Short discovery call, written scope with ranked features and a timeline, weekly build demos on a live staging link, then launch and handover with docs. A focused web app typically ships in 2–4 weeks.

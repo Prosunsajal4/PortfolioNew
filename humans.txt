@@ -1,0 +1,16 @@
+/* TEAM */
+    Prosun Mukherjee — full-stack engineer & ECE researcher
+    https://prosunmukherjee.vercel.app/
+
+/* SITE */
+    Built by hand with HTML, CSS and JavaScript. No frameworks were harmed.
+    Design Studio themes, generative backgrounds and the companion are
+    all vanilla Canvas/DOM — view source and poke around.
+    Last built: December 2026
+
+/* CONTACT */
+    Email: prosunsajal123@gmail.com
+    Location: Khulna, Bangladesh (UTC+6)
+
+/* NOTE */
+    If you made it here, you are officially curious. Try the Lab page.
