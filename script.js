@@ -940,6 +940,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             magneticElements.forEach(el => {
                 el.addEventListener('mousemove', (e) => {
                     if (!this.enabled) return;
+                    if (document.documentElement.getAttribute('data-interaction') !== 'magnetic') return;
                     const rect = el.getBoundingClientRect();
                     const cx = rect.left + rect.width / 2;
                     const cy = rect.top + rect.height / 2;
@@ -2758,6 +2759,9 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         setInteraction(mode, silent) {
             this.interaction = mode || 'classic';
             document.documentElement.setAttribute('data-interaction', this.interaction);
+            if (this.interaction !== 'magnetic') {
+                document.querySelectorAll('.btn, .nav-cta, .logo, .filter-btn, .exp-dock-btn').forEach(el => { el.style.transform = ''; });
+            }
             if (!silent) this.markCustom();
             this.updateSegmented('data-interaction', this.interaction);
             try { localStorage.setItem('pm_interaction', this.interaction); } catch (e) {}
@@ -4552,6 +4556,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
     function initMagneticButtons() {
         document.querySelectorAll('.btn-primary, .nav-cta, .btn-send').forEach(btn => {
             btn.addEventListener('mousemove', function(e) {
+                if (document.documentElement.getAttribute('data-interaction') !== 'magnetic') return;
                 const rect = this.getBoundingClientRect();
                 const cx = rect.left + rect.width / 2;
                 const cy = rect.top + rect.height / 2;
