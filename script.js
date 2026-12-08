@@ -1585,11 +1585,11 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
     // 9. Design Studio — professional, accessible appearance controls
     // ----------------------------------------
     const studioStyles = (overrides) => Object.assign({
-        font: 'sans',
-        scale: 'normal',
+        font: 'handwritten',
+        scale: 'large',
         align: 'left',
         width: 'normal',
-        radius: 'soft',
+        radius: 'sharp',
         layout: 'grid',
         heading: 'normal',
         card: 'default',
@@ -1627,10 +1627,10 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         glow: 100,
         customHex: '7c3aed',
         customAccent: null,
-        theme: 'default',
+        theme: 'crimson',
         density: 'comfortable',
         motion: 'full',
-        bg: 'orbs',
+        bg: 'particles',
         interaction: 'classic',
         flow: 'smooth',
         parallax: false,
@@ -1667,7 +1667,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             cosmic: { label: 'Cosmic', icon: '🪐' }
         },
         modeConfig: {
-            original: { theme: 'default', bg: 'orbs', flow: 'smooth', interaction: 'classic', glow: 100, tilt: false, styles: studioStyles() },
+            original: { theme: 'crimson', bg: 'particles', flow: 'smooth', interaction: 'classic', glow: 100, tilt: false, styles: studioStyles() },
             editorial: { theme: 'graphite', bg: 'none', flow: 'smooth', interaction: 'classic', glow: 20, tilt: false, styles: studioStyles({ font: 'serif', scale: 'large', align: 'left', width: 'narrow', radius: 'sharp', heading: 'normal', card: 'outline', button: 'outline', nav: 'minimal' }) },
             brutalist: { theme: 'graphite', bg: 'grid', flow: 'snappy', interaction: 'magnetic', glow: 0, tilt: false, styles: studioStyles({ font: 'mono', align: 'left', width: 'wide', radius: 'sharp', heading: 'uppercase', card: 'outline', button: 'square', nav: 'solid' }) },
             minimal: { theme: 'graphite', bg: 'none', flow: 'smooth', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ align: 'center', width: 'narrow', radius: 'sharp', card: 'default', button: 'outline', nav: 'minimal' }) },
@@ -3221,14 +3221,14 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.peekState = this.captureState();
             this.applyState({
                 mode: 'original',
-                theme: 'default',
+                theme: 'crimson',
                 density: 'comfortable',
                 motion: this.peekState.motion,
                 sfx: this.peekState.sfx,
                 entrance: this.peekState.entrance,
                 glow: 100,
                 accent: null,
-                bg: 'orbs',
+                bg: 'particles',
                 interaction: 'classic',
                 flow: 'smooth',
                 parallax: false,
@@ -3249,14 +3249,14 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         reset(silent) {
             this.applyState({
                 mode: 'original',
-                theme: 'default',
+                theme: 'crimson',
                 density: 'comfortable',
                 motion: 'full',
                 sfx: true,
                 entrance: true,
                 glow: 100,
                 accent: null,
-                bg: 'orbs',
+                bg: 'particles',
                 interaction: 'classic',
                 flow: 'smooth',
                 parallax: false,
@@ -3275,19 +3275,19 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         },
 
         restore() {
-            let theme = 'default', density = 'comfortable', motion = 'full';
+            let theme = 'crimson', density = 'comfortable', motion = 'full';
             let accent = null, sfx = true, entrance = true, glow = 100;
-            let bg = 'orbs', interaction = 'classic', flow = 'smooth', parallax = false, tilt = false;
+            let bg = 'particles', interaction = 'classic', flow = 'smooth', parallax = false, tilt = false;
             let reactivity = 'full', perf = 'full', a11y = 'default', autoTheme = false, bgIntensity = 70;
             try {
-                theme = localStorage.getItem('pm_theme') || 'default';
+                theme = localStorage.getItem('pm_theme') || 'crimson';
                 density = localStorage.getItem('pm_density') || 'comfortable';
                 motion = localStorage.getItem('pm_motion') || 'full';
                 sfx = (localStorage.getItem('pm_sfx') || '1') !== '0';
                 entrance = (localStorage.getItem('pm_entrance') || '1') !== '0';
                 glow = parseInt(localStorage.getItem('pm_glow') || '100', 10) || 100;
                 accent = localStorage.getItem('pm_accent');
-                bg = localStorage.getItem('pm_bg') || 'orbs';
+                bg = localStorage.getItem('pm_bg') || 'particles';
                 interaction = localStorage.getItem('pm_interaction') || 'classic';
                 flow = localStorage.getItem('pm_flow') || 'smooth';
                 parallax = (localStorage.getItem('pm_parallax') || '0') === '1';

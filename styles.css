@@ -2,19 +2,19 @@
    CSS Variables & Root
    ======================================== */
 :root {
-    --bg-primary: #060609;
-    --bg-secondary: #0c0c10;
-    --bg-tertiary: #141419;
-    --bg-card: #0f0f14;
-    --accent: #7c3aed;
-    --accent-light: #a78bfa;
-    --accent-glow: rgba(124, 58, 237, 0.4);
+    --bg-primary: #160608;
+    --bg-secondary: #1d0a0c;
+    --bg-tertiary: #2a0f12;
+    --bg-card: #1a0b0d;
+    --accent: #dc2626;
+    --accent-light: #f87171;
+    --accent-glow: rgba(220, 38, 38, 0.35);
     --text-primary: #fafafa;
     --text-secondary: #a1a1aa;
     --text-muted: #84848e;
-    --border: #1e1e25;
-    --gradient-1: linear-gradient(135deg, #7c3aed, #ec4899);
-    --gradient-2: linear-gradient(135deg, #ec4899, #7c3aed);
+    --border: rgba(248, 113, 113, 0.17);
+    --gradient-1: linear-gradient(135deg, #dc2626, #f87171);
+    --gradient-2: linear-gradient(135deg, #f87171, #dc2626);
     --radius: 12px;
     --radius-sm: 8px;
     --radius-lg: 20px;
@@ -3933,7 +3933,7 @@ body.dx-pulse .dx-launcher-dot { animation: dx-dot-pop 1s ease; }
 body { transition: background-color 0.35s ease, color 0.35s ease; }
 
 :root {
-    --site-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --site-font: 'Caveat', 'Brush Script MT', 'Segoe Script', cursive;
     --site-width: 1200px;
 }
 
@@ -5657,3 +5657,9 @@ button:focus-visible,
         justify-content: center;
     }
 }
+
+/* Primary look: square portrait with accent edge, token-driven button radius */
+.profile-img { border-radius: 6px; border: 2px solid var(--accent); }
+.orbit-track { border-radius: 8px; }
+.profile-ring { border-radius: 8px; }
+.btn, .btn-sm-outline, .btn-secondary { border-radius: var(--radius); }
