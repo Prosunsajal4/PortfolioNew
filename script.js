@@ -1867,7 +1867,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 <div class="dx-studio-head">
                     <div>
                         <div class="dx-studio-title">Design studio</div>
-                        <div class="dx-studio-sub">14 styles · 16 groups · Ctrl/⌘+Shift+D &amp; M</div>
+                        <div class="dx-studio-sub">18 styles · 20 groups · Ctrl/⌘+Shift+D &amp; M</div>
                     </div>
                     <button class="dx-studio-close" type="button" aria-label="Close design studio">&times;</button>
                 </div>
