@@ -1602,7 +1602,8 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         border: 'subtle',
         hover: 'lift',
         speed: 'normal',
-        cursor: 'default'
+        cursor: 'default',
+        linkstyle: 'underline'
     }, overrides || {});
 
     const ExperimentLabUI = {
@@ -1627,6 +1628,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         ambience: false,
         ambienceNodes: null,
         entrance: true,
+        entranceStyle: 'rise',
         glow: 100,
         customHex: '7c3aed',
         customAccent: null,
@@ -1991,6 +1993,16 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                     </section>
 
                     <section class="dx-group">
+                        <div class="dx-group-label">Links</div>
+                        <div class="dx-segmented" role="group" aria-label="Link style">
+                            <button type="button" data-linkstyle="underline">Underline</button>
+                            <button type="button" data-linkstyle="fade">Fade</button>
+                            <button type="button" data-linkstyle="box">Pill</button>
+                            <button type="button" data-linkstyle="none">None</button>
+                        </div>
+                    </section>
+
+                    <section class="dx-group">
                         <div class="dx-group-label">Effects</div>
                         <div class="dx-toggle-row">
                             <div class="exp-toggle-info">
@@ -2005,12 +2017,15 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                         <div class="dx-toggle-row">
                             <div class="exp-toggle-info">
                                 <h4>Entrance animations</h4>
-                                <p>Scroll reveal &amp; micro-interactions</p>
+                                <p>How sections arrive on scroll</p>
                             </div>
-                            <label class="exp-switch">
-                                <input type="checkbox" class="dx-entrance-switch" ${this.entrance ? 'checked' : ''}>
-                                <span class="exp-slider"></span>
-                            </label>
+                        </div>
+                        <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Entrance animation style">
+                            <button type="button" data-entrance-style="rise">Rise</button>
+                            <button type="button" data-entrance-style="fade">Fade</button>
+                            <button type="button" data-entrance-style="zoom">Zoom</button>
+                            <button type="button" data-entrance-style="slide">Slide</button>
+                            <button type="button" data-entrance-style="off">Off</button>
                         </div>
                         <div class="dx-toggle-row">
                             <div class="exp-toggle-info">
@@ -2125,6 +2140,9 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                             <button type="button" data-hover="glow">Glow</button>
                             <button type="button" data-hover="tilt">Tilt</button>
                             <button type="button" data-hover="bounce">Bounce</button>
+                            <button type="button" data-hover="shine">Shine</button>
+                            <button type="button" data-hover="trace">Trace</button>
+                            <button type="button" data-hover="zoom">Zoom</button>
                         </div>
                         <div class="dx-segmented" style="margin-top:6px" role="group" aria-label="Motion speed">
                             <button type="button" data-speed="slow">Slow</button>
@@ -2249,7 +2267,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 btn.addEventListener('click', () => this.setMode(btn.dataset.mode));
             });
 
-            ['font', 'scale', 'heading', 'align', 'width', 'layout', 'radius', 'card', 'button', 'nav', 'shadow', 'border', 'hover', 'speed', 'cursor'].forEach(key => {
+            ['font', 'scale', 'heading', 'align', 'width', 'layout', 'radius', 'card', 'button', 'nav', 'shadow', 'border', 'hover', 'linkstyle', 'speed', 'cursor'].forEach(key => {
                 this.panel.querySelectorAll('[data-' + key + ']').forEach(btn => {
                     btn.addEventListener('click', () => this.setStyle(key, btn.dataset[key]));
                 });
@@ -2305,6 +2323,10 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
 
             const entranceSwitch = this.panel.querySelector('.dx-entrance-switch');
             if (entranceSwitch) entranceSwitch.addEventListener('change', () => this.setEntrance(entranceSwitch.checked));
+
+            this.panel.querySelectorAll('[data-entrance-style]').forEach(btn => {
+                btn.addEventListener('click', () => this.setEntranceStyle(btn.dataset.entranceStyle));
+            });
 
             const glowInput = this.panel.querySelector('#dx-glow');
             const glowValEl = this.panel.querySelector('.dx-glow-value');
@@ -2626,13 +2648,25 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             } catch (e) {}
         },
 
-        setEntrance(on, silent) {
-            this.entrance = !!on;
-            document.documentElement.setAttribute('data-anim', on ? 'on' : 'off');
+        setEntranceStyle(style, silent) {
+            const valid = ['rise', 'fade', 'zoom', 'slide', 'off'];
+            this.entranceStyle = valid.includes(style) ? style : 'rise';
+            this.entrance = this.entranceStyle !== 'off';
+            document.documentElement.setAttribute('data-anim', this.entranceStyle);
             const sw = this.panel ? this.panel.querySelector('.dx-entrance-switch') : null;
             if (sw) sw.checked = this.entrance;
-            try { localStorage.setItem('pm_entrance', on ? '1' : '0'); } catch (e) {}
+            this.updateSegmented('data-entrance-style', this.entranceStyle);
+            try {
+                localStorage.setItem('pm_entrance', this.entrance ? '1' : '0');
+                localStorage.setItem('pm_entrance_style', this.entranceStyle);
+            } catch (e) {}
+            if (!silent) this.markCustom();
             if (!silent) { try { if (typeof SoundEngine !== 'undefined' && SoundEngine) SoundEngine.playTick(); } catch (e) {} }
+        },
+
+        setEntrance(on, silent) {
+            // Back-compat wrapper: boolean toggle maps onto the style axis.
+            this.setEntranceStyle(on ? (this.entranceStyle === 'off' ? 'rise' : this.entranceStyle) : 'off', silent);
         },
 
         setGlow(level, silent) {
@@ -2978,9 +3012,10 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 nav: ['default', 'floating', 'solid', 'minimal', 'hidden'],
                 shadow: ['none', 'soft', 'deep', 'glow'],
                 border: ['none', 'subtle', 'strong', 'dashed'],
-                hover: ['none', 'lift', 'glow', 'tilt', 'bounce'],
+                hover: ['none', 'lift', 'glow', 'tilt', 'bounce', 'shine', 'trace', 'zoom'],
                 speed: ['slow', 'normal', 'fast', 'instant'],
-                cursor: ['default', 'glow', 'trail']
+                cursor: ['default', 'glow', 'trail'],
+                linkstyle: ['underline', 'fade', 'box', 'none']
             };
             Object.keys(axisOptions).forEach(k => this.setStyle(k, pickDiff(axisOptions[k], this.styles[k]), true));
             this.mode = 'original';
@@ -3063,6 +3098,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 motion: this.motion,
                 sfx: this.sfx,
                 entrance: this.entrance,
+                entranceStyle: this.entranceStyle,
                 glow: this.glow,
                 accent: this.customAccent,
                 bg: this.bg,
@@ -3088,7 +3124,8 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             this.setDensity(state.density || 'comfortable', true);
             this.setMotion(state.motion || 'full', true);
             this.setSfx(state.sfx !== false, true);
-            this.setEntrance(state.entrance !== false, true);
+            if (state.entranceStyle) this.setEntranceStyle(state.entranceStyle, true);
+            else this.setEntrance(state.entrance !== false, true);
             this.setGlow(state.glow == null ? 100 : state.glow, true);
             this.setBackground(state.bg || 'orbs', true);
             this.setInteraction(state.interaction || 'classic', true);
@@ -3261,6 +3298,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 motion: 'full',
                 sfx: true,
                 entrance: true,
+                entranceStyle: 'rise',
                 glow: 100,
                 accent: null,
                 bg: 'particles',
@@ -3283,7 +3321,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
 
         restore() {
             let theme = 'crimson', density = 'comfortable', motion = 'full';
-            let accent = null, sfx = true, entrance = true, glow = 100;
+            let accent = null, sfx = true, entrance = true, entranceStyle = 'rise', glow = 100;
             let bg = 'particles', interaction = 'classic', flow = 'smooth', parallax = false, tilt = false;
             let reactivity = 'full', perf = 'full', a11y = 'default', autoTheme = false, bgIntensity = 70;
             try {
@@ -3292,6 +3330,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 motion = localStorage.getItem('pm_motion') || 'full';
                 sfx = (localStorage.getItem('pm_sfx') || '1') !== '0';
                 entrance = (localStorage.getItem('pm_entrance') || '1') !== '0';
+                entranceStyle = localStorage.getItem('pm_entrance_style') || (entrance ? 'rise' : 'off');
                 glow = parseInt(localStorage.getItem('pm_glow') || '100', 10) || 100;
                 accent = localStorage.getItem('pm_accent');
                 bg = localStorage.getItem('pm_bg') || 'particles';
@@ -3323,6 +3362,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 motion: motion,
                 sfx: sfx,
                 entrance: entrance,
+                entranceStyle: entranceStyle,
                 glow: glow,
                 accent: accent,
                 bg: bg,

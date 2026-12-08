@@ -5664,6 +5664,106 @@ button:focus-visible,
 .profile-ring { border-radius: 8px; }
 .btn, .btn-sm-outline, .btn-secondary { border-radius: var(--radius); }
 
+/* Extra hover styles: shine sweep, conic trace border, zoom */
+@property --trace-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+html[data-hover="shine"] .feature-card,
+html[data-hover="shine"] .bento-card,
+html[data-hover="shine"] .project-card,
+html[data-hover="shine"] .proj-card-v2 { position: relative; overflow: hidden; }
+html[data-hover="shine"] .feature-card::after,
+html[data-hover="shine"] .bento-card::after,
+html[data-hover="shine"] .project-card::after,
+html[data-hover="shine"] .proj-card-v2::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.14) 50%, transparent 60%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+html[data-hover="shine"] .feature-card:hover::after,
+html[data-hover="shine"] .bento-card:hover::after,
+html[data-hover="shine"] .project-card:hover::after,
+html[data-hover="shine"] .proj-card-v2:hover::after { transform: translateX(120%); }
+
+html[data-hover="trace"] .feature-card,
+html[data-hover="trace"] .bento-card,
+html[data-hover="trace"] .project-card,
+html[data-hover="trace"] .proj-card-v2 { position: relative; }
+html[data-hover="trace"] .feature-card::before,
+html[data-hover="trace"] .bento-card::before,
+html[data-hover="trace"] .project-card::before,
+html[data-hover="trace"] .proj-card-v2::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--trace-angle), transparent 0 65%, var(--accent) 82%, #ffffff 92%, transparent 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+html[data-hover="trace"] .feature-card:hover::before,
+html[data-hover="trace"] .bento-card:hover::before,
+html[data-hover="trace"] .project-card:hover::before,
+html[data-hover="trace"] .proj-card-v2:hover::before {
+    opacity: 1;
+    animation: trace-spin 1.6s linear infinite;
+}
+@keyframes trace-spin { to { --trace-angle: 360deg; } }
+
+html[data-hover="zoom"] .feature-card:hover,
+html[data-hover="zoom"] .bento-card:hover,
+html[data-hover="zoom"] .project-card:hover,
+html[data-hover="zoom"] .proj-card-v2:hover { transform: scale(1.03); }
+html[data-hover="zoom"] .feature-icon { transition: transform 0.4s ease; }
+html[data-hover="zoom"] .feature-card:hover .feature-icon { transform: scale(1.18); }
+html[data-hover="zoom"] .project-card:hover .project-image img,
+html[data-hover="zoom"] .proj-card-v2:hover .proj-img-wrap img { transform: scale(1.12); }
+
+/* Entrance styles (scroll reveals follow the flow timing) */
+.reveal-section {
+    transition: opacity calc(var(--flow-speed, 0.3s) * 2.3) var(--flow-ease, ease),
+                transform calc(var(--flow-speed, 0.3s) * 2.3) var(--flow-ease, ease);
+}
+html[data-anim="fade"] .reveal-section,
+html[data-anim="fade"] .reveal { transform: none; }
+html[data-anim="zoom"] .reveal-section { transform: scale(0.94); }
+html[data-anim="zoom"] .reveal { transform: scale(0.95); }
+html[data-anim="slide"] .reveal-section { transform: translateX(44px); }
+html[data-anim="slide"] .reveal { transform: translateX(32px); }
+html[data-anim="off"] .reveal-section { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* Nav link styles */
+html[data-linkstyle="fade"] .nav-links a::after { width: 100%; opacity: 0; transition: opacity 0.25s ease; }
+html[data-linkstyle="fade"] .nav-links a:hover::after,
+html[data-linkstyle="fade"] .nav-links a.active::after { opacity: 1; }
+html[data-linkstyle="box"] .nav-links a::after {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    height: 32px;
+    left: -8px;
+    width: 0;
+    border-radius: 999px;
+    background: var(--accent-glow);
+    transition: width 0.3s ease;
+}
+html[data-linkstyle="box"] .nav-links a:hover::after,
+html[data-linkstyle="box"] .nav-links a.active::after { width: calc(100% + 16px); }
+html[data-linkstyle="none"] .nav-links a::after { display: none; }
+
 /* Per-mode entrance animations: the motion changes with the design */
 @keyframes hero-slam {
     0% { opacity: 0; transform: translateY(-28px) scale(1.05); }
