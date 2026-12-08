@@ -5243,6 +5243,7 @@ button:focus-visible,
     align-items: center;
     width: max-content;
     animation: marquee-scroll calc(var(--flow-speed, 0.3s) * 100) linear infinite;
+    will-change: transform;
 }
 .marquee-group {
     display: flex;
@@ -5250,7 +5251,6 @@ button:focus-visible,
     gap: 2.5rem;
     padding-right: 2.5rem;
 }
-.skill-marquee:hover .skill-marquee-track { animation-play-state: paused; }
 .skill-marquee-track span {
     color: var(--text-secondary);
     font-weight: 600;
@@ -5259,6 +5259,7 @@ button:focus-visible,
 }
 .skill-marquee-track .sep { color: var(--accent); font-size: 0.7rem; }
 @keyframes marquee-scroll {
+    from { transform: translateX(0); }
     to { transform: translateX(-50%); }
 }
 
@@ -5763,6 +5764,16 @@ html[data-linkstyle="box"] .nav-links a::after {
 html[data-linkstyle="box"] .nav-links a:hover::after,
 html[data-linkstyle="box"] .nav-links a.active::after { width: calc(100% + 16px); }
 html[data-linkstyle="none"] .nav-links a::after { display: none; }
+
+/* Marquee never freezes: manual scroll instead of animation when motion is reduced */
+@media (prefers-reduced-motion: reduce) {
+    .skill-marquee { overflow-x: auto; }
+    .skill-marquee-track { animation: none !important; }
+}
+html[data-motion="reduced"] .skill-marquee,
+html[data-motion="off"] .skill-marquee { overflow-x: auto; }
+html[data-motion="reduced"] .skill-marquee-track,
+html[data-motion="off"] .skill-marquee-track { animation: none !important; }
 
 /* Per-mode entrance animations: the motion changes with the design */
 @keyframes hero-slam {
