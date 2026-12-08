@@ -398,10 +398,13 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             else if (theme === 'synthwave') pColor = '255, 0, 127';
             else if (theme === 'hologram') pColor = '0, 229, 255';
 
+            const speedMap = { crimson: 1.25, ember: 1.35, graphite: 0.65, ocean: 0.85, sapphire: 0.9, emerald: 0.8, amber: 0.6, porcelain: 0.5, sky: 0.55, blossom: 0.7 };
+            const sf = speedMap[theme] || 1;
+
             for (let i = 0; i < this.particles.length; i++) {
                 const p = this.particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
+                p.x += p.vx * sf;
+                p.y += p.vy * sf;
 
                 if (p.x < 0) p.x = w;
                 if (p.x > w) p.x = 0;
@@ -1607,17 +1610,17 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         panel: null,
         soundBtn: null,
         presets: [
-            { id: 'default', name: 'Midnight', swatch: ['#7c3aed', '#ec4899', '#0b0b10'] },
-            { id: 'graphite', name: 'Graphite', swatch: ['#64748b', '#94a3b8', '#0b0b0d'] },
-            { id: 'emerald', name: 'Emerald', swatch: ['#059669', '#34d399', '#06130d'] },
-            { id: 'ocean', name: 'Ocean', swatch: ['#0284c7', '#38bdf8', '#06131f'] },
-            { id: 'ember', name: 'Ember', swatch: ['#ea580c', '#fb7185', '#150a06'] },
-            { id: 'sapphire', name: 'Sapphire', swatch: ['#0ea5e9', '#7dd3fc', '#051420'] },
-            { id: 'crimson', name: 'Crimson', swatch: ['#dc2626', '#f87171', '#160608'] },
-            { id: 'amber', name: 'Amber', swatch: ['#d97706', '#fcd34d', '#160e04'] },
-            { id: 'porcelain', name: 'Porcelain', swatch: ['#7c3aed', '#ec4899', '#faf8f5'] },
-            { id: 'sky', name: 'Sky', swatch: ['#0284c7', '#22d3ee', '#f4f9fd'] },
-            { id: 'blossom', name: 'Blossom', swatch: ['#db2777', '#fb923c', '#fdf6f4'] }
+            { id: 'default', name: 'Midnight', swatch: ['#7c3aed', '#ec4899', '#0b0b10'], flow: 'glide' },
+            { id: 'graphite', name: 'Graphite', swatch: ['#64748b', '#94a3b8', '#0b0b0d'], flow: 'snappy' },
+            { id: 'emerald', name: 'Emerald', swatch: ['#059669', '#34d399', '#06130d'], flow: 'smooth' },
+            { id: 'ocean', name: 'Ocean', swatch: ['#0284c7', '#38bdf8', '#06131f'], flow: 'glide' },
+            { id: 'ember', name: 'Ember', swatch: ['#ea580c', '#fb7185', '#150a06'], flow: 'bounce' },
+            { id: 'sapphire', name: 'Sapphire', swatch: ['#0ea5e9', '#7dd3fc', '#051420'], flow: 'cinematic' },
+            { id: 'crimson', name: 'Crimson', swatch: ['#dc2626', '#f87171', '#160608'], flow: 'snappy' },
+            { id: 'amber', name: 'Amber', swatch: ['#d97706', '#fcd34d', '#160e04'], flow: 'cinematic' },
+            { id: 'porcelain', name: 'Porcelain', swatch: ['#7c3aed', '#ec4899', '#faf8f5'], flow: 'glide' },
+            { id: 'sky', name: 'Sky', swatch: ['#0284c7', '#22d3ee', '#f4f9fd'], flow: 'smooth' },
+            { id: 'blossom', name: 'Blossom', swatch: ['#db2777', '#fb923c', '#fdf6f4'], flow: 'bounce' }
         ],
 
         sfx: true,
@@ -1632,7 +1635,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         motion: 'full',
         bg: 'particles',
         interaction: 'classic',
-        flow: 'smooth',
+        flow: 'snappy',
         parallax: false,
         tilt: false,
         mode: 'original',
@@ -1667,7 +1670,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
             cosmic: { label: 'Cosmic', icon: '🪐' }
         },
         modeConfig: {
-            original: { theme: 'crimson', bg: 'particles', flow: 'smooth', interaction: 'classic', glow: 100, tilt: false, styles: studioStyles() },
+            original: { theme: 'crimson', bg: 'particles', flow: 'snappy', interaction: 'classic', glow: 100, tilt: false, styles: studioStyles() },
             editorial: { theme: 'graphite', bg: 'none', flow: 'smooth', interaction: 'classic', glow: 20, tilt: false, styles: studioStyles({ font: 'serif', scale: 'large', align: 'left', width: 'narrow', radius: 'sharp', heading: 'normal', card: 'outline', button: 'outline', nav: 'minimal' }) },
             brutalist: { theme: 'graphite', bg: 'grid', flow: 'snappy', interaction: 'magnetic', glow: 0, tilt: false, styles: studioStyles({ font: 'mono', align: 'left', width: 'wide', radius: 'sharp', heading: 'uppercase', card: 'outline', button: 'square', nav: 'solid' }) },
             minimal: { theme: 'graphite', bg: 'none', flow: 'smooth', interaction: 'classic', glow: 0, tilt: false, styles: studioStyles({ align: 'center', width: 'narrow', radius: 'sharp', card: 'default', button: 'outline', nav: 'minimal' }) },
@@ -2509,6 +2512,10 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
         setTheme(theme, silent) {
             this.theme = theme || 'default';
             this.applyTheme(theme);
+            if (!silent) {
+                const preset = this.presets.find(p => p.id === this.theme);
+                if (preset && preset.flow) this.setFlow(preset.flow, true);
+            }
             if (!silent) this.markCustom();
             this.updateThemeButtons(theme);
             this.updateTokens();
@@ -3230,7 +3237,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 accent: null,
                 bg: 'particles',
                 interaction: 'classic',
-                flow: 'smooth',
+                flow: 'snappy',
                 parallax: false,
                 tilt: false,
                 styles: studioStyles()
@@ -3258,7 +3265,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 accent: null,
                 bg: 'particles',
                 interaction: 'classic',
-                flow: 'smooth',
+                flow: 'snappy',
                 parallax: false,
                 tilt: false,
                 reactivity: 'full',
@@ -3289,7 +3296,7 @@ console.log('%cGitHub: https://github.com/Prosunsajal4', 'color: #a1a1aa; font-s
                 accent = localStorage.getItem('pm_accent');
                 bg = localStorage.getItem('pm_bg') || 'particles';
                 interaction = localStorage.getItem('pm_interaction') || 'classic';
-                flow = localStorage.getItem('pm_flow') || 'smooth';
+                flow = localStorage.getItem('pm_flow') || ((this.presets.find(p => p.id === theme) || {}).flow || 'smooth');
                 parallax = (localStorage.getItem('pm_parallax') || '0') === '1';
                 tilt = (localStorage.getItem('pm_tilt') || '0') === '1';
                 reactivity = localStorage.getItem('pm_reactivity') || 'full';
